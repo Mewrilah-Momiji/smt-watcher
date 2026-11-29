@@ -2,9 +2,9 @@
 
 The workflow `.github/workflows/deploy.yml` builds and uploads the site from the private repository `smt_watcher_beta`. It works in a phone browser.
 
-## Once, on the PC
+## Once
 
-Load the deploy key with `ssh-add`, then run `scripts/setup-mobile-deploy.ps1`. The script says what it changes. Afterwards the check run must be green.
+The workflow needs the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_ENV` (the SSH settings of `.deploy.env`) and `SITE_ENV` (`.env.local`), and `dev` as the default branch of the private repository. The owner sets them with a script that stays outside the repository. The key must not have a passphrase and is used for deploys from GitHub only.
 
 ## On the phone
 
@@ -24,4 +24,4 @@ To change code from the phone first, start a Claude Code session on the reposito
 
 ## Withdraw the access
 
-Remove the line ending in `smtw-github-deploy` from `~/.ssh/authorized_keys` on the server, and delete the secrets in the repository settings.
+Remove the line of the GitHub deploy key from `~/.ssh/authorized_keys` on the server, and delete the secrets in the repository settings.

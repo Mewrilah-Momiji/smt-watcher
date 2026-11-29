@@ -48,7 +48,7 @@ jobs:
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           for name in SITE_ENV DEPLOY_ENV DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
-            [ -n "${!name}" ] || { echo "Secret $name is missing. Run scripts/setup-mobile-deploy.ps1."; exit 1; }
+            [ -n "${!name}" ] || { echo "Secret $name is missing. The owner sets it with a script outside the repository."; exit 1; }
           done
           umask 077
           mkdir -p ~/.ssh
