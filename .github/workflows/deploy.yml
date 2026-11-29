@@ -1,0 +1,68 @@
+# Emergency deploy from a phone or any browser: Actions > Deploy > Run workflow. docs/mobile-deploy.md explains it.
+# It uploads the site only. The Thunderbird extension on the server stays as it is, as its release is recorded in Git.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag to deploy, e.g. dev, or v0.5.71 to roll back
+        required: true
+        default: dev
+      mode:
+        description: check builds and connects without uploading
+        type: choice
+        options: [check, deploy]
+        default: check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # The access data exists only in the private repository.
+    if: github.repository == 'Mewrilah-Momiji/smt_watcher_beta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+      - name: Write settings and key
+        env:
+          SITE_ENV: ${{ secrets.SITE_ENV }}
+          DEPLOY_ENV: ${{ secrets.DEPLOY_ENV }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          for name in SITE_ENV DEPLOY_ENV DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!name}" ] || { echo "Secret $name is missing. Run scripts/setup-mobile-deploy.ps1."; exit 1; }
+          done
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SITE_ENV" | tr -d '\r' > .env.local
+          printf '%s\n' "$DEPLOY_ENV" | tr -d '\r' > .deploy.env
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+      - run: npx vite build --mode senderdb
+      - name: Check the server connection
+        if: inputs.mode == 'check'
+        run: |
+          value() { grep "^$1=" .deploy.env | cut -d= -f2-; }
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$(value SSH_USER)@$(value SSH_HOST)" "test -d '$(value SSH_ROOT)'"
+          echo "Build and connection work. Nothing was uploaded."
+      - name: Upload
+        if: inputs.mode == 'deploy'
+        run: node scripts/deploy.mjs --sender-db
