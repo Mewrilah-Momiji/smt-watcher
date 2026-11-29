@@ -4,6 +4,16 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.72 - 2026-11-29
+
+- New sign: an entry of the delivery route that is more than half a year older than the arrival, as spam templates paste in.
+- New sign: a delivering server whose name has a cheap ending such as .sbs or .pics.
+- New sign, also a fraud warning: the sender address is at a known brand, but neither SPF, DKIM nor DMARC passed.
+- Words split by hidden snippets count as invisible characters, also when the markup arrives as text.
+- Brand names written with accents, such as “Ļedger”, and a sender named exactly “ING” count as brand imitation.
+- Links to DigitalOcean Spaces and Azure storage count as free public hosting, and servers of the Etik public cloud as rented cloud servers.
+- The Thunderbird extension 0.5.61 has the same checks.
+
 ## 0.5.71 - 2026-11-27
 
 - The Thunderbird extension 0.5.60 asks for access to smtwatcher.com when you report an email or look up its sender, if Thunderbird has not granted it yet. Before, the request failed until access was switched on by hand.

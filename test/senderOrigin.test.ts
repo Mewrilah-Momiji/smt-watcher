@@ -187,3 +187,26 @@ describe('origin issues', () => {
     expect(codes).toContain('date-in-future');
   });
 });
+
+describe('delivery route signs', () => {
+  const codes = (...received: string[]) =>
+    buildReport([...received.map((value) => `Received: ${value}`), 'From: Shop <news@shop.example>', 'Date: Mon, 9 Nov 2026 15:00:00 +0100'].join('\r\n'))
+      .findings.map((finding) => finding.code);
+  const arrival = 'from a (mail.shop.example [198.51.100.7]) by mx.mine.example; Mon, 9 Nov 2026 15:00:00 +0100';
+
+  it('flags an entry far older than the arrival', () => {
+    expect(codes(arrival, 'from b by c; Wed, 15 May 2024 10:00:00 +0000')).toContain('old-route-entry');
+    expect(codes(arrival, 'from b by c; Mon, 2 Nov 2026 10:00:00 +0000')).not.toContain('old-route-entry');
+    expect(codes(arrival, 'from b by c; not a date')).not.toContain('old-route-entry');
+  });
+
+  it('flags a delivering server with a cheap ending', () => {
+    expect(codes(arrival.replace('mail.shop.example', 'x.drogrido.sbs'))).toContain('server-cheap-ending');
+    expect(codes(arrival.replace('from a ', 'from solardrift.help '))).toContain('server-cheap-ending');
+    expect(codes(arrival)).not.toContain('server-cheap-ending');
+  });
+
+  it('counts the Etik public cloud as a rented server', () => {
+    expect(codes(arrival.replace('mail.shop.example', '1-2-3-4.dc3-a.pub1.etik-cloud.com'))).toContain('sender-cloud-vm');
+  });
+});

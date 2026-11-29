@@ -428,5 +428,8 @@ export const lv: Messages = {
     'date-in-future': { title: 'Datums ir nākotnē', detail: (p) => `E-pasts apgalvo, ka uzrakstīts aptuveni ${p.hours} stundas pēc tam, kad tavs pakalpojumu sniedzējs to saņēma. Surogātpasta sūtītāji vilto datumu, lai viņu vēstule paliktu iesūtnes augšā.` },
     'reply-freemail-in-body': { title: 'Lūdz atbildēt uz bezmaksas e-pasta adresi', detail: (p) => `Teksts lūdz rakstīt uz ${p.address} – bezmaksas e-pasta adresi, kas nepieder sūtītājam. Krāpnieki pārceļ sarunu turp, prom no konta, no kura viņi rakstīja.` },
     'local-part-as-name': { title: 'Izmanto tavu adresi kā vārdu', detail: (p) => `E-pasts tevi sauc par “${p.name}” – tā ir tavas e-pasta adreses daļa pirms @. Īsti sūtītāji, kas tevi pazīst, lieto tavu īsto vārdu. Masveida vēstules to aizpilda automātiski.` },
+    'old-route-entry': { title: 'Piegādes ieraksts ir daudz vecāks par e-pastu', detail: (p) => `Viens piegādes ceļa ieraksts datēts ${p.days} dienas pirms tam, kad tavs pakalpojumu sniedzējs saņēma e-pastu. Surogātpasta programmas ielīmē vecus ierakstus, lai izskatītos, ka vēstule gājusi caur lieliem pakalpojumu sniedzējiem.` },
+    'server-cheap-ending': { title: 'Sūtītāja serverim ir lēts nosaukums', detail: (p) => `E-pastu nodeva ${p.host} — nosaukums ar galotni, kas maksā maz un bieži tiek izmantota surogātpastam. Uzņēmumi tur reti uztur savus pasta serverus.` },
+    'brand-domain-unverified': { title: 'Zīmola adrese, ko neapstiprina neviena pārbaude', detail: (p) => `Sūtītāja adrese ir domēnā ${p.domain}, kas pieder zināmam zīmolam, taču neizdevās ne SPF, ne DKIM, ne DMARC. Adrese, visticamāk, ir viltota.` },
   },
 };

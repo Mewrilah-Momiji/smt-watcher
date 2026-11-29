@@ -428,5 +428,8 @@ export const et: Messages = {
     'date-in-future': { title: 'Kuupäev on tulevikus', detail: (p) => `E-kiri väidab, et see kirjutati umbes ${p.hours} tundi pärast seda, kui sinu teenusepakkuja selle kätte sai. Rämpsposti saatjad võltsivad kuupäeva, et nende kiri püsiks postkastis ülal.` },
     'reply-freemail-in-body': { title: 'Palub vastata tasuta e-posti aadressile', detail: (p) => `Tekst palub sul kirjutada aadressile ${p.address}, mis on tasuta e-posti aadress ega kuulu saatjale. Petturid viivad vestluse sinna, eemale kontost, millelt nad kirjutasid.` },
     'local-part-as-name': { title: 'Kasutab sinu aadressi nimena', detail: (p) => `E-kiri kutsub sind „${p.name}“, see on sinu e-posti aadressi osa enne @ märki. Päris saatjad, kes sind tunnevad, kasutavad sinu õiget nime. Masspostitused täidavad selle automaatselt.` },
+    'old-route-entry': { title: 'Kättetoimetamise kirje on e-kirjast palju vanem', detail: (p) => `Üks kättetoimetamise teekonna kirje on dateeritud ${p.days} päeva enne seda, kui sinu teenusepakkuja e-kirja kätte sai. Rämpspostiprogrammid kleebivad vanu kirjeid, et paistaks, nagu oleks kiri läbinud suured teenusepakkujad.` },
+    'server-cheap-ending': { title: 'Saatval serveril on odav nimi', detail: (p) => `E-kirja andis üle ${p.host}, mille nime lõpp maksab vähe ja mida kasutatakse sageli rämpspostiks. Ettevõtted hoiavad seal oma meiliservereid harva.` },
+    'brand-domain-unverified': { title: 'Kaubamärgi aadress, mida ükski kontroll ei kinnita', detail: (p) => `Saatja aadress on domeenis ${p.domain}, mis kuulub tuntud kaubamärgile, kuid ei SPF, DKIM ega DMARC ei õnnestunud. Aadress on tõenäoliselt võltsitud.` },
   },
 };

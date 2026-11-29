@@ -428,5 +428,8 @@ export const lt: Messages = {
     'date-in-future': { title: 'Data ateityje', detail: (p) => `Laiške teigiama, kad jis parašytas maždaug ${p.hours} val. po to, kai tavo paslaugų teikėjas jį gavo. Šiukšlių siuntėjai klastoja datą, kad jų laiškas liktų pašto dėžutės viršuje.` },
     'reply-freemail-in-body': { title: 'Prašo atsakyti nemokamu el. pašto adresu', detail: (p) => `Tekste prašoma rašyti adresu ${p.address} – tai nemokamas el. pašto adresas, nepriklausantis siuntėjui. Sukčiai perkelia pokalbį ten, toliau nuo paskyros, iš kurios rašė.` },
     'local-part-as-name': { title: 'Naudoja tavo adresą kaip vardą', detail: (p) => `Laiške į tave kreipiamasi „${p.name}“ – tai tavo el. pašto adreso dalis prieš @. Tikri siuntėjai, kurie tave pažįsta, naudoja tikrąjį tavo vardą. Masiniai laiškai tai įrašo automatiškai.` },
+    'old-route-entry': { title: 'Pristatymo įrašas daug senesnis už laišką', detail: (p) => `Vienas pristatymo kelio įrašas datuotas ${p.days} d. anksčiau, nei tavo paslaugų teikėjas gavo laišką. Šiukšlių programos įklijuoja senus įrašus, kad atrodytų, jog laiškas ėjo per didelius teikėjus.` },
+    'server-cheap-ending': { title: 'Siunčiančio serverio vardas pigus', detail: (p) => `Laišką perdavė ${p.host} – vardas su galūne, kuri kainuoja mažai ir dažnai naudojama šiukšlėms. Įmonės ten retai laiko savo pašto serverius.` },
+    'brand-domain-unverified': { title: 'Prekės ženklo adresas, kurio nepatvirtina joks patikrinimas', detail: (p) => `Siuntėjo adresas yra ${p.domain}, žinomo prekės ženklo, tačiau nepraėjo nei SPF, nei DKIM, nei DMARC. Adresas tikriausiai suklastotas.` },
   },
 };

@@ -428,5 +428,8 @@ export const hu: Messages = {
     'date-in-future': { title: 'A dátum a jövőben van', detail: (p) => `Az e-mail szerint nagyjából ${p.hours} órával azután írták, hogy a szolgáltatód megkapta. A spammerek meghamisítják a dátumot, hogy levelük a postafiók tetején maradjon.` },
     'reply-freemail-in-body': { title: 'Ingyenes e-mail-címre kér választ', detail: (p) => `A szöveg arra kér, hogy a(z) ${p.address} címre írj, ami ingyenes e-mail-cím, és nem a feladóé. A csalók oda terelik a beszélgetést, el attól a fióktól, amelyről írtak.` },
     'local-part-as-name': { title: 'A címedet használja névként', detail: (p) => `Az e-mail „${p.name}” néven szólít, ami az e-mail-címed @ előtti része. A valódi feladók, akik ismernek, a valódi nevedet használják. A tömeges levelek ezt automatikusan töltik ki.` },
+    'old-route-entry': { title: 'Egy kézbesítési bejegyzés jóval régebbi az e-mailnél', detail: (p) => `A kézbesítési útvonal egyik bejegyzése ${p.days} nappal korábbi, mint amikor a szolgáltatód megkapta a levelet. A spamprogramok régi bejegyzéseket illesztenek be, hogy úgy tűnjön, a levél nagy szolgáltatókon ment keresztül.` },
+    'server-cheap-ending': { title: 'A küldő szervernek olcsó neve van', detail: (p) => `A levelet a(z) ${p.host} adta át, amelynek végződése keveset kerül, és gyakran használják spamhez. Cégek ritkán működtetik ott a levelezőszerverüket.` },
+    'brand-domain-unverified': { title: 'Márkacím, amelyet egyetlen ellenőrzés sem igazol', detail: (p) => `A feladó címe a(z) ${p.domain} domainen van, egy ismert márkánál, de sem az SPF, sem a DKIM, sem a DMARC nem sikerült. A cím valószínűleg hamis.` },
   },
 };

@@ -428,5 +428,8 @@ export const it: Messages = {
     'date-in-future': { title: 'Data nel futuro', detail: (p) => `L’e-mail dice di essere stata scritta circa ${p.hours} ore dopo che il tuo provider l’ha ricevuta. Gli spammer falsificano la data perché la loro e-mail resti in cima alla casella.` },
     'reply-freemail-in-body': { title: 'Chiede di rispondere a un indirizzo di posta gratuita', detail: (p) => `Il testo ti chiede di scrivere a ${p.address}, un indirizzo di posta gratuita che non appartiene al mittente. I truffatori spostano lì la conversazione, lontano dall’account da cui hanno scritto.` },
     'local-part-as-name': { title: 'Usa il tuo indirizzo come nome', detail: (p) => `L’e-mail ti chiama «${p.name}», la parte del tuo indirizzo prima della @. I mittenti veri che ti conoscono usano il tuo vero nome. Gli invii di massa lo compilano automaticamente.` },
+    'old-route-entry': { title: 'Una voce di consegna è molto più vecchia dell’e-mail', detail: (p) => `Una voce del percorso di consegna è datata ${p.days} giorni prima che il tuo provider ricevesse l’e-mail. I programmi di spam incollano voci vecchie per far credere che l’e-mail sia passata da grandi provider.` },
+    'server-cheap-ending': { title: 'Il server che invia ha un nome a basso costo', detail: (p) => `L’e-mail è stata consegnata da ${p.host}, un nome con una terminazione che costa poco ed è spesso usata per lo spam. Le aziende raramente vi tengono i loro server di posta.` },
+    'brand-domain-unverified': { title: 'Indirizzo di un marchio che nessun controllo conferma', detail: (p) => `L’indirizzo del mittente è presso ${p.domain}, un marchio noto, ma né SPF, né DKIM, né DMARC sono stati superati. Probabilmente l’indirizzo è falsificato.` },
   },
 };

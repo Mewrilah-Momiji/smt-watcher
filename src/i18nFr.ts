@@ -428,5 +428,8 @@ export const fr: Messages = {
     'date-in-future': { title: 'Daté dans le futur', detail: (p) => `L’e-mail prétend avoir été écrit environ ${p.hours} heures après sa réception par ton fournisseur. Les spammeurs falsifient la date pour que leur e-mail reste en haut de la boîte de réception.` },
     'reply-freemail-in-body': { title: 'Demande une réponse à une adresse de messagerie gratuite', detail: (p) => `Le texte te demande d’écrire à ${p.address}, une adresse de messagerie gratuite qui n’appartient pas à l’expéditeur. Les escrocs y déplacent la conversation, loin du compte depuis lequel ils ont écrit.` },
     'local-part-as-name': { title: 'Utilise ton adresse comme nom', detail: (p) => `L’e-mail t’appelle « ${p.name} », la partie de ton adresse avant le @. Les vrais expéditeurs qui te connaissent utilisent ton vrai nom. Les envois de masse le remplissent automatiquement.` },
+    'old-route-entry': { title: 'Une entrée d’acheminement est bien plus ancienne que l’e-mail', detail: (p) => `Une entrée du trajet d’acheminement est datée de ${p.days} jours avant la réception par ton fournisseur. Les programmes de spam collent d’anciennes entrées pour faire croire que l’e-mail est passé par de grands fournisseurs.` },
+    'server-cheap-ending': { title: 'Le serveur d’envoi porte un nom bon marché', detail: (p) => `L’e-mail a été remis par ${p.host}, un nom dont la terminaison coûte peu et sert souvent au spam. Les entreprises y placent rarement leurs serveurs de messagerie.` },
+    'brand-domain-unverified': { title: 'Adresse d’une marque qu’aucun contrôle ne confirme', detail: (p) => `L’adresse de l’expéditeur est chez ${p.domain}, une marque connue, mais ni SPF, ni DKIM, ni DMARC n’ont réussi. L’adresse est probablement falsifiée.` },
   },
 };

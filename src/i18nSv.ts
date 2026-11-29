@@ -428,5 +428,8 @@ export const sv: Messages = {
     'date-in-future': { title: 'Daterat i framtiden', detail: (p) => `Mejlet påstår att det skrevs ungefär ${p.hours} timmar efter att din leverantör tog emot det. Spammare förfalskar datumet så att mejlet ligger kvar högst upp i inkorgen.` },
     'reply-freemail-in-body': { title: 'Ber om svar till en gratis e-postadress', detail: (p) => `Texten ber dig skriva till ${p.address}, en gratis e-postadress som inte tillhör avsändaren. Bedragare flyttar samtalet dit, bort från kontot de skrev från.` },
     'local-part-as-name': { title: 'Använder din adress som ditt namn', detail: (p) => `Mejlet kallar dig ”${p.name}”, delen av din e-postadress före @. Riktiga avsändare som känner dig använder ditt riktiga namn. Massutskick fyller i detta automatiskt.` },
+    'old-route-entry': { title: 'En leveranspost är mycket äldre än mejlet', detail: (p) => `En post i leveransvägen är daterad ${p.days} dagar innan din leverantör tog emot mejlet. Skräppostprogram klistrar in gamla poster så att det ser ut som att mejlet har gått via stora leverantörer.` },
+    'server-cheap-ending': { title: 'Den avsändande servern har ett billigt namn', detail: (p) => `Mejlet lämnades över av ${p.host}, ett namn med en ändelse som kostar lite och ofta används för skräppost. Företag har sällan sina e-postservrar där.` },
+    'brand-domain-unverified': { title: 'Ett varumärkes adress som ingen kontroll bekräftar', detail: (p) => `Avsändaradressen finns på ${p.domain}, ett känt varumärke, men varken SPF, DKIM eller DMARC godkändes. Adressen är troligen förfalskad.` },
   },
 };

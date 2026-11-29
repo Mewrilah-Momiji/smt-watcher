@@ -587,3 +587,36 @@ describe('local part of the address as a name and SAISON', () => {
     expect(codes({ bodyText: 'Hallo' }, 'Собака', 'shop.example')).not.toContain('brand-impersonation');
   });
 });
+
+describe('patterns added on 2026-11-29', () => {
+  it('counts Spaces and Azure storage as public hosting', () => {
+    expect(codes({ bodyText: 'https://abc.fra1.digitaloceanspaces.com/x' })).toEqual(['link-public-host']);
+    expect(codes({ bodyText: 'https://abc.blob.core.windows.net/x' })).toEqual(['link-public-host']);
+  });
+
+  it('sees words split by hidden snippets, also when the markup arrives as text', () => {
+    const split = 'abcdefg'.split('').join('<span style="display:none">x7Qd</span>');
+    const escaped = split.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    expect(codes({ bodyHtml: split })).toEqual(['hidden-characters']);
+    expect(codes({ bodyHtml: escaped })).toEqual(['hidden-characters']);
+    expect(codes({ bodyHtml: 'Hallo <span style="display:none">preview</span> Welt' })).toEqual([]);
+  });
+
+  it('reads a brand through accents and knows a sender named ING', () => {
+    expect(codes({}, 'Ļedger', 'oculus.example')).toEqual(['brand-impersonation']);
+    expect(codes({}, 'Ļedger', 'ledger.com')).toEqual([]);
+    expect(codes({}, 'ING', 'flotte.example')).toEqual(['brand-impersonation']);
+    expect(codes({}, 'ING', 'ing.de')).toEqual([]);
+    expect(codes({}, 'Dipl.-Ing. Muster', 'flotte.example')).toEqual([]);
+  });
+
+  it('doubts a brand domain that no check confirms', () => {
+    const none = { result: 'none', domain: null, forgeable: false } as unknown as NonNullable<MailContext['authentication']>['spf'];
+    const pass = { ...none, result: 'pass' } as typeof none;
+    const auth = (spf: typeof none) => ({ authentication: { spf, dkim: null, dmarc: null } as unknown as MailContext['authentication'] });
+    expect(codes({}, 'Bank', 'commerzbank.de', auth(none))).toEqual(['brand-domain-unverified']);
+    expect(codes({}, 'Bank', 'commerzbank.de', auth(pass))).toEqual([]);
+    expect(codes({}, 'Bank', 'commerzbank.de')).toEqual([]);
+    expect(codes({}, 'Bank', 'shop.example', auth(none))).toEqual([]);
+  });
+});

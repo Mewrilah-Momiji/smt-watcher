@@ -428,5 +428,8 @@ export const pl: Messages = {
     'date-in-future': { title: 'Data w przyszłości', detail: (p) => `E-mail twierdzi, że został napisany około ${p.hours} godz. po tym, jak odebrał go twój dostawca. Spamerzy fałszują datę, aby ich wiadomość pozostała na górze skrzynki.` },
     'reply-freemail-in-body': { title: 'Prosi o odpowiedź na darmowy adres e-mail', detail: (p) => `Tekst prosi, abyś pisał na ${p.address}, darmowy adres e-mail, który nie należy do nadawcy. Oszuści przenoszą tam rozmowę, z dala od konta, z którego pisali.` },
     'local-part-as-name': { title: 'Używa twojego adresu jako imienia', detail: (p) => `E-mail zwraca się do ciebie „${p.name}”, czyli częścią twojego adresu przed @. Prawdziwi nadawcy, którzy cię znają, używają twojego prawdziwego imienia. Masowe wysyłki wstawiają to automatycznie.` },
+    'old-route-entry': { title: 'Wpis o doręczeniu jest znacznie starszy niż e-mail', detail: (p) => `Jeden wpis na trasie doręczenia ma datę o ${p.days} dni wcześniejszą niż odbiór przez twojego dostawcę. Programy spamujące wklejają stare wpisy, aby wyglądało, że e-mail przeszedł przez dużych dostawców.` },
+    'server-cheap-ending': { title: 'Serwer wysyłający ma tanią nazwę', detail: (p) => `E-mail przekazał ${p.host}, nazwa z końcówką, która kosztuje niewiele i często służy do spamu. Firmy rzadko trzymają tam swoje serwery pocztowe.` },
+    'brand-domain-unverified': { title: 'Adres marki, którego nie potwierdza żadna kontrola', detail: (p) => `Adres nadawcy jest w domenie ${p.domain} znanej marki, ale nie przeszły ani SPF, ani DKIM, ani DMARC. Adres jest prawdopodobnie sfałszowany.` },
   },
 };

@@ -428,5 +428,8 @@ export const ro: Messages = {
     'date-in-future': { title: 'Dată în viitor', detail: (p) => `E-mailul pretinde că a fost scris la aproximativ ${p.hours} ore după ce furnizorul tău l-a primit. Spammerii falsifică data ca e-mailul lor să rămână în partea de sus a căsuței.` },
     'reply-freemail-in-body': { title: 'Cere răspuns la o adresă de e-mail gratuită', detail: (p) => `Textul îți cere să scrii la ${p.address}, o adresă de e-mail gratuită care nu aparține expeditorului. Escrocii mută conversația acolo, departe de contul de pe care au scris.` },
     'local-part-as-name': { title: 'Folosește adresa ta drept nume', detail: (p) => `E-mailul te numește „${p.name}”, adică partea din adresa ta de e-mail dinaintea @. Expeditorii reali care te cunosc folosesc numele tău adevărat. E-mailurile în masă completează asta automat.` },
+    'old-route-entry': { title: 'O intrare de livrare este mult mai veche decât e-mailul', detail: (p) => `O intrare din traseul de livrare este datată cu ${p.days} zile înainte ca furnizorul tău să primească e-mailul. Programele de spam lipesc intrări vechi ca să pară că e-mailul a trecut pe la furnizori mari.` },
+    'server-cheap-ending': { title: 'Serverul expeditor are un nume ieftin', detail: (p) => `E-mailul a fost predat de ${p.host}, un nume cu o terminație care costă puțin și e folosită des pentru spam. Firmele rar își țin acolo serverele de e-mail.` },
+    'brand-domain-unverified': { title: 'Adresa unei mărci pe care nicio verificare nu o confirmă', detail: (p) => `Adresa expeditorului este la ${p.domain}, o marcă cunoscută, dar nu au trecut nici SPF, nici DKIM, nici DMARC. Adresa este probabil falsificată.` },
   },
 };

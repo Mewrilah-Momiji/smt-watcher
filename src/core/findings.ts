@@ -63,7 +63,10 @@ export type FindingCode =
   | 'sender-cloud-vm'
   | 'date-in-future'
   | 'reply-freemail-in-body'
-  | 'local-part-as-name';
+  | 'local-part-as-name'
+  | 'old-route-entry'
+  | 'server-cheap-ending'
+  | 'brand-domain-unverified';
 
 export interface Finding {
   code: FindingCode;

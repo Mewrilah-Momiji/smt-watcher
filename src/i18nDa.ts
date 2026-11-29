@@ -428,5 +428,8 @@ export const da: Messages = {
     'date-in-future': { title: 'Dateret i fremtiden', detail: (p) => `E-mailen påstår at være skrevet cirka ${p.hours} timer efter, at din udbyder modtog den. Spammere forfalsker datoen, så deres e-mail bliver øverst i indbakken.` },
     'reply-freemail-in-body': { title: 'Beder om svar til en gratis mailadresse', detail: (p) => `Teksten beder dig skrive til ${p.address}, en gratis mailadresse, der ikke tilhører afsenderen. Svindlere flytter samtalen derhen, væk fra den konto, de skrev fra.` },
     'local-part-as-name': { title: 'Bruger din adresse som dit navn', detail: (p) => `E-mailen kalder dig "${p.name}", delen af din e-mailadresse før @. Rigtige afsendere, der kender dig, bruger dit rigtige navn. Masseudsendelser udfylder det automatisk.` },
+    'old-route-entry': { title: 'En leveringspost er langt ældre end e-mailen', detail: (p) => `En post i leveringsruten er dateret ${p.days} dage før, din udbyder modtog e-mailen. Spamprogrammer indsætter gamle poster, så det ser ud, som om e-mailen har passeret store udbydere.` },
+    'server-cheap-ending': { title: 'Den afsendende server har et billigt navn', detail: (p) => `E-mailen blev afleveret af ${p.host}, et navn med en endelse, der koster lidt og ofte bruges til spam. Firmaer driver sjældent deres mailservere under den.` },
+    'brand-domain-unverified': { title: 'Et mærkes adresse, som ingen kontrol bekræfter', detail: (p) => `Afsenderadressen ligger på ${p.domain}, et kendt mærke, men hverken SPF, DKIM eller DMARC bestod. Adressen er sandsynligvis forfalsket.` },
   },
 };

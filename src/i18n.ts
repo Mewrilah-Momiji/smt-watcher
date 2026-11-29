@@ -463,6 +463,9 @@ const en = {
     'date-in-future': { title: 'Dated in the future', detail: (p) => `The email claims it was written about ${p.hours} hours after your provider received it. Spammers fake the date so that their email stays at the top of the inbox.` },
     'reply-freemail-in-body': { title: 'Asks you to answer at a free mail address', detail: (p) => `The text asks you to write to ${p.address}, a free mail address that does not belong to the sender. Fraudsters move the conversation there, away from the account they sent from.` },
     'local-part-as-name': { title: 'Uses your address as your name', detail: (p) => `The email calls you "${p.name}", the part of your email address before the @. Real senders who know you use your actual name. Mass mailings fill this in automatically.` },
+    'old-route-entry': { title: 'A delivery entry is far older than the email', detail: (p) => `One entry of the delivery route is dated ${p.days} days before your provider received the email. Spam programs paste in old entries to look as if the email had passed big providers.` },
+    'server-cheap-ending': { title: 'The sending server has a cheap name', detail: (p) => `The email was handed over by ${p.host}, a name with an ending that costs little and is often used for spam. Companies rarely run their mail servers under it.` },
+    'brand-domain-unverified': { title: 'A brand’s address that no check confirms', detail: (p) => `The sender address is at ${p.domain}, a known brand, but neither SPF, DKIM nor DMARC passed. The address is probably forged.` },
   } satisfies Record<FindingCode, FindingText> as Record<FindingCode, FindingText>,
 };
 
@@ -894,6 +897,9 @@ const de: typeof en = {
     'date-in-future': { title: 'Datum liegt in der Zukunft', detail: (p) => `Die E-Mail gibt an, etwa ${p.hours} Stunden nach dem Eingang bei deinem Anbieter geschrieben worden zu sein. Spammer fälschen das Datum, damit ihre E-Mail oben im Posteingang bleibt.` },
     'reply-freemail-in-body': { title: 'Bittet um Antwort an eine Freemail-Adresse', detail: (p) => `Der Text bittet dich, an ${p.address} zu schreiben, eine Freemail-Adresse, die nicht zum Absender gehört. Betrüger verlegen das Gespräch dorthin, weg von dem Konto, über das sie geschrieben haben.` },
     'local-part-as-name': { title: 'Nutzt deine Adresse als Namen', detail: (p) => `Die E-Mail nennt dich „${p.name}“, also den Teil deiner E-Mail-Adresse vor dem @. Echte Absender, die dich kennen, nutzen deinen richtigen Namen. Massenmails setzen das automatisch ein.` },
+    'old-route-entry': { title: 'Ein Zustelleintrag ist viel älter als die E-Mail', detail: (p) => `Ein Eintrag des Zustellwegs ist ${p.days} Tage älter als der Eingang bei deinem Anbieter. Spamprogramme kopieren alte Einträge hinein, damit es aussieht, als sei die E-Mail über große Anbieter gelaufen.` },
+    'server-cheap-ending': { title: 'Der einliefernde Server hat einen Billignamen', detail: (p) => `Die E-Mail wurde von ${p.host} übergeben, einem Namen mit einer Endung, die wenig kostet und oft für Spam dient. Firmen betreiben ihre Mailserver selten darunter.` },
+    'brand-domain-unverified': { title: 'Markenadresse, die keine Prüfung bestätigt', detail: (p) => `Die Absenderadresse liegt bei ${p.domain}, einer bekannten Marke, aber weder SPF noch DKIM noch DMARC sind bestanden. Die Adresse ist vermutlich gefälscht.` },
   },
 };
 

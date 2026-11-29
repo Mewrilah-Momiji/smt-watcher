@@ -428,5 +428,8 @@ export const nl: Messages = {
     'date-in-future': { title: 'Gedateerd in de toekomst', detail: (p) => `De e-mail beweert ongeveer ${p.hours} uur na ontvangst door je provider geschreven te zijn. Spammers vervalsen de datum zodat hun e-mail bovenaan in de inbox blijft staan.` },
     'reply-freemail-in-body': { title: 'Vraagt om antwoord aan een gratis e-mailadres', detail: (p) => `De tekst vraagt je te schrijven naar ${p.address}, een gratis e-mailadres dat niet van de afzender is. Oplichters verplaatsen het gesprek daarheen, weg van het account waarmee ze schreven.` },
     'local-part-as-name': { title: 'Gebruikt je adres als je naam', detail: (p) => `De e-mail noemt je "${p.name}", het deel van je e-mailadres vóór de @. Echte afzenders die je kennen, gebruiken je echte naam. Massamails vullen dit automatisch in.` },
+    'old-route-entry': { title: 'Een bezorgregel is veel ouder dan de e-mail', detail: (p) => `Een regel van de bezorgroute is gedateerd ${p.days} dagen voordat je provider de e-mail ontving. Spamprogramma’s plakken oude regels in, zodat het lijkt alsof de e-mail langs grote providers is gegaan.` },
+    'server-cheap-ending': { title: 'De verzendende server heeft een goedkope naam', detail: (p) => `De e-mail is overgedragen door ${p.host}, een naam met een extensie die weinig kost en vaak voor spam wordt gebruikt. Bedrijven draaien daar zelden hun mailservers.` },
+    'brand-domain-unverified': { title: 'Adres van een merk dat geen controle bevestigt', detail: (p) => `Het afzenderadres is van ${p.domain}, een bekend merk, maar SPF, DKIM en DMARC zijn geen van alle geslaagd. Het adres is waarschijnlijk vervalst.` },
   },
 };

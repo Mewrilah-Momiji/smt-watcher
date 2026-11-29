@@ -428,5 +428,8 @@ export const sk: Messages = {
     'date-in-future': { title: 'Dátum je v budúcnosti', detail: (p) => `E-mail tvrdí, že bol napísaný asi ${p.hours} hodín po tom, ako ho tvoj poskytovateľ prijal. Spammeri falšujú dátum, aby ich e-mail zostal hore v schránke.` },
     'reply-freemail-in-body': { title: 'Žiada o odpoveď na adresu bezplatnej pošty', detail: (p) => `Text ťa žiada, aby si písal na ${p.address}, adresu bezplatnej pošty, ktorá nepatrí odosielateľovi. Podvodníci tam presúvajú konverzáciu, preč od účtu, z ktorého písali.` },
     'local-part-as-name': { title: 'Používa tvoju adresu ako meno', detail: (p) => `E-mail ťa oslovuje „${p.name}“, teda časťou tvojej e-mailovej adresy pred @. Skutoční odosielatelia, ktorí ťa poznajú, používajú tvoje skutočné meno. Hromadné e-maily to dopĺňajú automaticky.` },
+    'old-route-entry': { title: 'Záznam o doručení je oveľa starší než e-mail', detail: (p) => `Jeden záznam o trase doručenia je datovaný ${p.days} dní pred tým, ako e-mail prijal tvoj poskytovateľ. Spamovacie programy vkladajú staré záznamy, aby to vyzeralo, že e-mail prešiel cez veľkých poskytovateľov.` },
+    'server-cheap-ending': { title: 'Odosielajúci server má lacné meno', detail: (p) => `E-mail odovzdal server ${p.host}, ktorého koncovka stojí málo a často sa používa na spam. Firmy pod ňou svoje poštové servery prevádzkujú zriedka.` },
+    'brand-domain-unverified': { title: 'Adresa značky, ktorú žiadna kontrola nepotvrdzuje', detail: (p) => `Adresa odosielateľa je na ${p.domain}, známej značke, ale neprešli SPF, DKIM ani DMARC. Adresa je pravdepodobne sfalšovaná.` },
   },
 };

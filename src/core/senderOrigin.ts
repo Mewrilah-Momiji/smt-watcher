@@ -53,10 +53,15 @@ export function findSenderOrigin(hops: ReceivedHop[]): SenderOrigin | null {
 // Only hosts measured on 2026-11-09: 17 of 255 private spam emails (all Google Cloud), 12 of 1303 Nazario 2023-2025 emails
 // (Contabo and OVH), none of 1872 legitimate emails or 5149 Apache list emails. Hetzner (your-server.de) and Azure
 // (cloudapp.azure.com) were left out, as they matched 3 legitimate emails.
-const CLOUD_VM_PATTERN = /(?:^|\.)(?:bc\.googleusercontent\.com|contaboserver\.net|ip-\d{1,3}-\d{1,3}-\d{1,3}\.eu)$/;
+const CLOUD_VM_PATTERN = /(?:^|\.)(?:bc\.googleusercontent\.com|contaboserver\.net|ip-\d{1,3}-\d{1,3}-\d{1,3}\.eu|pub\d+\.etik-cloud\.com)$/;
 // Mail servers can lag a few minutes, and senders' clocks too. Measured on 2026-11-09 with more than two hours:
 // 1 of 255 private spam emails, 21 of 1303 Nazario 2023-2025 emails, none of 1872 legitimate emails or 5149 Apache list emails.
 const FUTURE_DATE_HOURS = 2;
+// Endings under which a company rarely runs the server that delivers its email. Added on 2026-11-29.
+const CHEAP_SERVER_PATTERN = /\.(?:sbs|pics|help|xyz|top|click|icu|buzz|monster|rest|cfd|lat|bond|cyou|quest|tk)$/;
+// Spam templates paste in the header block of an old email to look as if it had travelled through big providers.
+// A real route is finished within days, so half a year leaves room for any queue. Added on 2026-11-29.
+const OLD_ENTRY_DAYS = 180;
 
 /** A time from a Date or Received header, with a trailing comment such as "(CET)" left out. */
 function parseMailDate(value: string): number {
@@ -67,6 +72,10 @@ function parseMailDate(value: string): number {
 export function findOriginIssues(origin: SenderOrigin | null, date: string | null): Finding[] {
   const findings: Finding[] = [];
   if (!origin) return findings;
+  const server = [origin.reverseName, origin.claimedName?.toLowerCase().replace(/\.$/, '')].find((name) => name && CHEAP_SERVER_PATTERN.test(name));
+  if (server) {
+    findings.push({ code: 'server-cheap-ending', severity: 'note', params: { host: server } });
+  }
   if (origin.reverseName && CLOUD_VM_PATTERN.test(origin.reverseName)) {
     findings.push({ code: 'sender-cloud-vm', severity: 'warning', params: { host: origin.reverseName } });
   }
@@ -77,6 +86,17 @@ export function findOriginIssues(origin: SenderOrigin | null, date: string | nul
     }
   }
   return findings;
+}
+
+/**
+ * A delivery entry far older than the newest one. Older entries can be forged, which is the point here:
+ * the newest one comes from the recipient's provider and dates the arrival. Hops run from oldest to newest.
+ */
+export function findRouteIssues(hops: ReceivedHop[]): Finding[] {
+  const newest = parseMailDate(hops.at(-1)?.date ?? '');
+  const oldest = Math.min(...hops.map((hop) => parseMailDate(hop.date ?? '')).filter(Number.isFinite));
+  const days = (newest - oldest) / 86_400_000;
+  return days > OLD_ENTRY_DAYS ? [{ code: 'old-route-entry', severity: 'warning', params: { days: String(Math.round(days)) } }] : [];
 }
 
 const RECIPIENT_HEADERS = new Set(['to', 'cc', 'delivered-to', 'x-original-to', 'envelope-to', 'x-envelope-to', 'x-delivered-to']);

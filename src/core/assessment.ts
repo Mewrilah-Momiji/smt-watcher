@@ -47,6 +47,13 @@ const WEIGHTS: Record<FindingCode, number> = {
   'reply-freemail-in-body': 2,
   // Measured on 2026-11-11: 46 of 262 private spam emails and 342 in the public collections, none of 1872 legitimate emails or 5149 Apache list emails.
   'local-part-as-name': 2,
+  // The next three were measured on 2026-11-29. None of them matched any of 1872 legitimate emails or 5149 Apache list emails.
+  // 45 private spam emails, none in Nazario 2024/2025, Phishing Pot or Untroubled.
+  'old-route-entry': 2,
+  // 6 private spam emails and 12 in Nazario 2024/2025.
+  'server-cheap-ending': 2,
+  // 2 private spam emails and 1 in Nazario 2024.
+  'brand-domain-unverified': 2,
   'crypto-recovery': 2,
   // Measured on 2026-11-08: 1 of 244 private spam emails and 3 in the public spam and phishing collections, none of 1872 legitimate emails or 5149 Apache list emails.
   'extortion-threat': 3,
@@ -86,7 +93,7 @@ const WEIGHTS: Record<FindingCode, number> = {
   'message-id-missing': 0,
 };
 
-const PHISHING_CODES = new Set<FindingCode>(['brand-impersonation', 'display-name-spoof', 'credential-request', 'risky-attachment', 'link-ip-host', 'hidden-characters', 'mixed-script-words', 'styled-letters', 'windfall-promise', 'liquidation-offer', 'crypto-recovery', 'gift-shipping-fee', 'extortion-threat']);
+const PHISHING_CODES = new Set<FindingCode>(['brand-impersonation', 'display-name-spoof', 'credential-request', 'risky-attachment', 'link-ip-host', 'hidden-characters', 'mixed-script-words', 'styled-letters', 'windfall-promise', 'liquidation-offer', 'crypto-recovery', 'gift-shipping-fee', 'extortion-threat', 'brand-domain-unverified']);
 
 const MANY_SIGNS_SCORE = 3;
 

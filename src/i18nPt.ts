@@ -428,5 +428,8 @@ export const pt: Messages = {
     'date-in-future': { title: 'Data no futuro', detail: (p) => `O email afirma ter sido escrito cerca de ${p.hours} horas depois de o teu fornecedor o ter recebido. Os spammers falsificam a data para que o email fique no topo da caixa de entrada.` },
     'reply-freemail-in-body': { title: 'Pede resposta para um endereço de email gratuito', detail: (p) => `O texto pede-te que escrevas para ${p.address}, um endereço de email gratuito que não pertence ao remetente. Os burlões levam a conversa para lá, longe da conta de onde escreveram.` },
     'local-part-as-name': { title: 'Usa o teu endereço como nome', detail: (p) => `O email chama-te «${p.name}», a parte do teu endereço de email antes do @. Os remetentes verdadeiros que te conhecem usam o teu nome real. Os envios em massa preenchem isto automaticamente.` },
+    'old-route-entry': { title: 'Uma entrada de entrega é muito mais antiga do que o email', detail: (p) => `Uma entrada do percurso de entrega tem data de ${p.days} dias antes de o teu fornecedor receber o email. Os programas de spam colam entradas antigas para parecer que o email passou por grandes fornecedores.` },
+    'server-cheap-ending': { title: 'O servidor de envio tem um nome barato', detail: (p) => `O email foi entregue por ${p.host}, um nome com uma terminação que custa pouco e é muito usada para spam. As empresas raramente têm aí os seus servidores de correio.` },
+    'brand-domain-unverified': { title: 'Endereço de uma marca que nenhuma verificação confirma', detail: (p) => `O endereço do remetente é de ${p.domain}, uma marca conhecida, mas nem SPF, nem DKIM, nem DMARC passaram. O endereço é provavelmente falsificado.` },
   },
 };

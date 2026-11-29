@@ -2,7 +2,7 @@ import { decodeWords } from 'postal-mime';
 import { collectProviderSignals, providerSaysSpam, summarizeAuthentication, type AuthSummary, type ProviderSignal } from './auth';
 import { extractLinks, findContentIssues, type MailContent } from './content';
 import { baseDomain, findIssues, isSignedBySender, parseAddress, type Finding } from './findings';
-import { findOriginIssues, findRecipientAddresses, findSenderOrigin } from './senderOrigin';
+import { findOriginIssues, findRecipientAddresses, findRouteIssues, findSenderOrigin } from './senderOrigin';
 
 export interface Header {
   name: string;
@@ -151,6 +151,7 @@ export function buildReport(raw: string, content: Partial<MailContent> = {}): He
       // Measured on 2026-11-05: 4 of the owner's 1872 legitimate emails, 52 of 237 spam emails.
       ...(providerSaysSpam(headers) && !(authentication.dkim?.result === 'pass' && !authentication.dkim.forgeable) ? [{ code: 'provider-spam-verdict' as const, severity: 'note' as const }] : []),
       ...findOriginIssues(findSenderOrigin(received), first('date')),
+      ...findRouteIssues(received),
       ...findContentIssues(
         { subject: subject ?? decoded('subject'), bodyText, bodyHtml: content.bodyHtml ?? null, attachmentNames: content.attachmentNames ?? [] },
         {
@@ -160,6 +161,7 @@ export function buildReport(raw: string, content: Partial<MailContent> = {}): He
           hasReplyHeaders: Boolean(first('in-reply-to') ?? first('references')),
           recipientAddresses: findRecipientAddresses(headers),
           signedBySender: isSignedBySender(sender?.domain, authentication.dkim),
+          authentication,
           isList: headers.some((h) => /^list-(id|post)$/i.test(h.name)),
         },
       ),

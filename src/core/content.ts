@@ -1,4 +1,5 @@
 import { BRANDS, SENDING_PLATFORMS, type Brand } from '../data/brands';
+import type { AuthSummary } from './auth';
 import { externalAccountActions, unexpectedChargeCallback } from './credentialAction';
 import { baseDomain, type Finding } from './findings';
 import { FREEMAIL_DOMAINS } from './sharedLists';
@@ -19,6 +20,8 @@ export interface MailContext {
   recipientAddresses: string[];
   /** The domain in From passed DKIM. */
   signedBySender?: boolean;
+  /** The provider's check results, if the headers hold any. */
+  authentication?: AuthSummary;
   /** The email came through a mailing list, where people share their own addresses. */
   isList?: boolean;
 }
@@ -33,7 +36,8 @@ const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd',
 
 /** Free hosting that lets anyone publish a page under a well-known domain. */
 // The hosts after r2.dev carried 60 of 481 phishing emails in the public Nazario corpus of 2025 and none of the owner's emails, measured on 2026-11-04.
-const PUBLIC_FILE_HOSTS = ['storage.googleapis.com', 'firebasestorage.googleapis.com', 'docs.google.com', 'drive.google.com', 'sites.google.com', 'forms.gle', 'web.app', 'pages.dev', 'r2.dev', 'ipfs.io', 'dweb.link', 'vercel.app', 'netlify.app', 'glitch.me', 'replit.app', 'bubbleapps.io', 'contabostorage.com', 'workers.dev', 'firebaseapp.com', 'run.app'];
+const PUBLIC_FILE_HOSTS = ['storage.googleapis.com', 'firebasestorage.googleapis.com', 'docs.google.com', 'drive.google.com', 'sites.google.com', 'forms.gle', 'web.app', 'pages.dev', 'r2.dev', 'ipfs.io', 'dweb.link', 'vercel.app', 'netlify.app', 'glitch.me', 'replit.app', 'bubbleapps.io', 'contabostorage.com', 'workers.dev', 'firebaseapp.com', 'run.app', 'digitaloceanspaces.com', 'blob.core.windows.net', 'web.core.windows.net'];
+// Spaces and Azure storage were added to the hosts above on 2026-11-29: 14 private spam emails, 3 in Nazario, 1 of 1872 legitimate emails.
 const BUCKET_HOST_PATTERN = /\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com$/;
 /** Gateways to IPFS, where a page cannot be taken down, often carry the name in their own domain. */
 const IPFS_HOST_PATTERN = /(?:^|[.-])ipfs(?:[.-]|$)/;
@@ -56,6 +60,13 @@ const HIDDEN_IN_LINE = new RegExp(`\\p{L}[\\u00AD${HIDDEN}]+\\p{L}`, 'u');
 const HIDDEN_IN_BODY = new RegExp(`\\p{L}[${HIDDEN}]+\\p{L}`, 'gu');
 /** Unlike a sender's name, a subject can hold soft hyphens for a good reason, such as a quoted job title. */
 const HIDDEN_IN_SUBJECT = new RegExp(`\\p{L}[${HIDDEN}]+\\p{L}`, 'u');
+/**
+ * A hidden snippet between two letters, as in Ba<span style="display:none">x7</span>nk, so that a filter reads other
+ * words than you do. Added on 2026-11-29: 1 private spam email and 3 public ones, none of 1872 legitimate emails.
+ */
+const HIDDEN_SPLIT = /(?:\p{L}|&#\d+;)<(span|font|div|b|i)\b[^>]*style\s*=\s*["'][^"']*(?:display\s*:\s*none|font-size\s*:\s*0(?![.\d]))[^"']*["'][^>]*>[^<]{1,20}<\/\1>(?=\p{L}|&#)/giu;
+/** Newsletter layouts hide a snippet here and there. */
+const HIDDEN_SPLIT_MINIMUM = 5;
 const TEXT_DIRECTION_OVERRIDE = /[‭‮]/;
 const HIDDEN_BODY_MINIMUM = 3;
 /** Spam scatters these through most words, while legitimate emails contain them only here and there. */
@@ -240,6 +251,20 @@ function lookalikePattern(brand: string): string {
   return [...brand].map((char) => LOOKALIKES[char] ?? char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('');
 }
 
+/** Some senders put the markup into the text itself, where it arrives escaped. */
+function splitsWords(html: string, text: string): boolean {
+  const unescaped = html.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  return [unescaped, text].some((source) => (source.match(HIDDEN_SPLIT)?.length ?? 0) >= HIDDEN_SPLIT_MINIMUM);
+}
+
+/** Latin letters without their accents, so that "Ļedger" reads as Ledger. Japanese and Cyrillic marks stay. */
+function withoutAccents(text: string): string {
+  return text.normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC');
+}
+
+/** The bank ING is too common as letters, as in "Dipl.-Ing.", so only a sender named exactly like this counts. */
+const ING_DOMAIN_PATTERN = /^ing(?:-diba)?\./;
+
 function mentionsBrand(displayName: string, brand: string): boolean {
   // Word boundaries do not exist in Japanese text.
   if (/^[^\x00-\x7F]+$/.test(brand)) return displayName.includes(brand);
@@ -341,7 +366,8 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     TEXT_DIRECTION_OVERRIDE.test(context.fromName) ||
     TEXT_DIRECTION_OVERRIDE.test(content.subject ?? '') ||
     HIDDEN_IN_SUBJECT.test(content.subject ?? '') && !signedByBrand ||
-    (!signedByBrand && hiddenInBody >= HIDDEN_BODY_MINIMUM && hiddenInBody / bodyLetters > HIDDEN_BODY_DENSITY)
+    (!signedByBrand && hiddenInBody >= HIDDEN_BODY_MINIMUM && hiddenInBody / bodyLetters > HIDDEN_BODY_DENSITY) ||
+    splitsWords(content.bodyHtml ?? '', content.bodyText ?? '')
   ) {
     findings.push({
       code: 'hidden-characters',
@@ -592,12 +618,25 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
     const fromBase = baseDomain(fromDomain);
     const sentThroughBrand = (entry: Brand): boolean =>
       Boolean(context.signedBySender) && SENT_THROUGH_PATTERN.test(fromName) && links.some((link) => isBrandDomain(entry, baseDomain(link.host)));
-    const brand = BRANDS.find((entry) => mentionsBrand(fromName, entry.name) && !isBrandDomain(entry, fromBase) && !sentThroughBrand(entry));
+    const plainName = withoutAccents(fromName);
+    const brand = BRANDS.find((entry) => (mentionsBrand(fromName, entry.name) || mentionsBrand(plainName, entry.name))
+      && !isBrandDomain(entry, fromBase) && !sentThroughBrand(entry))?.name
+      ?? (fromName.trim() === 'ING' && !ING_DOMAIN_PATTERN.test(fromBase) ? 'ING' : undefined);
     if (brand) {
       findings.push({
         code: 'brand-impersonation',
         severity: 'warning',
-        params: { brand: brand.name, domain: fromDomain },
+        params: { brand, domain: fromDomain },
+      });
+    }
+    // A brand's own domain in From that no check confirms. Without any check results nothing can be said.
+    const results = [context.authentication?.spf, context.authentication?.dkim, context.authentication?.dmarc];
+    if (results.some(Boolean) && !results.some((result) => result?.result === 'pass')
+      && BRANDS.some((entry) => entry.domains.includes(fromBase) || fromBase.split('.')[0] === entry.name)) {
+      findings.push({
+        code: 'brand-domain-unverified',
+        severity: 'warning',
+        params: { domain: fromDomain },
       });
     }
   }

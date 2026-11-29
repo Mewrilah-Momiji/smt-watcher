@@ -428,5 +428,8 @@ export const sl: Messages = {
     'date-in-future': { title: 'Datum je v prihodnosti', detail: (p) => `E-pošta trdi, da je bila napisana približno ${p.hours} ur po tem, ko jo je tvoj ponudnik prejel. Pošiljatelji neželene pošte ponaredijo datum, da njihovo sporočilo ostane na vrhu nabiralnika.` },
     'reply-freemail-in-body': { title: 'Prosi za odgovor na brezplačni e-poštni naslov', detail: (p) => `Besedilo te prosi, da pišeš na ${p.address}, brezplačni e-poštni naslov, ki ne pripada pošiljatelju. Goljufi tja preselijo pogovor, stran od računa, s katerega so pisali.` },
     'local-part-as-name': { title: 'Uporablja tvoj naslov kot ime', detail: (p) => `E-pošta te imenuje »${p.name}«, torej del tvojega e-poštnega naslova pred @. Pravi pošiljatelji, ki te poznajo, uporabljajo tvoje pravo ime. Množična sporočila to vstavijo samodejno.` },
+    'old-route-entry': { title: 'Zapis o dostavi je veliko starejši od e-pošte', detail: (p) => `En zapis na poti dostave je datiran ${p.days} dni prej, preden je sporočilo prejel tvoj ponudnik. Programi za neželeno pošto prilepijo stare zapise, da je videti, kot da je sporočilo šlo prek velikih ponudnikov.` },
+    'server-cheap-ending': { title: 'Strežnik pošiljatelja ima poceni ime', detail: (p) => `Sporočilo je predal ${p.host}, ime s končnico, ki stane malo in se pogosto uporablja za neželeno pošto. Podjetja tam redko gostijo svoje poštne strežnike.` },
+    'brand-domain-unverified': { title: 'Naslov blagovne znamke, ki ga ne potrdi nobeno preverjanje', detail: (p) => `Naslov pošiljatelja je na ${p.domain}, znani blagovni znamki, vendar niso uspeli ne SPF, ne DKIM, ne DMARC. Naslov je verjetno ponarejen.` },
   },
 };
