@@ -3,6 +3,9 @@
 name: Deploy
 
 on:
+  # A pushed commit with [deploy] or [check] in its message runs this too, so that a Claude Code session can deploy.
+  push:
+    branches: [dev, 'claude/**']
   workflow_dispatch:
     inputs:
       ref:
@@ -25,13 +28,15 @@ concurrency:
 jobs:
   deploy:
     # The access data exists only in the private repository.
-    if: github.repository == 'Mewrilah-Momiji/smt_watcher_beta'
+    if: github.repository == 'Mewrilah-Momiji/smt_watcher_beta' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy]') || contains(github.event.head_commit.message, '[check]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[deploy]') && 'deploy' || 'check') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -58,11 +63,11 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
       - run: npx vite build --mode senderdb
       - name: Check the server connection
-        if: inputs.mode == 'check'
+        if: env.MODE == 'check'
         run: |
           value() { grep "^$1=" .deploy.env | cut -d= -f2-; }
           ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$(value SSH_USER)@$(value SSH_HOST)" "test -d '$(value SSH_ROOT)'"
           echo "Build and connection work. Nothing was uploaded."
       - name: Upload
-        if: inputs.mode == 'deploy'
+        if: env.MODE == 'deploy'
         run: node scripts/deploy.mjs --sender-db
