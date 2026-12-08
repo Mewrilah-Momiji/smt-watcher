@@ -2,6 +2,7 @@ import './style.css';
 import { setupControls } from './chrome';
 import { SENDER_DB_ENABLED } from './core/contribution';
 import { applyPageTitle, getLang, t } from './i18n';
+import { LEGAL_NOTICES } from './legalNotices';
 import { fixRootLinks, ROOT, useLanguagePage } from './languagePage';
 
 // The operator's details are settings in .env.local, so that a copy of the code does not carry them. The build checks that they are set.
@@ -138,6 +139,25 @@ function help(): HTMLElement[] {
   return [el('h1', m.title), el('p', m.intro), ...sections, el('h2', m.data.title), el('p', m.data.intro), ...list('ul', data), el('p', m.data.cookies), more];
 }
 
+function legalNotices(): HTMLElement {
+  const lang = getLang() === 'de' ? 'de' : 'en';
+  const m = LEGAL_NOTICES[lang];
+  const section = el('section');
+  section.lang = lang;
+  section.append(
+    el('h2', m.adsTitle),
+    el('p', m.ads1),
+    el('p', m.ads2),
+    el('p', m.adsIntro),
+    ...list('ul', m.items),
+    el('p', m.ads3),
+    el('p', m.ads4),
+    el('h2', m.lawTitle),
+    ...[m.law1, m.law2, m.law3, m.law4].map((text) => el('p', text)),
+  );
+  return section;
+}
+
 function render(): void {
   applyPageTitle();
   const m = t().legal;
@@ -162,6 +182,7 @@ function render(): void {
     contactForm(current ? new FormData(current) : null),
     el('h2', m.responsibleTitle),
     el('p', m.responsible(NAME)),
+    legalNotices(),
   );
   if (!current) document.querySelector(location.hash || '#none')?.scrollIntoView();
 }
