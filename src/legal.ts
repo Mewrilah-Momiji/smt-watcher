@@ -10,7 +10,8 @@ const NAME = import.meta.env.VITE_OPERATOR_NAME ?? '';
 const OPERATOR = [NAME, import.meta.env.VITE_OPERATOR_STREET ?? '', import.meta.env.VITE_OPERATOR_CITY ?? ''];
 // Put together in the browser; see vite.config.ts.
 declare const __OPERATOR_EMAIL_CODES__: number[];
-const EMAIL = String.fromCharCode(...__OPERATOR_EMAIL_CODES__);
+// The shift keeps the minifier from joining the address at build time.
+const EMAIL = __OPERATOR_EMAIL_CODES__.map((code) => String.fromCharCode(code - 1)).join('');
 // Tells the server how long filling in took, which stops simple bots. The time is measured on the page
 // instead of read from the device clock, so a clock that is wrong does not drop real messages.
 const OPENED = performance.now();

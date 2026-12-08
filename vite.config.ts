@@ -63,10 +63,10 @@ export default defineConfig(({ mode }) => {
   return {
   base: './',
   envDir: process.cwd(),
-  // The operator's email address goes into the bundle as character codes, so that harvesters do not find it in the files.
+  // The operator's email address goes into the bundle as shifted character codes, so that harvesters do not find it in the files.
   define: {
     __APP_VERSION__: JSON.stringify(version),
-    __OPERATOR_EMAIL_CODES__: JSON.stringify(Array.from(env.VITE_OPERATOR_EMAIL ?? '', (char) => char.charCodeAt(0))),
+    __OPERATOR_EMAIL_CODES__: JSON.stringify(Array.from(env.VITE_OPERATOR_EMAIL ?? '', (char) => char.charCodeAt(0) + 1)),
   },
   ...(mode === 'thunderbird'
     ? {
