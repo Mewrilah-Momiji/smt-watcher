@@ -8,7 +8,9 @@ import { fixRootLinks, ROOT, useLanguagePage } from './languagePage';
 // The operator's details are settings in .env.local, so that a copy of the code does not carry them. The build checks that they are set.
 const NAME = import.meta.env.VITE_OPERATOR_NAME ?? '';
 const OPERATOR = [NAME, import.meta.env.VITE_OPERATOR_STREET ?? '', import.meta.env.VITE_OPERATOR_CITY ?? ''];
-const EMAIL = import.meta.env.VITE_OPERATOR_EMAIL ?? '';
+// Put together in the browser; see vite.config.ts.
+declare const __OPERATOR_EMAIL_CODES__: number[];
+const EMAIL = String.fromCharCode(...__OPERATOR_EMAIL_CODES__);
 // Tells the server how long filling in took, which stops simple bots. The time is measured on the page
 // instead of read from the device clock, so a clock that is wrong does not drop real messages.
 const OPENED = performance.now();

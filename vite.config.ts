@@ -63,7 +63,11 @@ export default defineConfig(({ mode }) => {
   return {
   base: './',
   envDir: process.cwd(),
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  // The operator's email address goes into the bundle as character codes, so that harvesters do not find it in the files.
+  define: {
+    __APP_VERSION__: JSON.stringify(version),
+    __OPERATOR_EMAIL_CODES__: JSON.stringify(Array.from(env.VITE_OPERATOR_EMAIL ?? '', (char) => char.charCodeAt(0))),
+  },
   ...(mode === 'thunderbird'
     ? {
         root: 'extensions/thunderbird',
@@ -127,6 +131,20 @@ export default defineConfig(({ mode }) => {
         }
         const missing = ['VITE_OPERATOR_NAME', 'VITE_OPERATOR_STREET', 'VITE_OPERATOR_CITY', 'VITE_OPERATOR_EMAIL'].filter((key) => !config.env[key]);
         if (missing.length > 0) throw new Error(`.env.local lacks ${missing.join(', ')}. Copy .env.example to .env.local and fill it in.`);
+      },
+    },
+    {
+      // Stops the build if the operator's email address still ends up readable in a file of the page.
+      name: 'no-plain-email',
+      apply: 'build',
+      enforce: 'post',
+      generateBundle(_options, bundle) {
+        const email = env.VITE_OPERATOR_EMAIL;
+        if (mode === 'thunderbird' || !email) return;
+        for (const [file, output] of Object.entries(bundle)) {
+          const content = output.type === 'chunk' ? output.code : String(output.source);
+          if (content.includes(email)) this.error(`${file} contains the operator's email address in plain text.`);
+        }
       },
     },
     {
