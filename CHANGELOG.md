@@ -4,6 +4,10 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.73 - 2026-12-08
+
+- The imprint now contains an objection to direct marketing and a note on applicable law, in German and English.
+
 ## 0.5.72 - 2026-11-29
 
 - New sign: an entry of the delivery route that is more than half a year older than the arrival, as spam templates paste in.
