@@ -405,7 +405,7 @@ export const it: Messages = {
     'risky-attachment': { title: 'Allegato rischioso', detail: (p) => `L’allegato «${p.name}» può eseguire codice o aprire una falsa pagina di accesso. Non aprirlo.` },
     'hidden-characters': { title: 'Caratteri invisibili nelle parole', detail: () => 'Il testo contiene caratteri invisibili all’interno delle parole. Le truffe li usano per aggirare i filtri antispam.' },
     'styled-letters': { title: 'Lettere camuffate', detail: () => 'Il testo usa lettere matematiche decorative che sembrano soltanto normali. Le truffe le usano per aggirare i filtri antispam.' },
-    'unfilled-placeholder': { title: 'Segnaposto non compilato', detail: () => 'Il nome del mittente o l’oggetto contiene un campo modello come [first_name] mai compilato. Gli invii di massa li lasciano in giro.' },
+    'unfilled-placeholder': { title: 'Segnaposto non compilato', detail: () => 'Il nome del mittente, l’oggetto o una riga d’intestazione contiene un campo modello come [first_name] o {{name}} mai compilato. Gli invii di massa li lasciano in giro.' },
     'garbled-sender-name': { title: 'Nome del mittente illeggibile', detail: () => 'Il nome del mittente contiene caratteri speciali rovinati. Le aziende che inviano correttamente raramente hanno questo problema.' },
     'fake-reply': { title: 'Finge di essere una risposta', detail: () => 'L’oggetto sembra una risposta o un inoltro, ma l’e-mail non appartiene ad alcuna conversazione.' },
     'address-in-subject': { title: 'Il tuo indirizzo è nell’oggetto', detail: () => 'Gli invii di massa aggiungono l’indirizzo automaticamente per sembrare personali.' },
@@ -431,5 +431,8 @@ export const it: Messages = {
     'old-route-entry': { title: 'Una voce di consegna è molto più vecchia dell’e-mail', detail: (p) => `Una voce del percorso di consegna è datata ${p.days} giorni prima che il tuo provider ricevesse l’e-mail. I programmi di spam incollano voci vecchie per far credere che l’e-mail sia passata da grandi provider.` },
     'server-cheap-ending': { title: 'Il server che invia ha un nome a basso costo', detail: (p) => `L’e-mail è stata consegnata da ${p.host}, un nome con una terminazione che costa poco ed è spesso usata per lo spam. Le aziende raramente vi tengono i loro server di posta.` },
     'brand-domain-unverified': { title: 'Indirizzo di un marchio che nessun controllo conferma', detail: (p) => `L’indirizzo del mittente è presso ${p.domain}, un marchio noto, ma né SPF, né DKIM, né DMARC sono stati superati. Probabilmente l’indirizzo è falsificato.` },
+    'mass-mailer-script': { title: 'Inviata da uno script di invio di massa', detail: (p) => `L’e-mail indica «${p.mailer}» come programma di invio: uno script fatto in casa per invii di massa o un nome casuale, come quelli usati dai programmi di spam.` },
+    'relayed-other-sender': { title: 'Scritta prima da un altro indirizzo', detail: (p) => `Gmail ha annotato che l’e-mail è stata scritta prima da ${p.address}, non dall’indirizzo del mittente mostrato. Gli spammer inviano tramite account Gmail altrui e mostrano un altro mittente.` },
+    'freemail-subdomain': { title: 'Indirizzo inventato presso un servizio di posta gratuito', detail: (p) => `L’indirizzo del mittente è presso ${p.domain}. ${p.provider} non assegna a nessuno indirizzi sotto un sottodominio simile, quindi l’indirizzo è inventato.` },
   },
 };

@@ -405,7 +405,7 @@ export const pl: Messages = {
     'risky-attachment': { title: 'Ryzykowny załącznik', detail: (p) => `Załącznik „${p.name}” może uruchomić kod lub otworzyć fałszywą stronę logowania. Nie otwieraj go.` },
     'hidden-characters': { title: 'Niewidoczne znaki w słowach', detail: () => 'Tekst zawiera niewidoczne znaki wewnątrz słów. Oszuści używają ich, aby ominąć filtry antyspamowe.' },
     'styled-letters': { title: 'Zamaskowane litery', detail: () => 'Tekst używa ozdobnych liter matematycznych, które tylko wyglądają jak zwykłe. Oszuści używają ich, aby ominąć filtry antyspamowe.' },
-    'unfilled-placeholder': { title: 'Niewypełnione pole szablonu', detail: () => 'Nazwa nadawcy lub temat zawiera pole szablonu, na przykład [first_name], którego nigdy nie wypełniono. Masowi nadawcy zostawiają takie ślady.' },
+    'unfilled-placeholder': { title: 'Niewypełnione pole szablonu', detail: () => 'Nazwa nadawcy, temat lub wiersz nagłówka zawiera pole szablonu, na przykład [first_name] lub {{name}}, którego nigdy nie wypełniono. Masowi nadawcy zostawiają takie ślady.' },
     'garbled-sender-name': { title: 'Zniekształcona nazwa nadawcy', detail: () => 'Nazwa nadawcy zawiera uszkodzone znaki specjalne. Firmy, które wysyłają poprawnie, rzadko mają ten problem.' },
     'fake-reply': { title: 'Udaje odpowiedź', detail: () => 'Temat wygląda jak odpowiedź lub przekazanie, ale wiadomość nie należy do żadnej rozmowy.' },
     'address-in-subject': { title: 'Twój adres jest w temacie', detail: () => 'Masowe wysyłki dodają adres automatycznie, aby wyglądać na osobiste.' },
@@ -431,5 +431,8 @@ export const pl: Messages = {
     'old-route-entry': { title: 'Wpis o doręczeniu jest znacznie starszy niż e-mail', detail: (p) => `Jeden wpis na trasie doręczenia ma datę o ${p.days} dni wcześniejszą niż odbiór przez twojego dostawcę. Programy spamujące wklejają stare wpisy, aby wyglądało, że e-mail przeszedł przez dużych dostawców.` },
     'server-cheap-ending': { title: 'Serwer wysyłający ma tanią nazwę', detail: (p) => `E-mail przekazał ${p.host}, nazwa z końcówką, która kosztuje niewiele i często służy do spamu. Firmy rzadko trzymają tam swoje serwery pocztowe.` },
     'brand-domain-unverified': { title: 'Adres marki, którego nie potwierdza żadna kontrola', detail: (p) => `Adres nadawcy jest w domenie ${p.domain} znanej marki, ale nie przeszły ani SPF, ani DKIM, ani DMARC. Adres jest prawdopodobnie sfałszowany.` },
+    'mass-mailer-script': { title: 'Wysłane skryptem do masowej wysyłki', detail: (p) => `E-mail podaje „${p.mailer}” jako program wysyłający: domowej roboty skrypt do masowej wysyłki albo losową nazwę, jakich używają programy spamerskie.` },
+    'relayed-other-sender': { title: 'Najpierw napisane z innego adresu', detail: (p) => `Gmail odnotował, że e-mail został najpierw napisany z ${p.address}, a nie z wyświetlanego adresu nadawcy. Spamerzy wysyłają przez cudze konta Gmail i pokazują innego nadawcę.` },
+    'freemail-subdomain': { title: 'Zmyślony adres w darmowej usłudze poczty', detail: (p) => `Adres nadawcy jest w domenie ${p.domain}. ${p.provider} nie daje nikomu adresów w takiej subdomenie, więc adres jest zmyślony.` },
   },
 };

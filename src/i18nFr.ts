@@ -405,7 +405,7 @@ export const fr: Messages = {
     'risky-attachment': { title: 'Pièce jointe risquée', detail: (p) => `La pièce jointe « ${p.name} » peut exécuter du code ou ouvrir une fausse page de connexion. Ne l’ouvre pas.` },
     'hidden-characters': { title: 'Caractères invisibles dans les mots', detail: () => 'Le texte contient des caractères invisibles au milieu des mots. Les arnaques s’en servent pour passer les filtres anti-spam.' },
     'styled-letters': { title: 'Lettres déguisées', detail: () => 'Le texte utilise des lettres mathématiques décoratives qui ressemblent seulement à des lettres normales. Les arnaques s’en servent pour passer les filtres anti-spam.' },
-    'unfilled-placeholder': { title: 'Champ de modèle non rempli', detail: () => 'Le nom de l’expéditeur ou l’objet contient un champ de modèle comme [first_name] qui n’a jamais été rempli. Les envois de masse en laissent traîner.' },
+    'unfilled-placeholder': { title: 'Champ de modèle non rempli', detail: () => 'Le nom de l’expéditeur, l’objet ou une ligne d’en-tête contient un champ de modèle comme [first_name] ou {{name}} qui n’a jamais été rempli. Les envois de masse en laissent traîner.' },
     'garbled-sender-name': { title: 'Nom d’expéditeur illisible', detail: () => 'Le nom de l’expéditeur contient des caractères spéciaux cassés. Les entreprises qui envoient correctement ont rarement ce problème.' },
     'fake-reply': { title: 'Se fait passer pour une réponse', detail: () => 'L’objet ressemble à une réponse ou à un transfert, mais le courriel n’appartient à aucune conversation.' },
     'address-in-subject': { title: 'Ton adresse figure dans l’objet', detail: () => 'Les envois de masse ajoutent l’adresse automatiquement pour paraître personnels.' },
@@ -431,5 +431,8 @@ export const fr: Messages = {
     'old-route-entry': { title: 'Une entrée d’acheminement est bien plus ancienne que l’e-mail', detail: (p) => `Une entrée du trajet d’acheminement est datée de ${p.days} jours avant la réception par ton fournisseur. Les programmes de spam collent d’anciennes entrées pour faire croire que l’e-mail est passé par de grands fournisseurs.` },
     'server-cheap-ending': { title: 'Le serveur d’envoi porte un nom bon marché', detail: (p) => `L’e-mail a été remis par ${p.host}, un nom dont la terminaison coûte peu et sert souvent au spam. Les entreprises y placent rarement leurs serveurs de messagerie.` },
     'brand-domain-unverified': { title: 'Adresse d’une marque qu’aucun contrôle ne confirme', detail: (p) => `L’adresse de l’expéditeur est chez ${p.domain}, une marque connue, mais ni SPF, ni DKIM, ni DMARC n’ont réussi. L’adresse est probablement falsifiée.` },
+    'mass-mailer-script': { title: 'Envoyé par un script d’envoi de masse', detail: (p) => `L’e-mail indique « ${p.mailer} » comme programme d’envoi : un script maison pour les envois de masse ou un nom aléatoire, comme en utilisent les programmes de spam.` },
+    'relayed-other-sender': { title: 'Écrit d’abord depuis une autre adresse', detail: (p) => `Gmail a noté que l’e-mail a d’abord été écrit depuis ${p.address}, et non depuis l’adresse d’expéditeur affichée. Les spammeurs envoient par des comptes Gmail empruntés et affichent un autre expéditeur.` },
+    'freemail-subdomain': { title: 'Adresse inventée chez un service de messagerie gratuit', detail: (p) => `L’adresse de l’expéditeur est chez ${p.domain}. ${p.provider} ne donne à personne d’adresse sous un tel sous-domaine, l’adresse est donc inventée.` },
   },
 };

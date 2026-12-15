@@ -405,7 +405,7 @@ export const es: Messages = {
     'risky-attachment': { title: 'Adjunto peligroso', detail: (p) => `El adjunto «${p.name}» puede ejecutar código o abrir una página de acceso falsa. No lo abras.` },
     'hidden-characters': { title: 'Caracteres invisibles dentro de palabras', detail: () => 'El texto contiene caracteres invisibles dentro de palabras. Las estafas los usan para esquivar los filtros de spam.' },
     'styled-letters': { title: 'Letras disfrazadas', detail: () => 'El texto usa letras matemáticas decorativas que solo parecen normales. Las estafas las usan para esquivar los filtros de spam.' },
-    'unfilled-placeholder': { title: 'Campo de plantilla sin rellenar', detail: () => 'El nombre del remitente o el asunto contiene un campo de plantilla como [first_name] que nunca se rellenó. Los envíos masivos dejan cosas así.' },
+    'unfilled-placeholder': { title: 'Campo de plantilla sin rellenar', detail: () => 'El nombre del remitente, el asunto o una línea de cabecera contiene un campo de plantilla como [first_name] o {{name}} que nunca se rellenó. Los envíos masivos dejan cosas así.' },
     'garbled-sender-name': { title: 'Nombre de remitente corrupto', detail: () => 'El nombre del remitente contiene caracteres especiales rotos. Las empresas que envían correctamente rara vez lo tienen.' },
     'fake-reply': { title: 'Finge ser una respuesta', detail: () => 'El asunto parece una respuesta o un reenvío, pero el correo no pertenece a ninguna conversación.' },
     'address-in-subject': { title: 'Tu dirección está en el asunto', detail: () => 'Los envíos masivos añaden la dirección automáticamente para parecer personales.' },
@@ -431,5 +431,8 @@ export const es: Messages = {
     'old-route-entry': { title: 'Una entrada de entrega es mucho más antigua que el correo', detail: (p) => `Una entrada de la ruta de entrega está fechada ${p.days} días antes de que tu proveedor recibiera el correo. Los programas de spam pegan entradas antiguas para que parezca que el correo pasó por grandes proveedores.` },
     'server-cheap-ending': { title: 'El servidor que envía tiene un nombre barato', detail: (p) => `El correo fue entregado por ${p.host}, un nombre con una terminación que cuesta poco y se usa a menudo para spam. Las empresas rara vez tienen ahí sus servidores de correo.` },
     'brand-domain-unverified': { title: 'Dirección de una marca que ninguna comprobación confirma', detail: (p) => `La dirección del remitente está en ${p.domain}, una marca conocida, pero no superó ni SPF, ni DKIM, ni DMARC. Probablemente la dirección está falsificada.` },
+    'mass-mailer-script': { title: 'Enviado por un script de envío masivo', detail: (p) => `El correo indica «${p.mailer}» como programa de envío: un script casero para envíos masivos o un nombre aleatorio, como los que usan los programas de spam.` },
+    'relayed-other-sender': { title: 'Escrito primero desde otra dirección', detail: (p) => `Gmail anotó que el correo se escribió primero desde ${p.address}, no desde la dirección de remitente que se muestra. Los spammers envían a través de cuentas de Gmail ajenas y muestran otro remitente.` },
+    'freemail-subdomain': { title: 'Dirección inventada en un servicio de correo gratuito', detail: (p) => `La dirección del remitente está en ${p.domain}. ${p.provider} no da a nadie direcciones bajo un subdominio así, por lo que la dirección es inventada.` },
   },
 };

@@ -405,7 +405,7 @@ export const da: Messages = {
     'risky-attachment': { title: 'Risikabel vedhæftet fil', detail: (p) => `Den vedhæftede fil “${p.name}” kan køre kode eller åbne en falsk login-side. Åbn den ikke.` },
     'hidden-characters': { title: 'Usynlige tegn i ord', detail: () => 'Teksten indeholder usynlige tegn inde i ord. Svindlere bruger dem til at komme uden om spamfiltre.' },
     'styled-letters': { title: 'Forklædte bogstaver', detail: () => 'Teksten bruger dekorative matematiske bogstaver, der kun ligner almindelige. Svindlere bruger dem til at komme uden om spamfiltre.' },
-    'unfilled-placeholder': { title: 'Ikke-udfyldt pladsholder', detail: () => 'Afsenderens navn eller emnet indeholder et skabelonfelt som [first_name], der aldrig blev udfyldt. Masseudsendere efterlader den slags.' },
+    'unfilled-placeholder': { title: 'Ikke-udfyldt pladsholder', detail: () => 'Afsenderens navn, emnet eller en headerlinje indeholder et skabelonfelt som [first_name] eller {{name}}, der aldrig blev udfyldt. Masseudsendere efterlader den slags.' },
     'garbled-sender-name': { title: 'Forvansket afsendernavn', detail: () => 'Afsenderens navn indeholder ødelagte specialtegn. Virksomheder, der sender korrekt, har sjældent dette.' },
     'fake-reply': { title: 'Udgiver sig for at være et svar', detail: () => 'Emnet ligner et svar eller en videresendelse, men e-mailen hører ikke til nogen samtale.' },
     'address-in-subject': { title: 'Din adresse står i emnet', detail: () => 'Masseudsendelser tilføjer adressen automatisk for at virke personlige.' },
@@ -431,5 +431,8 @@ export const da: Messages = {
     'old-route-entry': { title: 'En leveringspost er langt ældre end e-mailen', detail: (p) => `En post i leveringsruten er dateret ${p.days} dage før, din udbyder modtog e-mailen. Spamprogrammer indsætter gamle poster, så det ser ud, som om e-mailen har passeret store udbydere.` },
     'server-cheap-ending': { title: 'Den afsendende server har et billigt navn', detail: (p) => `E-mailen blev afleveret af ${p.host}, et navn med en endelse, der koster lidt og ofte bruges til spam. Firmaer driver sjældent deres mailservere under den.` },
     'brand-domain-unverified': { title: 'Et mærkes adresse, som ingen kontrol bekræfter', detail: (p) => `Afsenderadressen ligger på ${p.domain}, et kendt mærke, men hverken SPF, DKIM eller DMARC bestod. Adressen er sandsynligvis forfalsket.` },
+    'mass-mailer-script': { title: 'Sendt af et script til masseudsendelser', detail: (p) => `E-mailen angiver »${p.mailer}« som afsenderprogram: et hjemmelavet script til masseudsendelser eller et tilfældigt navn, som spamprogrammer bruger.` },
+    'relayed-other-sender': { title: 'Først skrevet fra en anden adresse', detail: (p) => `Gmail har noteret, at e-mailen først blev skrevet fra ${p.address}, ikke fra den viste afsenderadresse. Spammere sender via lånte Gmail-konti og viser en anden afsender.` },
+    'freemail-subdomain': { title: 'Opdigtet adresse hos en gratis maildienst', detail: (p) => `Afsenderadressen ligger på ${p.domain}. ${p.provider} giver ingen en adresse under et sådant underdomæne, så adressen er opdigtet.` },
   },
 };

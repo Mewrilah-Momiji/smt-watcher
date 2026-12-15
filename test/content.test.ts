@@ -620,3 +620,33 @@ describe('patterns added on 2026-11-29', () => {
     expect(codes({}, 'Bank', 'shop.example', auth(none))).toEqual([]);
   });
 });
+
+describe('patterns added on 2026-12-15', () => {
+  it('counts abre.ai and share.google as shorteners, Apps Script and justpaste.it as public hosting', () => {
+    expect(codes({ bodyText: 'https://abre.ai/xyz' })).toEqual(['link-shortener']);
+    expect(codes({ bodyText: 'https://share.google/abc' })).toEqual(['link-shortener']);
+    expect(codes({ bodyText: 'https://script.google.com/macros/s/abc/exec' })).toEqual(['link-public-host']);
+    expect(codes({ bodyText: 'https://justpaste.it/ik1y7' })).toEqual(['link-public-host']);
+  });
+
+  it('knows more wording of fake liquidation sales', () => {
+    expect(codes({ bodyText: 'als beauftragte Kanzlei eines StaRUG-Verfahrens senden wir den Katalog' })).toEqual(['liquidation-offer']);
+    expect(codes({ bodyText: 'ein paar Dinge aus einer Betriebsauflösung' })).toEqual(['liquidation-offer']);
+    expect(codes({ bodyText: '54 Positionen, die zur Veräußerung freigegeben sind' })).toEqual(['liquidation-offer']);
+    expect(codes({ bodyText: 'Wir lösen unser Depot in Düsseldorf auf' })).toEqual(['liquidation-offer']);
+    expect(codes({ bodyText: 'Die Starugbahn fährt heute nicht' })).toEqual([]);
+  });
+
+  it('knows Advanzia, Interactive Brokers and HUK-COBURG', () => {
+    expect(codes({}, 'Advanzia Bank S.A.', 'golfershikshajain.example')).toEqual(['brand-impersonation']);
+    expect(codes({}, 'Interactive Brokers Secure', 'bwibrg.example')).toEqual(['brand-impersonation']);
+    expect(codes({}, 'Interactive Brokers', 'interactivebrokers.com')).toEqual([]);
+    expect(codes({}, 'HUK-COBURG', 'lgzgjocmaxz.example')).toEqual(['brand-impersonation']);
+    expect(codes({}, 'HUK-COBURG', 'huk.de')).toEqual([]);
+  });
+
+  it('leaves template fields in the text alone, as build scripts and newsletters quote them', () => {
+    expect(codes({ bodyText: 'name: ${{ github.workflow }}' })).toEqual([]);
+    expect(codes({ bodyText: 'Hallo {{email}}, Ihr Konto' })).toEqual([]);
+  });
+});

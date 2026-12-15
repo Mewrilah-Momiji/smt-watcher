@@ -24,6 +24,8 @@ export interface MailContext {
   authentication?: AuthSummary;
   /** The email came through a mailing list, where people share their own addresses. */
   isList?: boolean;
+  /** A header line carries a template field that was never filled in. */
+  headerPlaceholder?: boolean;
 }
 
 export interface MailLink {
@@ -32,11 +34,13 @@ export interface MailLink {
   visibleText: string | null;
 }
 
-const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd'];
+const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google'];
+// abre.ai and share.google were added on 2026-12-15: 13 private spam emails, none of 1872 legitimate ones.
 
 /** Free hosting that lets anyone publish a page under a well-known domain. */
 // The hosts after r2.dev carried 60 of 481 phishing emails in the public Nazario corpus of 2025 and none of the owner's emails, measured on 2026-11-04.
-const PUBLIC_FILE_HOSTS = ['storage.googleapis.com', 'firebasestorage.googleapis.com', 'docs.google.com', 'drive.google.com', 'sites.google.com', 'forms.gle', 'web.app', 'pages.dev', 'r2.dev', 'ipfs.io', 'dweb.link', 'vercel.app', 'netlify.app', 'glitch.me', 'replit.app', 'bubbleapps.io', 'contabostorage.com', 'workers.dev', 'firebaseapp.com', 'run.app', 'digitaloceanspaces.com', 'blob.core.windows.net', 'web.core.windows.net'];
+const PUBLIC_FILE_HOSTS = ['storage.googleapis.com', 'firebasestorage.googleapis.com', 'docs.google.com', 'drive.google.com', 'sites.google.com', 'forms.gle', 'web.app', 'pages.dev', 'r2.dev', 'ipfs.io', 'dweb.link', 'vercel.app', 'netlify.app', 'glitch.me', 'replit.app', 'bubbleapps.io', 'contabostorage.com', 'workers.dev', 'firebaseapp.com', 'run.app', 'digitaloceanspaces.com', 'blob.core.windows.net', 'web.core.windows.net', 'script.google.com', 'justpaste.it'];
+// Google Apps Script and justpaste.it were added on 2026-12-15: 7 private spam emails, none of 1872 legitimate ones.
 // Spaces and Azure storage were added to the hosts above on 2026-11-29: 14 private spam emails, 3 in Nazario, 1 of 1872 legitimate emails.
 const BUCKET_HOST_PATTERN = /\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com$/;
 /** Gateways to IPFS, where a page cannot be taken down, often carry the name in their own domain. */
@@ -118,7 +122,9 @@ const SHIPPING_FEE_PATTERN = /versandkosten|versandgeb[üu]hr|(?:shipping|delive
 // Text pushed far below the message, where no reader scrolls, to feed spam filters harmless words.
 // Measured on 2026-11-07: 2 of 242 private spam emails, none of 1872 legitimate ones.
 const FILLER_SPACER_PATTERN = /(?:padding|margin)-top\s*:\s*\d{4,}px/i;
-const LIQUIDATION_PATTERN = /insolvenz(?:verfahren|verwertung|verkauf|ware)|verwertungsverfahren/i;
+// Fake lawyers and dealers sell goods from an insolvency or a closed business, against payment in advance.
+// The wording after verwertungsverfahren was added on 2026-12-15: 10 private spam emails, none of 1872 legitimate ones.
+const LIQUIDATION_PATTERN = /insolvenz(?:verfahren|verwertung|verkauf|ware)|verwertungsverfahren|\bstarug\b|betriebsaufl[öo]sung|bestand eines betriebs|aus einem laufenden verfahren|zur ver[äa]u[ßs]erung freigegeben|finanzierungsr[üu]ckl[äa]ufer|l[öo]sen unser (?:depot|lager)/i;
 // Measured on 2026-11-06 on the private test set: 1 of 239 spam emails, none of 1872 legitimate ones.
 const CRYPTO_RECOVERY_PATTERN = /(r[üu]ckgewinnung|wiederherstellung|recover(?:y|ing)?)\b[^.]{0,80}(krypto|crypto|forex|investition|investment)|(krypto|crypto|forex)[^.]{0,80}(r[üu]ckgewinnung|recover)/i;
 // Sextortion: a Bitcoin wallet together with at least two kinds of threat. Measured on 2026-11-08: 1 of 244 private spam emails,
@@ -382,7 +388,7 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     });
   }
 
-  if (UNFILLED_PLACEHOLDER.test(`${fromName}\n${subject}`)) {
+  if (UNFILLED_PLACEHOLDER.test(`${fromName}\n${subject}`) || context.headerPlaceholder) {
     findings.push({
       code: 'unfilled-placeholder',
       severity: 'warning',

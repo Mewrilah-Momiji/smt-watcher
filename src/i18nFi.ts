@@ -405,7 +405,7 @@ export const fi: Messages = {
     'risky-attachment': { title: 'Vaarallinen liite', detail: (p) => `Liite ”${p.name}” voi suorittaa koodia tai avata väärennetyn kirjautumissivun. Älä avaa sitä.` },
     'hidden-characters': { title: 'Näkymättömiä merkkejä sanojen sisällä', detail: () => 'Tekstissä on näkymättömiä merkkejä sanojen sisällä. Huijarit käyttävät niitä roskapostisuodattimien ohittamiseen.' },
     'styled-letters': { title: 'Naamioituja kirjaimia', detail: () => 'Tekstissä käytetään koristeellisia matemaattisia kirjaimia, jotka vain näyttävät tavallisilta. Huijarit käyttävät niitä roskapostisuodattimien ohittamiseen.' },
-    'unfilled-placeholder': { title: 'Täyttämätön paikkamerkki', detail: () => 'Lähettäjän nimessä tai aiheessa on mallipohjan kenttä, kuten [first_name], jota ei koskaan täytetty. Joukkolähettäjät jättävät tällaista jälkeensä.' },
+    'unfilled-placeholder': { title: 'Täyttämätön paikkamerkki', detail: () => 'Lähettäjän nimessä, aiheessa tai otsakerivillä on mallipohjan kenttä, kuten [first_name] tai {{name}}, jota ei koskaan täytetty. Joukkolähettäjät jättävät tällaista jälkeensä.' },
     'garbled-sender-name': { title: 'Sotkeutunut lähettäjän nimi', detail: () => 'Lähettäjän nimessä on rikkinäisiä erikoismerkkejä. Oikein lähettävillä yrityksillä tätä esiintyy harvoin.' },
     'fake-reply': { title: 'Esiintyy vastauksena', detail: () => 'Aihe näyttää vastaukselta tai välitetyltä viestiltä, mutta sähköposti ei kuulu mihinkään keskusteluun.' },
     'address-in-subject': { title: 'Osoitteesi on aiheessa', detail: () => 'Joukkolähetykset lisäävät osoitteen automaattisesti näyttääkseen henkilökohtaisilta.' },
@@ -431,5 +431,8 @@ export const fi: Messages = {
     'old-route-entry': { title: 'Toimitusmerkintä on paljon sähköpostia vanhempi', detail: (p) => `Yksi toimitusreitin merkintä on päivätty ${p.days} päivää ennen kuin palveluntarjoajasi vastaanotti viestin. Roskapostiohjelmat liittävät vanhoja merkintöjä, jotta näyttäisi siltä, että viesti on kulkenut suurten palveluntarjoajien kautta.` },
     'server-cheap-ending': { title: 'Lähettävällä palvelimella on halpa nimi', detail: (p) => `Viestin luovutti ${p.host}, jonka nimen pääte maksaa vähän ja jota käytetään usein roskapostiin. Yritykset pitävät harvoin sähköpostipalvelimiaan sen alla.` },
     'brand-domain-unverified': { title: 'Brändin osoite, jota mikään tarkistus ei vahvista', detail: (p) => `Lähettäjän osoite on verkkotunnuksessa ${p.domain}, joka kuuluu tunnetulle brändille, mutta SPF, DKIM tai DMARC ei läpäissyt. Osoite on todennäköisesti väärennetty.` },
+    'mass-mailer-script': { title: 'Lähetetty joukkopostitusskriptillä', detail: (p) => `Sähköposti ilmoittaa lähetysohjelmakseen ”${p.mailer}”: itse tehdyn joukkopostitusskriptin tai satunnaisen nimen, jollaisia roskapostiohjelmat käyttävät.` },
+    'relayed-other-sender': { title: 'Kirjoitettu ensin toisesta osoitteesta', detail: (p) => `Gmail on merkinnyt, että sähköposti kirjoitettiin ensin osoitteesta ${p.address} eikä näytetystä lähettäjän osoitteesta. Roskapostittajat lähettävät lainattujen Gmail-tilien kautta ja näyttävät toisen lähettäjän.` },
+    'freemail-subdomain': { title: 'Keksitty osoite ilmaisessa sähköpostipalvelussa', detail: (p) => `Lähettäjän osoite on verkkotunnuksessa ${p.domain}. ${p.provider} ei anna kenellekään osoitetta tällaisen aliverkkotunnuksen alle, joten osoite on keksitty.` },
   },
 };

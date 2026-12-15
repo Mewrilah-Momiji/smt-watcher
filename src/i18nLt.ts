@@ -405,7 +405,7 @@ export const lt: Messages = {
     'risky-attachment': { title: 'Rizikingas priedas', detail: (p) => `Priedas „${p.name}“ gali paleisti kodą arba atidaryti netikrą prisijungimo puslapį. Neatidaryk jo.` },
     'hidden-characters': { title: 'Nematomi simboliai žodžiuose', detail: () => 'Tekste žodžių viduje yra nematomų simbolių. Sukčiai juos naudoja šlamšto filtrams apeiti.' },
     'styled-letters': { title: 'Užmaskuotos raidės', detail: () => 'Tekste naudojamos dekoratyvios matematinės raidės, kurios tik atrodo kaip įprastos. Sukčiai jas naudoja šlamšto filtrams apeiti.' },
-    'unfilled-placeholder': { title: 'Neužpildytas vietos rezervavimo laukas', detail: () => 'Siuntėjo varde ar temoje yra šablono laukas, pavyzdžiui, [first_name], kuris niekada nebuvo užpildytas. Masiniai siuntėjai palieka tokių dalykų.' },
+    'unfilled-placeholder': { title: 'Neužpildytas vietos rezervavimo laukas', detail: () => 'Siuntėjo varde, temoje ar antraštės eilutėje yra šablono laukas, pavyzdžiui, [first_name] ar {{name}}, kuris niekada nebuvo užpildytas. Masiniai siuntėjai palieka tokių dalykų.' },
     'garbled-sender-name': { title: 'Iškraipytas siuntėjo vardas', detail: () => 'Siuntėjo varde yra sugadintų specialiųjų simbolių. Įmonėms, kurios siunčia tvarkingai, taip nutinka retai.' },
     'fake-reply': { title: 'Apsimeta atsakymu', detail: () => 'Tema atrodo kaip atsakymas ar persiuntimas, bet laiškas nepriklauso jokiam pokalbiui.' },
     'address-in-subject': { title: 'Tavo adresas yra temoje', detail: () => 'Masiniai laiškai automatiškai prideda adresą, kad atrodytų asmeniški.' },
@@ -431,5 +431,8 @@ export const lt: Messages = {
     'old-route-entry': { title: 'Pristatymo įrašas daug senesnis už laišką', detail: (p) => `Vienas pristatymo kelio įrašas datuotas ${p.days} d. anksčiau, nei tavo paslaugų teikėjas gavo laišką. Šiukšlių programos įklijuoja senus įrašus, kad atrodytų, jog laiškas ėjo per didelius teikėjus.` },
     'server-cheap-ending': { title: 'Siunčiančio serverio vardas pigus', detail: (p) => `Laišką perdavė ${p.host} – vardas su galūne, kuri kainuoja mažai ir dažnai naudojama šiukšlėms. Įmonės ten retai laiko savo pašto serverius.` },
     'brand-domain-unverified': { title: 'Prekės ženklo adresas, kurio nepatvirtina joks patikrinimas', detail: (p) => `Siuntėjo adresas yra ${p.domain}, žinomo prekės ženklo, tačiau nepraėjo nei SPF, nei DKIM, nei DMARC. Adresas tikriausiai suklastotas.` },
+    'mass-mailer-script': { title: 'Išsiųsta masinio siuntimo scenarijumi', detail: (p) => `Laiške kaip siuntimo programa nurodyta „${p.mailer}“: pačių sukurtas masinio siuntimo scenarijus arba atsitiktinis pavadinimas, kokius naudoja šlamšto programos.` },
+    'relayed-other-sender': { title: 'Iš pradžių parašyta iš kito adreso', detail: (p) => `Gmail pažymėjo, kad laiškas iš pradžių parašytas iš ${p.address}, o ne iš rodomo siuntėjo adreso. Šlamšto siuntėjai siunčia per svetimas Gmail paskyras ir rodo kitą siuntėją.` },
+    'freemail-subdomain': { title: 'Išgalvotas adresas nemokamoje el. pašto tarnyboje', detail: (p) => `Siuntėjo adresas yra ${p.domain}. ${p.provider} niekam nesuteikia adresų tokiame subdomene, todėl adresas išgalvotas.` },
   },
 };

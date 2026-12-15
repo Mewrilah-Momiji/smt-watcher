@@ -92,6 +92,10 @@ export const BRANDS: Brand[] = [
   { name: 'revolut', domains: [] },
   { name: 'n26', domains: [] },
   { name: 'targobank', domains: [] },
+  // The next three were added on 2026-12-15: 5 private spam emails, none of 1872 legitimate ones.
+  { name: 'advanzia', domains: ['gebuhrenfrei.com'] },
+  { name: 'interactive brokers', domains: ['ibkr.com'] },
+  { name: 'huk-coburg', domains: ['huk.de', 'huk24.de'] },
   { name: 'santander', domains: [], manyDomains: true },
   { name: 'hypovereinsbank', domains: ['hvb.de', 'unicredit.de'] },
   { name: 'trade republic', domains: ['traderepublic.com'] },

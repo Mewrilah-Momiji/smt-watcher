@@ -440,7 +440,7 @@ const en = {
     'risky-attachment': { title: 'Risky attachment', detail: (p) => `The attachment "${p.name}" can run code or open a fake login page. Do not open it.` },
     'hidden-characters': { title: 'Invisible characters inside words', detail: () => 'The text contains invisible characters within words. Scams use them to get past spam filters.' },
     'styled-letters': { title: 'Disguised letters', detail: () => 'The text uses decorative mathematical letters that only look like normal ones. Scams use them to get past spam filters.' },
-    'unfilled-placeholder': { title: 'Unfilled placeholder', detail: () => 'The sender\'s name or the subject contains a template field such as [first_name] that was never filled in. Bulk senders leave these behind.' },
+    'unfilled-placeholder': { title: 'Unfilled placeholder', detail: () => 'The sender\'s name, the subject or a header line contains a template field such as [first_name] or {{name}} that was never filled in. Bulk senders leave these behind.' },
     'garbled-sender-name': { title: 'Garbled sender name', detail: () => 'The sender\'s name contains broken special characters. Companies that send properly rarely have this.' },
     'fake-reply': { title: 'Pretends to be a reply', detail: () => 'The subject looks like a reply or forward, but the email belongs to no conversation.' },
     'address-in-subject': { title: 'Your address is in the subject', detail: () => 'Mass mailings add the address automatically to look personal.' },
@@ -466,6 +466,9 @@ const en = {
     'old-route-entry': { title: 'A delivery entry is far older than the email', detail: (p) => `One entry of the delivery route is dated ${p.days} days before your provider received the email. Spam programs paste in old entries to look as if the email had passed big providers.` },
     'server-cheap-ending': { title: 'The sending server has a cheap name', detail: (p) => `The email was handed over by ${p.host}, a name with an ending that costs little and is often used for spam. Companies rarely run their mail servers under it.` },
     'brand-domain-unverified': { title: 'A brand’s address that no check confirms', detail: (p) => `The sender address is at ${p.domain}, a known brand, but neither SPF, DKIM nor DMARC passed. The address is probably forged.` },
+    'mass-mailer-script': { title: 'Sent by a mass-mailing script', detail: (p) => `The email names "${p.mailer}" as the program that sent it: a home-made script for mass mailings or a random name, as spam programs use.` },
+    'relayed-other-sender': { title: 'First written from another address', detail: (p) => `Gmail noted that the email was first written from ${p.address}, not from the sender address shown. Spammers send through borrowed Gmail accounts and show another sender.` },
+    'freemail-subdomain': { title: 'Invented address at a free mail service', detail: (p) => `The sender address is at ${p.domain}. ${p.provider} gives no one an address under such a subdomain, so the address is made up.` },
   } satisfies Record<FindingCode, FindingText> as Record<FindingCode, FindingText>,
 };
 
@@ -874,7 +877,7 @@ const de: typeof en = {
     'risky-attachment': { title: 'Riskanter Anhang', detail: (p) => `Der Anhang „${p.name}“ kann Code ausführen oder eine gefälschte Anmeldeseite öffnen. Öffne ihn nicht.` },
     'hidden-characters': { title: 'Unsichtbare Zeichen in Wörtern', detail: () => 'Der Text enthält unsichtbare Zeichen innerhalb von Wörtern. Betrüger umgehen damit Spamfilter.' },
     'styled-letters': { title: 'Getarnte Buchstaben', detail: () => 'Der Text nutzt mathematische Zierbuchstaben, die nur wie normale aussehen. Betrüger umgehen damit Spamfilter.' },
-    'unfilled-placeholder': { title: 'Nicht ausgefüllter Platzhalter', detail: () => 'Der Name des Absenders oder der Betreff enthält ein Vorlagenfeld wie [first_name], das nie ausgefüllt wurde. Massenversender lassen so etwas stehen.' },
+    'unfilled-placeholder': { title: 'Nicht ausgefüllter Platzhalter', detail: () => 'Der Name des Absenders, der Betreff oder eine Kopfzeile enthält ein Vorlagenfeld wie [first_name] oder {{name}}, das nie ausgefüllt wurde. Massenversender lassen so etwas stehen.' },
     'garbled-sender-name': { title: 'Verstümmelter Absendername', detail: () => 'Der Name des Absenders enthält kaputte Sonderzeichen. Bei Firmen, die sauber versenden, kommt das selten vor.' },
     'fake-reply': { title: 'Gibt sich als Antwort aus', detail: () => 'Der Betreff wirkt wie eine Antwort oder Weiterleitung, die E-Mail gehört aber zu keiner Unterhaltung.' },
     'address-in-subject': { title: 'Deine Adresse steht im Betreff', detail: () => 'Massenmails fügen die Adresse automatisch ein, um persönlich zu wirken.' },
@@ -900,6 +903,9 @@ const de: typeof en = {
     'old-route-entry': { title: 'Ein Zustelleintrag ist viel älter als die E-Mail', detail: (p) => `Ein Eintrag des Zustellwegs ist ${p.days} Tage älter als der Eingang bei deinem Anbieter. Spamprogramme kopieren alte Einträge hinein, damit es aussieht, als sei die E-Mail über große Anbieter gelaufen.` },
     'server-cheap-ending': { title: 'Der einliefernde Server hat einen Billignamen', detail: (p) => `Die E-Mail wurde von ${p.host} übergeben, einem Namen mit einer Endung, die wenig kostet und oft für Spam dient. Firmen betreiben ihre Mailserver selten darunter.` },
     'brand-domain-unverified': { title: 'Markenadresse, die keine Prüfung bestätigt', detail: (p) => `Die Absenderadresse liegt bei ${p.domain}, einer bekannten Marke, aber weder SPF noch DKIM noch DMARC sind bestanden. Die Adresse ist vermutlich gefälscht.` },
+    'mass-mailer-script': { title: 'Von einem Massenmail-Skript verschickt', detail: (p) => `Als Absendeprogramm nennt die E-Mail „${p.mailer}“: ein selbst gebautes Skript für Massenmails oder ein Zufallsname, wie ihn Spamprogramme verwenden.` },
+    'relayed-other-sender': { title: 'Zuerst von einer anderen Adresse geschrieben', detail: (p) => `Gmail hat vermerkt, dass die E-Mail zuerst von ${p.address} geschrieben wurde, nicht von der angezeigten Absenderadresse. Spammer verschicken über fremde Gmail-Konten und zeigen einen anderen Absender.` },
+    'freemail-subdomain': { title: 'Erfundene Adresse bei einem Freemail-Dienst', detail: (p) => `Die Absenderadresse liegt bei ${p.domain}. ${p.provider} vergibt niemandem eine Adresse unter einer solchen Unterdomain, die Adresse ist also erfunden.` },
   },
 };
 

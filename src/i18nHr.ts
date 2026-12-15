@@ -405,7 +405,7 @@ export const hr: Messages = {
     'risky-attachment': { title: 'Rizičan privitak', detail: (p) => `Privitak „${p.name}” može pokrenuti kod ili otvoriti lažnu stranicu za prijavu. Ne otvaraj ga.` },
     'hidden-characters': { title: 'Nevidljivi znakovi u riječima', detail: () => 'Tekst sadrži nevidljive znakove unutar riječi. Prevaranti ih koriste kako bi zaobišli filtre za spam.' },
     'styled-letters': { title: 'Prikrivena slova', detail: () => 'Tekst koristi ukrasna matematička slova koja samo izgledaju kao obična. Prevaranti ih koriste kako bi zaobišli filtre za spam.' },
-    'unfilled-placeholder': { title: 'Neispunjeno rezervirano mjesto', detail: () => 'Ime pošiljatelja ili predmet sadrži polje predloška, primjerice [first_name], koje nikad nije ispunjeno. Masovni pošiljatelji ostavljaju takvo što.' },
+    'unfilled-placeholder': { title: 'Neispunjeno rezervirano mjesto', detail: () => 'Ime pošiljatelja, predmet ili redak zaglavlja sadrži polje predloška, primjerice [first_name] ili {{name}}, koje nikad nije ispunjeno. Masovni pošiljatelji ostavljaju takvo što.' },
     'garbled-sender-name': { title: 'Iskrivljeno ime pošiljatelja', detail: () => 'Ime pošiljatelja sadrži pokvarene posebne znakove. Tvrtke koje ispravno šalju to rijetko imaju.' },
     'fake-reply': { title: 'Pretvara se da je odgovor', detail: () => 'Predmet izgleda kao odgovor ili prosljeđivanje, ali e-poruka ne pripada nijednom razgovoru.' },
     'address-in-subject': { title: 'Tvoja adresa je u predmetu', detail: () => 'Masovne e-poruke automatski dodaju adresu kako bi izgledale osobno.' },
@@ -431,5 +431,8 @@ export const hr: Messages = {
     'old-route-entry': { title: 'Zapis o dostavi puno je stariji od e-pošte', detail: (p) => `Jedan zapis na putu dostave datiran je ${p.days} dana prije nego što je tvoj pružatelj primio poruku. Programi za neželjenu poštu umeću stare zapise da izgleda kao da je poruka prošla kroz velike pružatelje.` },
     'server-cheap-ending': { title: 'Poslužitelj pošiljatelja ima jeftino ime', detail: (p) => `Poruku je predao ${p.host}, ime s nastavkom koji malo košta i često se koristi za neželjenu poštu. Tvrtke ondje rijetko drže svoje poslužitelje pošte.` },
     'brand-domain-unverified': { title: 'Adresa robne marke koju nijedna provjera ne potvrđuje', detail: (p) => `Adresa pošiljatelja je na ${p.domain}, poznatoj marki, ali nisu prošli ni SPF, ni DKIM, ni DMARC. Adresa je vjerojatno krivotvorena.` },
+    'mass-mailer-script': { title: 'Poslano skriptom za masovno slanje', detail: (p) => `E-poruka kao program za slanje navodi „${p.mailer}”: kućno izrađenu skriptu za masovno slanje ili nasumično ime kakvo koriste programi za neželjenu poštu.` },
+    'relayed-other-sender': { title: 'Najprije napisano s druge adrese', detail: (p) => `Gmail je zabilježio da je e-poruka najprije napisana s adrese ${p.address}, a ne s prikazane adrese pošiljatelja. Pošiljatelji neželjene pošte šalju preko tuđih Gmail računa i prikazuju drugog pošiljatelja.` },
+    'freemail-subdomain': { title: 'Izmišljena adresa kod besplatne usluge e-pošte', detail: (p) => `Adresa pošiljatelja je na ${p.domain}. ${p.provider} nikome ne dodjeljuje adrese pod takvom poddomenom, pa je adresa izmišljena.` },
   },
 };

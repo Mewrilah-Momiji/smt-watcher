@@ -66,7 +66,10 @@ export type FindingCode =
   | 'local-part-as-name'
   | 'old-route-entry'
   | 'server-cheap-ending'
-  | 'brand-domain-unverified';
+  | 'brand-domain-unverified'
+  | 'mass-mailer-script'
+  | 'relayed-other-sender'
+  | 'freemail-subdomain';
 
 export interface Finding {
   code: FindingCode;

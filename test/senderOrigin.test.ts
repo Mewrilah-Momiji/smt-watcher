@@ -210,3 +210,38 @@ describe('delivery route signs', () => {
     expect(codes(arrival.replace('mail.shop.example', '1-2-3-4.dc3-a.pub1.etik-cloud.com'))).toContain('sender-cloud-vm');
   });
 });
+
+describe('signs added on 2026-12-15', () => {
+  const codes = (...extra: string[]) =>
+    buildReport(['Received: from a (mail.shop.example [198.51.100.7]) by mx.mine.example; Mon, 14 Dec 2026 15:00:00 +0100', 'From: Shop <news@shop.example>', 'Date: Mon, 14 Dec 2026 15:00:00 +0100', ...extra].join('\r\n'))
+      .findings.map((finding) => finding.code);
+
+  it('counts Cloudzy as a rented server', () => {
+    const raw = 'Received: from a (234.92.86.172.static.cloudzy.com [172.86.92.234]) by mx.mine.example; Mon, 14 Dec 2026 15:00:00 +0100\r\nFrom: Shop <news@shop.example>';
+    expect(buildReport(raw).findings.map((finding) => finding.code)).toContain('sender-cloud-vm');
+  });
+
+  it('flags a home-made or random sending program', () => {
+    expect(codes('X-Mailer: Python/3 BatchSender/1.0')).toContain('mass-mailer-script');
+    expect(codes('X-Mailer: tjeywdjteswuhgj 42.44850.65997')).toContain('mass-mailer-script');
+    expect(codes('X-Mailer: Microsoft Outlook 16.0')).not.toContain('mass-mailer-script');
+    expect(codes('X-Mailer: Mozilla 5.0')).not.toContain('mass-mailer-script');
+  });
+
+  it('flags an email first written from another domain', () => {
+    expect(codes('X-Google-Original-From: info@lkafsd.example')).toContain('relayed-other-sender');
+    expect(codes('X-Google-Original-From: Team <team@shop.example>')).not.toContain('relayed-other-sender');
+  });
+
+  it('flags a sender under a subdomain of a free mail domain', () => {
+    const raw = (from: string) => buildReport(`Received: from a by b; Mon, 14 Dec 2026 15:00:00 +0100\r\nFrom: x <${from}>`).findings.map((finding) => finding.code);
+    expect(raw('8449786@zjfigkqvw.live.nl')).toContain('freemail-subdomain');
+    expect(raw('someone@live.nl')).not.toContain('freemail-subdomain');
+    expect(raw('someone@mailings.gmx.net')).not.toContain('freemail-subdomain');
+  });
+
+  it('flags a template field left in a header line', () => {
+    expect(codes('Feedback-ID: campaign:{{apple.co.jp}}:mailer')).toContain('unfilled-placeholder');
+    expect(codes('Feedback-ID: 42:3679898.3313631:MJ')).not.toContain('unfilled-placeholder');
+  });
+});

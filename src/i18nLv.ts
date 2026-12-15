@@ -405,7 +405,7 @@ export const lv: Messages = {
     'risky-attachment': { title: 'Riskants pielikums', detail: (p) => `Pielikums “${p.name}” var palaist kodu vai atvērt viltotu pieteikšanās lapu. Neatver to.` },
     'hidden-characters': { title: 'Neredzamas rakstzīmes vārdos', detail: () => 'Tekstā vārdu iekšienē ir neredzamas rakstzīmes. Krāpnieki tās izmanto, lai apietu surogātpasta filtrus.' },
     'styled-letters': { title: 'Maskēti burti', detail: () => 'Tekstā izmantoti dekoratīvi matemātiskie burti, kas tikai izskatās pēc parastiem. Krāpnieki tos izmanto, lai apietu surogātpasta filtrus.' },
-    'unfilled-placeholder': { title: 'Neaizpildīts vietturis', detail: () => 'Sūtītāja vārdā vai tematā ir veidnes lauks, piemēram, [first_name], kas nekad nav aizpildīts. Masveida sūtītāji atstāj ko tādu.' },
+    'unfilled-placeholder': { title: 'Neaizpildīts vietturis', detail: () => 'Sūtītāja vārdā, tematā vai galvenes rindā ir veidnes lauks, piemēram, [first_name] vai {{name}}, kas nekad nav aizpildīts. Masveida sūtītāji atstāj ko tādu.' },
     'garbled-sender-name': { title: 'Sagrozīts sūtītāja vārds', detail: () => 'Sūtītāja vārdā ir bojātas īpašās rakstzīmes. Uzņēmumiem, kas sūta pareizi, tā gadās reti.' },
     'fake-reply': { title: 'Izliekas par atbildi', detail: () => 'Temats izskatās pēc atbildes vai pārsūtīšanas, bet e-pasts nepieder nevienai sarunai.' },
     'address-in-subject': { title: 'Tava adrese ir tematā', detail: () => 'Masveida e-pasti automātiski pievieno adresi, lai izskatītos personiski.' },
@@ -431,5 +431,8 @@ export const lv: Messages = {
     'old-route-entry': { title: 'Piegādes ieraksts ir daudz vecāks par e-pastu', detail: (p) => `Viens piegādes ceļa ieraksts datēts ${p.days} dienas pirms tam, kad tavs pakalpojumu sniedzējs saņēma e-pastu. Surogātpasta programmas ielīmē vecus ierakstus, lai izskatītos, ka vēstule gājusi caur lieliem pakalpojumu sniedzējiem.` },
     'server-cheap-ending': { title: 'Sūtītāja serverim ir lēts nosaukums', detail: (p) => `E-pastu nodeva ${p.host} — nosaukums ar galotni, kas maksā maz un bieži tiek izmantota surogātpastam. Uzņēmumi tur reti uztur savus pasta serverus.` },
     'brand-domain-unverified': { title: 'Zīmola adrese, ko neapstiprina neviena pārbaude', detail: (p) => `Sūtītāja adrese ir domēnā ${p.domain}, kas pieder zināmam zīmolam, taču neizdevās ne SPF, ne DKIM, ne DMARC. Adrese, visticamāk, ir viltota.` },
+    'mass-mailer-script': { title: 'Nosūtīts ar masveida sūtīšanas skriptu', detail: (p) => `E-pasts kā sūtīšanas programmu norāda “${p.mailer}”: paštaisītu masveida sūtīšanas skriptu vai nejaušu nosaukumu, kādus izmanto surogātpasta programmas.` },
+    'relayed-other-sender': { title: 'Vispirms rakstīts no citas adreses', detail: (p) => `Gmail ir atzīmējis, ka e-pasts vispirms rakstīts no ${p.address}, nevis no parādītās sūtītāja adreses. Surogātpasta sūtītāji sūta caur aizņemtiem Gmail kontiem un rāda citu sūtītāju.` },
+    'freemail-subdomain': { title: 'Izdomāta adrese bezmaksas e-pasta pakalpojumā', detail: (p) => `Sūtītāja adrese ir domēnā ${p.domain}. ${p.provider} nevienam nepiešķir adresi zem šāda apakšdomēna, tāpēc adrese ir izdomāta.` },
   },
 };

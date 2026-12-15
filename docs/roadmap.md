@@ -107,6 +107,8 @@ On 2026-11-27 an external security review of the PHP endpoints and the page foun
 
 On 2026-11-29 the patterns of 48 new spam emails were measured and built for 0.5.72, with the owner’s approval. Before and after on the same emails: the new set went from 44 to 48 of 51 at many signs (3 of the 51 are genuine newsletters), Nazario 2023-2025 and Phishing Pot gained 15, one of 1872 legitimate emails rose by one level (a link to Azure storage), none gained a fraud warning, and none of the Apache list or Princeton emails changed. The old delivery entry and the Etik cloud may belong to one wave of spam; neither appears in the public collections. A link to cloudfront.net was measured and dropped (42 legitimate emails).
 
+On 2026-12-15 the patterns of 279 new spam emails (one genuine Google mail left out) were measured and built for 0.5.76, with the owner’s approval. Before and after on the same emails: the new set went from 244 to 258 of 278 at many signs and from 125 to 137 fraud warnings; about half of the 20 left below are genuine newsletters the owner did not want. No legitimate email, no Apache, Princeton, Nazario or Phishing Pot email changed; 2 Untroubled emails rose (a BatchSender script). A check for template fields in the text was measured and dropped: it raised 7 Apache emails (GitHub Actions code such as `{{ github.workflow }}`) and 10 Princeton newsletters. Also dropped: an Outlook X-Mailer on a bulk sending service (8 legitimate emails) and OVH VPS names (1 legitimate email).
+
 ## Next
 
 ### To do on 2026-11-05 after 08:00 (owner's request)

@@ -405,7 +405,7 @@ export const ro: Messages = {
     'risky-attachment': { title: 'Atașament riscant', detail: (p) => `Atașamentul „${p.name}” poate rula cod sau deschide o pagină de autentificare falsă. Nu-l deschide.` },
     'hidden-characters': { title: 'Caractere invizibile în cuvinte', detail: () => 'Textul conține caractere invizibile în interiorul cuvintelor. Escrocii le folosesc ca să ocolească filtrele de spam.' },
     'styled-letters': { title: 'Litere deghizate', detail: () => 'Textul folosește litere matematice decorative care doar arată ca unele obișnuite. Escrocii le folosesc ca să ocolească filtrele de spam.' },
-    'unfilled-placeholder': { title: 'Câmp de șablon necompletat', detail: () => 'Numele expeditorului sau subiectul conține un câmp de șablon, de exemplu [first_name], care nu a fost completat niciodată. Expeditorii în masă lasă astfel de urme.' },
+    'unfilled-placeholder': { title: 'Câmp de șablon necompletat', detail: () => 'Numele expeditorului, subiectul sau un rând de antet conține un câmp de șablon, de exemplu [first_name] sau {{name}}, care nu a fost completat niciodată. Expeditorii în masă lasă astfel de urme.' },
     'garbled-sender-name': { title: 'Nume de expeditor deformat', detail: () => 'Numele expeditorului conține caractere speciale stricate. Firmele care trimit corect au rar așa ceva.' },
     'fake-reply': { title: 'Se dă drept răspuns', detail: () => 'Subiectul arată ca un răspuns sau o redirecționare, dar e-mailul nu aparține niciunei conversații.' },
     'address-in-subject': { title: 'Adresa ta apare în subiect', detail: () => 'E-mailurile în masă adaugă automat adresa ca să pară personale.' },
@@ -431,5 +431,8 @@ export const ro: Messages = {
     'old-route-entry': { title: 'O intrare de livrare este mult mai veche decât e-mailul', detail: (p) => `O intrare din traseul de livrare este datată cu ${p.days} zile înainte ca furnizorul tău să primească e-mailul. Programele de spam lipesc intrări vechi ca să pară că e-mailul a trecut pe la furnizori mari.` },
     'server-cheap-ending': { title: 'Serverul expeditor are un nume ieftin', detail: (p) => `E-mailul a fost predat de ${p.host}, un nume cu o terminație care costă puțin și e folosită des pentru spam. Firmele rar își țin acolo serverele de e-mail.` },
     'brand-domain-unverified': { title: 'Adresa unei mărci pe care nicio verificare nu o confirmă', detail: (p) => `Adresa expeditorului este la ${p.domain}, o marcă cunoscută, dar nu au trecut nici SPF, nici DKIM, nici DMARC. Adresa este probabil falsificată.` },
+    'mass-mailer-script': { title: 'Trimis cu un script de trimitere în masă', detail: (p) => `E-mailul indică „${p.mailer}” ca program de trimitere: un script făcut în casă pentru trimiteri în masă sau un nume aleatoriu, cum folosesc programele de spam.` },
+    'relayed-other-sender': { title: 'Scris mai întâi de la altă adresă', detail: (p) => `Gmail a notat că e-mailul a fost scris mai întâi de la ${p.address}, nu de la adresa de expeditor afișată. Spammerii trimit prin conturi Gmail străine și afișează alt expeditor.` },
+    'freemail-subdomain': { title: 'Adresă inventată la un serviciu de e-mail gratuit', detail: (p) => `Adresa expeditorului este la ${p.domain}. ${p.provider} nu dă nimănui adrese sub un astfel de subdomeniu, deci adresa este inventată.` },
   },
 };

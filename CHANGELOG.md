@@ -4,6 +4,17 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.76 - 2026-12-15
+
+- New sign: the sending program is a home-made mass-mailing script or a random name.
+- New sign: Gmail noted that the email was first written from an address at another domain.
+- New sign: the sender address lies under an invented subdomain of a free mail domain such as live.nl.
+- A template field left in a header line, such as `{{apple.co.jp}}` in Feedback-ID, counts as an unfilled placeholder.
+- More wording of fake liquidation sales counts, such as StaRUG proceedings, a business closure or goods released for sale.
+- Advanzia, Interactive Brokers and HUK-COBURG count as brands that phishing imitates.
+- abre.ai and share.google count as URL shorteners, Google Apps Script and justpaste.it as free public hosting, and Cloudzy servers as rented cloud servers.
+- The Thunderbird extension 0.5.62 has the same checks.
+
 ## 0.5.75 - 2026-12-08
 
 - The email address in the imprint and privacy policy is only put together in the browser, so that simple address harvesters do not find it in the page's files.

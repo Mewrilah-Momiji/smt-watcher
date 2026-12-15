@@ -53,7 +53,9 @@ export function findSenderOrigin(hops: ReceivedHop[]): SenderOrigin | null {
 // Only hosts measured on 2026-11-09: 17 of 255 private spam emails (all Google Cloud), 12 of 1303 Nazario 2023-2025 emails
 // (Contabo and OVH), none of 1872 legitimate emails or 5149 Apache list emails. Hetzner (your-server.de) and Azure
 // (cloudapp.azure.com) were left out, as they matched 3 legitimate emails.
-const CLOUD_VM_PATTERN = /(?:^|\.)(?:bc\.googleusercontent\.com|contaboserver\.net|ip-\d{1,3}-\d{1,3}-\d{1,3}\.eu|pub\d+\.etik-cloud\.com)$/;
+const CLOUD_VM_PATTERN = /(?:^|\.)(?:bc\.googleusercontent\.com|contaboserver\.net|ip-\d{1,3}-\d{1,3}-\d{1,3}\.eu|pub\d+\.etik-cloud\.com|static\.cloudzy\.com)$/;
+// Cloudzy was added on 2026-12-15: 4 private spam emails, none of 1872 legitimate ones. OVH's vps-*.vps.ovh.* names were
+// left out, as they matched 1 legitimate email.
 // Mail servers can lag a few minutes, and senders' clocks too. Measured on 2026-11-09 with more than two hours:
 // 1 of 255 private spam emails, 21 of 1303 Nazario 2023-2025 emails, none of 1872 legitimate emails or 5149 Apache list emails.
 const FUTURE_DATE_HOURS = 2;

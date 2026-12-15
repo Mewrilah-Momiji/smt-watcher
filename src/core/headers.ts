@@ -9,6 +9,40 @@ export interface Header {
   value: string;
 }
 
+// The patterns below were measured on 2026-12-15. None of them matched any of 1872 legitimate emails.
+// A home-made sending script: 46 private spam emails, most from one wave of product spam sent from Google Cloud.
+const SCRIPT_MAILER_PATTERN = /BatchSender|^Python\//i;
+// A random word and a long number, as in "tjeywdjteswuhgj 42.44850.65997": 2 private spam emails.
+const RANDOM_MAILER_PATTERN = /^[a-z]{6,}\s+\d+(?:\.\d+)*\.\d{5,}$/;
+// Microsoft and Google give no one an address under a subdomain of their free mail domains: 3 private spam emails.
+const FREEMAIL_SUBDOMAIN_PATTERN = /^(?:[a-z0-9-]+\.)+((?:gmail|googlemail|hotmail|live|outlook|msn)\.(?:com|de|nl|fr|es|it|at|ch|be|co\.uk))$/;
+// A template field left in a header, as in "Feedback-ID: campaign:{{apple.co.jp}}:mailer": 24 private spam emails.
+const HEADER_PLACEHOLDER_PATTERN = /\{\{[^{}\r\n]{1,40}\}\}/;
+
+/** Signs in header lines that only sending programs write. */
+export function findMailerIssues(headers: Header[], senderDomain: string | null): Finding[] {
+  const findings: Finding[] = [];
+  const mailer = headers.find((h) => h.name.toLowerCase() === 'x-mailer')?.value.trim();
+  if (mailer && (SCRIPT_MAILER_PATTERN.test(mailer) || RANDOM_MAILER_PATTERN.test(mailer))) {
+    findings.push({ code: 'mass-mailer-script', severity: 'note', params: { mailer: mailer.slice(0, 60) } });
+  }
+  // Gmail notes the address an email was first written from when someone sends it on under another one.
+  const original = parseAddress(headers.find((h) => h.name.toLowerCase() === 'x-google-original-from')?.value ?? null);
+  if (original?.domain && senderDomain && baseDomain(original.domain) !== baseDomain(senderDomain)) {
+    findings.push({ code: 'relayed-other-sender', severity: 'warning', params: { address: original.address! } });
+  }
+  const provider = senderDomain ? FREEMAIL_SUBDOMAIN_PATTERN.exec(senderDomain.toLowerCase())?.[1] : undefined;
+  if (provider && senderDomain) {
+    findings.push({ code: 'freemail-subdomain', severity: 'warning', params: { domain: senderDomain, provider } });
+  }
+  return findings;
+}
+
+/** Whether a header line carries a template field that was never filled in. */
+export function hasHeaderPlaceholder(headers: Header[]): boolean {
+  return headers.some((h) => HEADER_PLACEHOLDER_PATTERN.test(h.value));
+}
+
 export interface ReceivedHop {
   from: string | null;
   by: string | null;
@@ -152,6 +186,7 @@ export function buildReport(raw: string, content: Partial<MailContent> = {}): He
       ...(providerSaysSpam(headers) && !(authentication.dkim?.result === 'pass' && !authentication.dkim.forgeable) ? [{ code: 'provider-spam-verdict' as const, severity: 'note' as const }] : []),
       ...findOriginIssues(findSenderOrigin(received), first('date')),
       ...findRouteIssues(received),
+      ...findMailerIssues(headers, sender?.domain ?? null),
       ...findContentIssues(
         { subject: subject ?? decoded('subject'), bodyText, bodyHtml: content.bodyHtml ?? null, attachmentNames: content.attachmentNames ?? [] },
         {
@@ -163,6 +198,7 @@ export function buildReport(raw: string, content: Partial<MailContent> = {}): He
           signedBySender: isSignedBySender(sender?.domain, authentication.dkim),
           authentication,
           isList: headers.some((h) => /^list-(id|post)$/i.test(h.name)),
+          headerPlaceholder: hasHeaderPlaceholder(headers),
         },
       ),
     ].sort((a, b) => Number(a.severity !== 'warning') - Number(b.severity !== 'warning')),

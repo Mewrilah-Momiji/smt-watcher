@@ -405,7 +405,7 @@ export const et: Messages = {
     'risky-attachment': { title: 'Riskantne manus', detail: (p) => `Manus „${p.name}” võib käivitada koodi või avada võltsitud sisselogimislehe. Ära ava seda.` },
     'hidden-characters': { title: 'Nähtamatud märgid sõnades', detail: () => 'Tekst sisaldab sõnade sees nähtamatuid märke. Petturid kasutavad neid rämpspostifiltritest mööda pääsemiseks.' },
     'styled-letters': { title: 'Varjatud tähed', detail: () => 'Tekst kasutab dekoratiivseid matemaatilisi tähti, mis ainult näevad välja nagu tavalised. Petturid kasutavad neid rämpspostifiltritest mööda pääsemiseks.' },
-    'unfilled-placeholder': { title: 'Täitmata kohatäide', detail: () => 'Saatja nimi või teema sisaldab malliväli, näiteks [first_name], mida pole kunagi täidetud. Masssaatjad jätavad sellist maha.' },
+    'unfilled-placeholder': { title: 'Täitmata kohatäide', detail: () => 'Saatja nimi, teema või päiserida sisaldab malliväli, näiteks [first_name] või {{name}}, mida pole kunagi täidetud. Masssaatjad jätavad sellist maha.' },
     'garbled-sender-name': { title: 'Moonutatud saatja nimi', detail: () => 'Saatja nimes on katkised erimärgid. Korrektselt saatvatel ettevõtetel esineb seda harva.' },
     'fake-reply': { title: 'Teeskleb vastust', detail: () => 'Teema näib vastuse või edastusena, kuid e-kiri ei kuulu ühtegi vestlusesse.' },
     'address-in-subject': { title: 'Sinu aadress on teemas', detail: () => 'Massikirjad lisavad aadressi automaatselt, et tunduda isiklikud.' },
@@ -431,5 +431,8 @@ export const et: Messages = {
     'old-route-entry': { title: 'Kättetoimetamise kirje on e-kirjast palju vanem', detail: (p) => `Üks kättetoimetamise teekonna kirje on dateeritud ${p.days} päeva enne seda, kui sinu teenusepakkuja e-kirja kätte sai. Rämpspostiprogrammid kleebivad vanu kirjeid, et paistaks, nagu oleks kiri läbinud suured teenusepakkujad.` },
     'server-cheap-ending': { title: 'Saatval serveril on odav nimi', detail: (p) => `E-kirja andis üle ${p.host}, mille nime lõpp maksab vähe ja mida kasutatakse sageli rämpspostiks. Ettevõtted hoiavad seal oma meiliservereid harva.` },
     'brand-domain-unverified': { title: 'Kaubamärgi aadress, mida ükski kontroll ei kinnita', detail: (p) => `Saatja aadress on domeenis ${p.domain}, mis kuulub tuntud kaubamärgile, kuid ei SPF, DKIM ega DMARC ei õnnestunud. Aadress on tõenäoliselt võltsitud.` },
+    'mass-mailer-script': { title: 'Saadetud masspostituse skriptiga', detail: (p) => `E-kiri nimetab saatmisprogrammina „${p.mailer}“: isetehtud skript masspostituseks või juhuslik nimi, nagu rämpspostiprogrammid kasutavad.` },
+    'relayed-other-sender': { title: 'Kirjutatud algul teiselt aadressilt', detail: (p) => `Gmail on märkinud, et e-kiri kirjutati algul aadressilt ${p.address}, mitte näidatud saatja aadressilt. Rämpspostitajad saadavad laenatud Gmaili kontode kaudu ja näitavad teist saatjat.` },
+    'freemail-subdomain': { title: 'Väljamõeldud aadress tasuta e-postiteenuses', detail: (p) => `Saatja aadress on domeenis ${p.domain}. ${p.provider} ei anna kellelegi sellise alamdomeeni all aadressi, seega on aadress välja mõeldud.` },
   },
 };

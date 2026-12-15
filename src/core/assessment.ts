@@ -54,6 +54,13 @@ const WEIGHTS: Record<FindingCode, number> = {
   'server-cheap-ending': 2,
   // 2 private spam emails and 1 in Nazario 2024.
   'brand-domain-unverified': 2,
+  // The next three were measured on 2026-12-15. None of them matched any of 1872 legitimate emails, 5149 Apache list
+  // emails or 13046 Princeton emails. 48 private spam emails and 6 in Untroubled October 2026.
+  'mass-mailer-script': 2,
+  // 24 private spam emails.
+  'relayed-other-sender': 2,
+  // 3 private spam emails.
+  'freemail-subdomain': 2,
   'crypto-recovery': 2,
   // Measured on 2026-11-08: 1 of 244 private spam emails and 3 in the public spam and phishing collections, none of 1872 legitimate emails or 5149 Apache list emails.
   'extortion-threat': 3,

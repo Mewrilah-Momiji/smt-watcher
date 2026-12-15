@@ -405,7 +405,7 @@ export const sk: Messages = {
     'risky-attachment': { title: 'Riziková príloha', detail: (p) => `Príloha „${p.name}“ môže spustiť kód alebo otvoriť falošnú prihlasovaciu stránku. Neotváraj ju.` },
     'hidden-characters': { title: 'Neviditeľné znaky v slovách', detail: () => 'Text obsahuje neviditeľné znaky vo vnútri slov. Podvodníci ich používajú na obídenie spamových filtrov.' },
     'styled-letters': { title: 'Maskované písmená', detail: () => 'Text používa ozdobné matematické písmená, ktoré len vyzerajú ako bežné. Podvodníci ich používajú na obídenie spamových filtrov.' },
-    'unfilled-placeholder': { title: 'Nevyplnený zástupný text', detail: () => 'Meno odosielateľa alebo predmet obsahuje pole šablóny, napríklad [first_name], ktoré nikdy nebolo vyplnené. Hromadní odosielatelia niečo také nechávajú.' },
+    'unfilled-placeholder': { title: 'Nevyplnený zástupný text', detail: () => 'Meno odosielateľa, predmet alebo riadok hlavičky obsahuje pole šablóny, napríklad [first_name] alebo {{name}}, ktoré nikdy nebolo vyplnené. Hromadní odosielatelia niečo také nechávajú.' },
     'garbled-sender-name': { title: 'Skomolené meno odosielateľa', detail: () => 'Meno odosielateľa obsahuje rozbité zvláštne znaky. Firmy, ktoré odosielajú správne, to majú zriedka.' },
     'fake-reply': { title: 'Vydáva sa za odpoveď', detail: () => 'Predmet vyzerá ako odpoveď alebo preposlanie, ale e-mail nepatrí k žiadnej konverzácii.' },
     'address-in-subject': { title: 'Tvoja adresa je v predmete', detail: () => 'Hromadné e-maily pridávajú adresu automaticky, aby pôsobili osobne.' },
@@ -431,5 +431,8 @@ export const sk: Messages = {
     'old-route-entry': { title: 'Záznam o doručení je oveľa starší než e-mail', detail: (p) => `Jeden záznam o trase doručenia je datovaný ${p.days} dní pred tým, ako e-mail prijal tvoj poskytovateľ. Spamovacie programy vkladajú staré záznamy, aby to vyzeralo, že e-mail prešiel cez veľkých poskytovateľov.` },
     'server-cheap-ending': { title: 'Odosielajúci server má lacné meno', detail: (p) => `E-mail odovzdal server ${p.host}, ktorého koncovka stojí málo a často sa používa na spam. Firmy pod ňou svoje poštové servery prevádzkujú zriedka.` },
     'brand-domain-unverified': { title: 'Adresa značky, ktorú žiadna kontrola nepotvrdzuje', detail: (p) => `Adresa odosielateľa je na ${p.domain}, známej značke, ale neprešli SPF, DKIM ani DMARC. Adresa je pravdepodobne sfalšovaná.` },
+    'mass-mailer-script': { title: 'Odoslané skriptom na hromadné rozosielanie', detail: (p) => `E-mail uvádza ako odosielací program „${p.mailer}“: podomácky vytvorený skript na hromadné rozosielanie alebo náhodný názov, aký používajú spamovacie programy.` },
+    'relayed-other-sender': { title: 'Najprv napísané z inej adresy', detail: (p) => `Gmail zaznamenal, že e-mail bol najprv napísaný z ${p.address}, nie zo zobrazenej adresy odosielateľa. Spameri posielajú cez cudzie účty Gmail a ukazujú iného odosielateľa.` },
+    'freemail-subdomain': { title: 'Vymyslená adresa v bezplatnej e-mailovej službe', detail: (p) => `Adresa odosielateľa je na ${p.domain}. ${p.provider} nikomu nedáva adresy pod takouto subdoménou, adresa je teda vymyslená.` },
   },
 };

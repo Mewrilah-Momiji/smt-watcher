@@ -405,7 +405,7 @@ export const sv: Messages = {
     'risky-attachment': { title: 'Riskabel bilaga', detail: (p) => `Bilagan ”${p.name}” kan köra kod eller öppna en falsk inloggningssida. Öppna den inte.` },
     'hidden-characters': { title: 'Osynliga tecken i ord', detail: () => 'Texten innehåller osynliga tecken inuti ord. Bedragare använder dem för att ta sig förbi skräppostfilter.' },
     'styled-letters': { title: 'Förklädda bokstäver', detail: () => 'Texten använder dekorativa matematiska bokstäver som bara ser ut som vanliga. Bedragare använder dem för att ta sig förbi skräppostfilter.' },
-    'unfilled-placeholder': { title: 'Platshållare som inte fyllts i', detail: () => 'Avsändarens namn eller ämnet innehåller ett mallfält som [first_name] som aldrig fylldes i. Massutskick lämnar sådant efter sig.' },
+    'unfilled-placeholder': { title: 'Platshållare som inte fyllts i', detail: () => 'Avsändarens namn, ämnet eller en huvudrad innehåller ett mallfält som [first_name] eller {{name}} som aldrig fylldes i. Massutskick lämnar sådant efter sig.' },
     'garbled-sender-name': { title: 'Förvanskat avsändarnamn', detail: () => 'Avsändarens namn innehåller trasiga specialtecken. Företag som skickar korrekt har sällan detta.' },
     'fake-reply': { title: 'Utger sig för att vara ett svar', detail: () => 'Ämnet ser ut som ett svar eller en vidarebefordran, men mejlet hör inte till någon konversation.' },
     'address-in-subject': { title: 'Din adress står i ämnet', detail: () => 'Massutskick lägger till adressen automatiskt för att verka personliga.' },
@@ -431,5 +431,8 @@ export const sv: Messages = {
     'old-route-entry': { title: 'En leveranspost är mycket äldre än mejlet', detail: (p) => `En post i leveransvägen är daterad ${p.days} dagar innan din leverantör tog emot mejlet. Skräppostprogram klistrar in gamla poster så att det ser ut som att mejlet har gått via stora leverantörer.` },
     'server-cheap-ending': { title: 'Den avsändande servern har ett billigt namn', detail: (p) => `Mejlet lämnades över av ${p.host}, ett namn med en ändelse som kostar lite och ofta används för skräppost. Företag har sällan sina e-postservrar där.` },
     'brand-domain-unverified': { title: 'Ett varumärkes adress som ingen kontroll bekräftar', detail: (p) => `Avsändaradressen finns på ${p.domain}, ett känt varumärke, men varken SPF, DKIM eller DMARC godkändes. Adressen är troligen förfalskad.` },
+    'mass-mailer-script': { title: 'Skickat av ett skript för massutskick', detail: (p) => `Meddelandet anger ”${p.mailer}” som avsändarprogram: ett hemmagjort skript för massutskick eller ett slumpmässigt namn, som spamprogram använder.` },
+    'relayed-other-sender': { title: 'Först skrivet från en annan adress', detail: (p) => `Gmail har noterat att meddelandet först skrevs från ${p.address}, inte från den visade avsändaradressen. Spammare skickar via lånade Gmail-konton och visar en annan avsändare.` },
+    'freemail-subdomain': { title: 'Påhittad adress hos en gratis e-posttjänst', detail: (p) => `Avsändaradressen finns på ${p.domain}. ${p.provider} ger ingen en adress under en sådan underdomän, så adressen är påhittad.` },
   },
 };

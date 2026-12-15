@@ -405,7 +405,7 @@ export const nl: Messages = {
     'risky-attachment': { title: 'Riskante bijlage', detail: (p) => `De bijlage “${p.name}” kan code uitvoeren of een valse inlogpagina openen. Open haar niet.` },
     'hidden-characters': { title: 'Onzichtbare tekens in woorden', detail: () => 'De tekst bevat onzichtbare tekens midden in woorden. Oplichters gebruiken die om spamfilters te omzeilen.' },
     'styled-letters': { title: 'Vermomde letters', detail: () => 'De tekst gebruikt decoratieve wiskundige letters die alleen op gewone letters lijken. Oplichters gebruiken die om spamfilters te omzeilen.' },
-    'unfilled-placeholder': { title: 'Niet ingevulde plaatshouder', detail: () => 'De naam van de afzender of het onderwerp bevat een sjabloonveld zoals [first_name] dat nooit is ingevuld. Massaverzenders laten zoiets staan.' },
+    'unfilled-placeholder': { title: 'Niet ingevulde plaatshouder', detail: () => 'De naam van de afzender, het onderwerp of een kopregel bevat een sjabloonveld zoals [first_name] of {{name}} dat nooit is ingevuld. Massaverzenders laten zoiets staan.' },
     'garbled-sender-name': { title: 'Verminkte afzendernaam', detail: () => 'De naam van de afzender bevat kapotte speciale tekens. Bij bedrijven die netjes versturen, komt dit zelden voor.' },
     'fake-reply': { title: 'Doet zich voor als antwoord', detail: () => 'Het onderwerp lijkt op een antwoord of doorgestuurd bericht, maar de e-mail hoort bij geen enkel gesprek.' },
     'address-in-subject': { title: 'Je adres staat in het onderwerp', detail: () => 'Massamails voegen het adres automatisch toe om persoonlijk over te komen.' },
@@ -431,5 +431,8 @@ export const nl: Messages = {
     'old-route-entry': { title: 'Een bezorgregel is veel ouder dan de e-mail', detail: (p) => `Een regel van de bezorgroute is gedateerd ${p.days} dagen voordat je provider de e-mail ontving. Spamprogramma’s plakken oude regels in, zodat het lijkt alsof de e-mail langs grote providers is gegaan.` },
     'server-cheap-ending': { title: 'De verzendende server heeft een goedkope naam', detail: (p) => `De e-mail is overgedragen door ${p.host}, een naam met een extensie die weinig kost en vaak voor spam wordt gebruikt. Bedrijven draaien daar zelden hun mailservers.` },
     'brand-domain-unverified': { title: 'Adres van een merk dat geen controle bevestigt', detail: (p) => `Het afzenderadres is van ${p.domain}, een bekend merk, maar SPF, DKIM en DMARC zijn geen van alle geslaagd. Het adres is waarschijnlijk vervalst.` },
+    'mass-mailer-script': { title: 'Verstuurd door een script voor massamail', detail: (p) => `De e-mail noemt „${p.mailer}” als verzendprogramma: een zelfgemaakt script voor massamail of een willekeurige naam, zoals spamprogramma’s gebruiken.` },
+    'relayed-other-sender': { title: 'Eerst vanaf een ander adres geschreven', detail: (p) => `Gmail heeft genoteerd dat de e-mail eerst vanaf ${p.address} is geschreven, niet vanaf het getoonde afzenderadres. Spammers versturen via geleende Gmail-accounts en tonen een andere afzender.` },
+    'freemail-subdomain': { title: 'Verzonnen adres bij een gratis maildienst', detail: (p) => `Het afzenderadres is van ${p.domain}. ${p.provider} geeft niemand een adres onder zo’n subdomein, dus het adres is verzonnen.` },
   },
 };

@@ -405,7 +405,7 @@ export const hu: Messages = {
     'risky-attachment': { title: 'Kockázatos melléklet', detail: (p) => `A(z) „${p.name}” melléklet kódot futtathat, vagy hamis bejelentkezési oldalt nyithat meg. Ne nyisd meg.` },
     'hidden-characters': { title: 'Láthatatlan karakterek a szavakban', detail: () => 'A szöveg a szavak belsejében láthatatlan karaktereket tartalmaz. A csalók ezekkel kerülik meg a levélszemétszűrőket.' },
     'styled-letters': { title: 'Álcázott betűk', detail: () => 'A szöveg díszes matematikai betűket használ, amelyek csak hasonlítanak a normálisakra. A csalók ezekkel kerülik meg a levélszemétszűrőket.' },
-    'unfilled-placeholder': { title: 'Kitöltetlen helyőrző', detail: () => 'A feladó neve vagy a tárgy egy sablonmezőt tartalmaz, például [first_name], amelyet soha nem töltöttek ki. A tömeges küldők ilyesmit hagynak maguk után.' },
+    'unfilled-placeholder': { title: 'Kitöltetlen helyőrző', detail: () => 'A feladó neve, a tárgy vagy egy fejlécsor egy sablonmezőt tartalmaz, például [first_name] vagy {{name}}, amelyet soha nem töltöttek ki. A tömeges küldők ilyesmit hagynak maguk után.' },
     'garbled-sender-name': { title: 'Torz feladónév', detail: () => 'A feladó neve hibás különleges karaktereket tartalmaz. A rendesen küldő cégeknél ez ritka.' },
     'fake-reply': { title: 'Válasznak adja ki magát', detail: () => 'A tárgy válasznak vagy továbbításnak tűnik, de az e-mail nem tartozik egyik beszélgetéshez sem.' },
     'address-in-subject': { title: 'A címed a tárgyban szerepel', detail: () => 'A tömeges levelek automatikusan beírják a címet, hogy személyesnek tűnjenek.' },
@@ -431,5 +431,8 @@ export const hu: Messages = {
     'old-route-entry': { title: 'Egy kézbesítési bejegyzés jóval régebbi az e-mailnél', detail: (p) => `A kézbesítési útvonal egyik bejegyzése ${p.days} nappal korábbi, mint amikor a szolgáltatód megkapta a levelet. A spamprogramok régi bejegyzéseket illesztenek be, hogy úgy tűnjön, a levél nagy szolgáltatókon ment keresztül.` },
     'server-cheap-ending': { title: 'A küldő szervernek olcsó neve van', detail: (p) => `A levelet a(z) ${p.host} adta át, amelynek végződése keveset kerül, és gyakran használják spamhez. Cégek ritkán működtetik ott a levelezőszerverüket.` },
     'brand-domain-unverified': { title: 'Márkacím, amelyet egyetlen ellenőrzés sem igazol', detail: (p) => `A feladó címe a(z) ${p.domain} domainen van, egy ismert márkánál, de sem az SPF, sem a DKIM, sem a DMARC nem sikerült. A cím valószínűleg hamis.` },
+    'mass-mailer-script': { title: 'Tömeges küldésre írt szkripttel küldve', detail: (p) => `Az e-mail küldőprogramként ezt nevezi meg: „${p.mailer}”. Ez házilag készült szkript tömeges küldéshez vagy véletlenszerű név, amilyet a spamprogramok használnak.` },
+    'relayed-other-sender': { title: 'Először egy másik címről írták', detail: (p) => `A Gmail feljegyezte, hogy az e-mailt először a(z) ${p.address} címről írták, nem a megjelenített feladói címről. A spammerek kölcsönvett Gmail-fiókokon át küldenek, és más feladót mutatnak.` },
+    'freemail-subdomain': { title: 'Kitalált cím egy ingyenes levelezőszolgáltatásnál', detail: (p) => `A feladó címe a(z) ${p.domain} alatt van. A(z) ${p.provider} senkinek sem ad címet ilyen aldomain alatt, így a cím kitalált.` },
   },
 };
