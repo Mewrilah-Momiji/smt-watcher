@@ -35,6 +35,20 @@ const cspBase = (database: string): string[] => [
 // Only the imprint may send a form, and only to this site. The page that reads emails may not.
 const cspFor = (path: string, database: string): string => [...cspBase(database), `form-action ${path.endsWith('imprint.html') ? "'self'" : "'none'"}`].join('; ');
 
+// The same list goes into the header of every response, so that scanners and files without the meta tag see it too.
+// The browser applies both, so a page gets the stricter of the two. frame-ancestors only works as a header.
+const cspHeader = (database: string): string => [...cspBase(database), "form-action 'self'", "frame-ancestors 'none'"].join('; ');
+const CSP_HEADER_LINE = `Header always set Content-Security-Policy "frame-ancestors 'none'"`;
+
+// security.txt (RFC 9116) points to the contact form. It must expire within a year, so every build renews it.
+const securityTxt = (siteUrl: string): string => [
+  `Contact: ${siteUrl}imprint.html#contact`,
+  `Expires: ${new Date(Date.now() + 364 * 86_400_000).toISOString().replace(/\.\d{3}Z$/, 'Z')}`,
+  'Preferred-Languages: en, de',
+  `Canonical: ${siteUrl}.well-known/security.txt`,
+  '',
+].join('\n');
+
 /** The page and language of a language copy such as de/index.html, from its path. Other paths give null. */
 function languagePage(id: string): ReturnType<typeof splitLangFile> | null {
   const path = relative(process.cwd(), resolve(id)).split(sep).join('/');
@@ -186,8 +200,15 @@ export default defineConfig(({ mode }) => {
       },
       generateBundle() {
         if (mode !== 'thunderbird' && siteUrl) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(siteUrl) });
+        if (mode !== 'thunderbird' && siteUrl) this.emitFile({ type: 'asset', fileName: '.well-known/security.txt', source: securityTxt(siteUrl) });
       },
       closeBundle() {
+        const htaccess = resolve('dist/.htaccess');
+        if (mode !== 'thunderbird' && existsSync(htaccess)) {
+          const text = readFileSync(htaccess, 'utf8');
+          if (!text.includes(CSP_HEADER_LINE)) throw new Error('public/.htaccess lacks the Content-Security-Policy line that the build fills in.');
+          writeFileSync(htaccess, text.replace(CSP_HEADER_LINE, `Header always set Content-Security-Policy "${cspHeader(databaseOrigin)}"`));
+        }
         // robots.txt comes from public/ without an address, so that copies of the code do not point to this site.
         const robots = resolve('dist/robots.txt');
         if (mode === 'thunderbird' || !siteUrl || !existsSync(robots)) return;
