@@ -19,4 +19,17 @@ RedirectMatch 301 /legal\.html$ /imprint.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "no-referrer"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Build files carry a content hash in their name, so a change always gets a new name.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images and icons keep their name: one week.
+  <FilesMatch "\.(svg|webp|png|jpe?g|gif|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Pages, the extension and its update list are checked on every visit, so that new build files arrive at once.
+  # PHP is left out, as the scripts set their own headers.
+  <FilesMatch "\.(html|json|xpi)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
