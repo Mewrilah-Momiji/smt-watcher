@@ -40,14 +40,36 @@ const cspFor = (path: string, database: string): string => [...cspBase(database)
 const cspHeader = (database: string): string => [...cspBase(database), "form-action 'self'", "frame-ancestors 'none'"].join('; ');
 const CSP_HEADER_LINE = `Header always set Content-Security-Policy "frame-ancestors 'none'"`;
 
-// security.txt (RFC 9116) points to the contact form. It must expire within a year, so every build renews it.
-const securityTxt = (siteUrl: string): string => [
-  `Contact: ${siteUrl}imprint.html#contact`,
-  `Expires: ${new Date(Date.now() + 364 * 86_400_000).toISOString().replace(/\.\d{3}Z$/, 'Z')}`,
-  'Preferred-Languages: en, de',
-  `Canonical: ${siteUrl}.well-known/security.txt`,
-  '',
-].join('\n');
+// security.txt (RFC 9116) points to the contact form. It must expire within a year, so the server builds it on every
+// request with Expires 364 days ahead: it never runs out, even without a deploy. Same files as on the owner's other domains.
+const securityPhp = (siteUrl: string): string => `<?php
+// security.txt (RFC 9116), built on every request so that Expires never runs out.
+// .htaccess in this folder sends /.well-known/security.txt here. Per site only the three lines below differ.
+$contact = '${siteUrl}imprint.html#contact';
+$languages = 'en, de';
+$hosts = ['${new URL(siteUrl).hostname.replace(/^www\./, '')}'];
+
+// Canonical names the address that was asked for, but only one of our own domains (the Host header comes from outside).
+$host = preg_replace('/^www\\./', '', strtolower($_SERVER['HTTP_HOST'] ?? ''));
+if (!in_array($host, $hosts, true)) {
+    $host = $hosts[0];
+}
+
+header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: max-age=86400');
+// Midnight UTC, 364 days ahead: under the one year the RFC recommends, and the same value all day long.
+echo "Contact: $contact\\n";
+echo 'Expires: ' . gmdate('Y-m-d', time() + 364 * 86400) . "T00:00:00Z\\n";
+echo "Preferred-Languages: $languages\\n";
+echo "Canonical: https://$host/.well-known/security.txt\\n";
+`;
+const SECURITY_HTACCESS = `# security.txt is built by index.php, so that its expiry date renews itself.
+# Rewrite rules of the parent folder do not apply here, so the https redirect for this file is repeated.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^security\\.txt$ https://%{HTTP_HOST}/.well-known/security.txt [R=301,L]
+RewriteRule ^security\\.txt$ index.php [L]
+`;
 
 /** The page and language of a language copy such as de/index.html, from its path. Other paths give null. */
 function languagePage(id: string): ReturnType<typeof splitLangFile> | null {
@@ -200,7 +222,10 @@ export default defineConfig(({ mode }) => {
       },
       generateBundle() {
         if (mode !== 'thunderbird' && siteUrl) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(siteUrl) });
-        if (mode !== 'thunderbird' && siteUrl) this.emitFile({ type: 'asset', fileName: '.well-known/security.txt', source: securityTxt(siteUrl) });
+        if (mode !== 'thunderbird' && siteUrl) {
+          this.emitFile({ type: 'asset', fileName: '.well-known/index.php', source: securityPhp(siteUrl) });
+          this.emitFile({ type: 'asset', fileName: '.well-known/.htaccess', source: SECURITY_HTACCESS });
+        }
       },
       closeBundle() {
         const htaccess = resolve('dist/.htaccess');
