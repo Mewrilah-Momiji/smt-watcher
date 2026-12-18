@@ -116,6 +116,10 @@ On 2026-12-15 the patterns of 279 new spam emails (one genuine Google mail left 
 - New countries: India, Japan and South Korea first, then more. Japan and Korea need new report languages. Same rules as before: checked official sources only, "not checked" otherwise. Release steps as in the hand-over: version and changelog date, `npm run deploy:senderdb`, Thunderbird package under a new file name via the add-ons manager, commit, tag, push.
 - Look for more public spam and phishing collections with full headers, especially legitimate emails with current DKIM and DMARC, and measure them like Nazario and Phishing Pot.
 
+### Footer credit (owner's request, 2026-12-18)
+
+- Released in 0.5.78 on 2026-12-18: "powered by ravenomaly.com" with the raven logo (`public/ravenomaly.svg`, taken from ravenomaly.com/assets/raven.svg, checked: no scripts or outside references) and a link to https://ravenomaly.com/, added after the version in `src/chrome.ts`. Website only: the Thunderbird extension stays unchanged for now, so its styles are set in the script rather than in the shared `style.css`. Open: whether the extension shows it too.
+
 ### 1. Manual checks
 
 The owner reports the manual checks as passed on 2026-11-02: dragging from Outlook, saving as `.eml`, the menu paths and the Thunderbird extension. Repeat them when the affected parts change.

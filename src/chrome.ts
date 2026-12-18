@@ -126,6 +126,25 @@ export function setupControls(onLanguageChange: () => void, onCountryChanged?: (
   version.textContent = `Beta ${__APP_VERSION__}`;
   document.querySelector('.foot')?.append(version);
 
+  // Only on the website: the Thunderbird extension stays without it for now.
+  if (import.meta.env.MODE !== 'thunderbird') {
+    const credit = document.createElement('a');
+    credit.className = 'credit';
+    credit.href = 'https://ravenomaly.com/';
+    credit.target = '_blank';
+    credit.rel = 'noopener noreferrer';
+    // Styled here rather than in style.css, which the Thunderbird extension shares.
+    Object.assign(credit.style, { display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--muted)', fontSize: '0.8rem', textDecoration: 'none' });
+    const logo = document.createElement('img');
+    // From the site root, as the language copies such as de/index.html lie one folder deeper.
+    logo.src = '/ravenomaly.svg';
+    logo.alt = '';
+    logo.width = 18;
+    logo.height = 18;
+    credit.append('powered by ', logo, 'ravenomaly.com');
+    document.querySelector('.foot')?.append(credit);
+  }
+
   applyStaticText();
   refresh();
 }
