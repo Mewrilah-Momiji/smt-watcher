@@ -4,6 +4,11 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.77 - 2026-12-18
+
+- An email whose links all lead to free public hosting, one of them to an uploaded web page, now shows many signs instead of some. This catches a spam wave of autumn 2026 with pages in Google Cloud Storage.
+- The Thunderbird extension 0.5.63 has the same check.
+
 ## 0.5.76 - 2026-12-15
 
 - New sign: the sending program is a home-made mass-mailing script or a random name.

@@ -384,6 +384,19 @@ describe('patterns found in real spam', () => {
     expect(findContentIssues({ subject: null, bodyText: 'https://bit.ly/abc', bodyHtml: null, attachmentNames: [] }, { fromName: '', fromDomain: null, fromAddress: null, hasReplyHeaders: false, recipientAddresses: [] })[0].severity).toBe('warning');
   });
 
+  it('weighs a hosted web page more when every link leads to public hosting', () => {
+    const level = (bodyHtml: string) => {
+      const findings = findContentIssues({ ...empty, bodyHtml }, { fromName: '', fromDomain: 'shop.example', fromAddress: null, hasReplyHeaders: false, recipientAddresses: [] });
+      return assess(findings).level;
+    };
+    expect(extractLinks('<a href="https://storage.googleapis.com/b/offer.html#x">x</a>', null)).toEqual([{ host: 'storage.googleapis.com', visibleText: 'x', page: true }]);
+    expect(level('<a href="https://storage.googleapis.com/b/offer.html">Open</a>')).toBe('many-signs');
+    expect(level('<a href="https://storage.googleapis.com/b/offer.html">Open</a> <a href="https://storage.googleapis.com/b/unsubscribe.html">Stop</a>')).toBe('many-signs');
+    // A page on public hosting next to the sender's own site, or a shared document that is no uploaded page, stays at some signs.
+    expect(level('<a href="https://storage.googleapis.com/b/offer.html">Open</a> <a href="https://shop.example/">Shop</a>')).toBe('some-signs');
+    expect(level('<a href="https://docs.google.com/document/d/abc/edit">Agenda</a>')).toBe('some-signs');
+  });
+
   it('reports text mostly in another script', () => {
     expect(codes({ bodyText: 'お支払い情報の確認が取れません Apple' })).toEqual(['foreign-script']);
     expect(codes({ bodyText: 'Ein deutscher Text mit einem Wort: 東京' })).toEqual([]);

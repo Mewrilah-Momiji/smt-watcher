@@ -32,6 +32,8 @@ export interface MailLink {
   host: string;
   /** The linked text, if the link comes from HTML. */
   visibleText: string | null;
+  /** Set when the address ends in a web page file such as .html, as a page uploaded to a storage bucket does. */
+  page?: true;
 }
 
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google'];
@@ -183,6 +185,20 @@ const STORAGE_ALERT_PATTERN = /your (cloud |icloud |drive |email |mailbox )?stor
  */
 const CREDENTIAL_PATTERN = /passwort (best[aä]tigen|eingeben|erneuern)|konto (verifizieren|best[aä]tigen|gesperrt|wird gesperrt)|(zugangs|anmelde)daten (best[aä]tigen|eingeben|aktualisieren|[üu]berpr[üu]fen|verifizieren)|(best[aä]tigen|aktualisieren|[üu]berpr[üu]fen|verifizieren) sie ihre (zugangs|anmelde)daten|verify your (account|identity|login details)|confirm your (account|password|login details)|account (suspended|locked|will be)|update your (information|payment|billing|details)|update billing\b|payment (was|has been|got) declined|(subscription|renewal) payment (has )?failed|(zahlung|abbuchung) (wurde |ist )?(abgelehnt|fehlgeschlagen)|rechnungsdaten aktualisieren|(zahlungs|konto|bank)(daten|informationen|angaben) (aktualisieren|best[aä]tigen|[üu]berpr[üu]fen)|[üu]berpr[üu]fen sie ihre (zahlungs|konto|bank)daten|aktualisieren sie ihre (zahlungs|konto|bank)?(daten|informationen|angaben)|your (account|mailbox|email) (has been|will be) (suspended|locked|deactivated|disabled|closed)|password (will )?expires? (today|soon|in)|email quota|mailbox (is )?full|verify your email (address|account)|cuenta (ha sido |será |sera )?(suspendida|bloqueada|desactivada)|verifi(ca|que) (tu|su) cuenta|conta (foi |será )?(suspensa|bloqueada)|verifi(que|car) (sua|a sua) conta|compte (a été |sera )?(suspendu|bloqué|désactivé)|vérifie[rz]? (votre|ton) compte|abonnement a été suspendu|(best[aä]tigen|[üu]berpr[üu]fen|aktualisieren|verifizieren) sie ihre (pers[öo]nlichen )?daten|daten jetzt (best[aä]tigen|aktualisieren|verifizieren)/i;
 
+function isPagePath(url: string): boolean {
+  try {
+    return /\.html?$/i.test(new URL(url.startsWith('//') ? `https:${url}` : url).pathname);
+  } catch {
+    return false;
+  }
+}
+
+function linkOf(url: string, visibleText: string | null): MailLink | null {
+  const host = hostOf(url);
+  if (!host) return null;
+  return isPagePath(url) ? { host, visibleText, page: true } : { host, visibleText };
+}
+
 function hostOf(url: string): string | null {
   try {
     return new URL(url.startsWith('//') ? `https:${url}` : url).hostname.toLowerCase().replace(/\.$/, '') || null;
@@ -210,15 +226,15 @@ export function extractLinks(html: string | null, text: string | null): MailLink
     for (const match of html.matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a\s*>/gi)) {
       const href = hrefOf(match[1])?.trim().replace(/&amp;/gi, '&');
       if (!href || !/^(https?:)?\/\//i.test(href)) continue;
-      const host = hostOf(href);
-      if (host) links.push({ host, visibleText: stripTags(match[2]) });
+      const link = linkOf(href, stripTags(match[2]));
+      if (link) links.push(link);
     }
   }
   if (text) {
     // Typographic quotes end an address too: in „https://www.amazon.de“ the closing one would become part of the host.
     for (const match of text.matchAll(/\bhttps?:\/\/[^\s<>"')\]„“”‚‘’«»]+/gi)) {
-      const host = hostOf(match[0]);
-      if (host) links.push({ host, visibleText: null });
+      const link = linkOf(match[0], null);
+      if (link) links.push(link);
     }
   }
   return links;
@@ -471,12 +487,17 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     });
   }
 
-  const fileHost = links.find((link) => matchesHost(link.host, PUBLIC_FILE_HOSTS) || BUCKET_HOST_PATTERN.test(link.host) || IPFS_HOST_PATTERN.test(link.host));
+  const isPublicHost = (host: string) => matchesHost(host, PUBLIC_FILE_HOSTS) || BUCKET_HOST_PATTERN.test(host) || IPFS_HOST_PATTERN.test(host);
+  const fileHost = links.find((link) => isPublicHost(link.host));
   if (fileHost) {
+    // Spam that only links to a web page uploaded to public hosting, measured on 2026-12-18: 635 of 3309 Untroubled emails
+    // from September to November 2026 (552 of them rose to many signs), 53 private spam emails, 125 in Nazario and Phishing Pot,
+    // none of 1872 legitimate, 5149 Apache list or 13045 Princeton emails.
+    const onlyHostedPage = links.every((link) => isPublicHost(link.host)) && links.some((link) => link.page && isPublicHost(link.host));
     findings.push({
       code: 'link-public-host',
       severity: 'note',
-      params: { host: fileHost.host },
+      params: onlyHostedPage ? { host: fileHost.host, onlyHostedPage: 'yes' } : { host: fileHost.host },
     });
   }
 
