@@ -2,12 +2,14 @@
 # It uploads the site only. The Thunderbird extension on the server stays as it is, as its release is recorded in Git.
 name: Deploy
 
+run-name: ${{ (inputs.mode != 'check') && 'Production deploy' || 'Server check' }}
 on:
-  # A pushed commit with [deploy] or [check] in its message runs this too, so that a Claude Code session can deploy.
-  push:
-    branches: [dev, 'claude/**']
   workflow_dispatch:
     inputs:
+      urgent_reason:
+        description: 'Only for a necessary extra deployment today. Give the reason, without secrets.'
+        required: false
+        type: string
       ref:
         description: Branch or tag to deploy, e.g. dev, or v0.5.71 to roll back
         required: true
@@ -20,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: deploy
@@ -27,13 +30,43 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.repository == 'Mewrilah-Momiji/smt_watcher_beta' && github.ref == 'refs/heads/dev'
     # The access data exists only in the private repository.
-    if: github.repository == 'Mewrilah-Momiji/smt_watcher_beta' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy]') || contains(github.event.head_commit.message, '[check]'))
+
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[deploy]') && 'deploy' || 'check') }}
+      MODE: ${{ inputs.mode }}
     steps:
+      - name: Check the daily production window
+        if: ${{ inputs.mode != 'check' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URGENT_REASON: ${{ inputs.urgent_reason }}
+          TZ: Europe/Berlin
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
+            echo "::error::Use a new manual dispatch to retry a deployment."
+            exit 1
+          fi
+          if [[ "$URGENT_REASON" =~ [^[:space:]] ]]; then
+            echo "Urgent release requested by $GITHUB_ACTOR. See dispatch inputs."
+            exit 0
+          fi
+          today=$(date +%F)
+          since=$(date -d '2 days ago' +%F)
+          history=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?event=workflow_dispatch&status=success&created=%3E%3D$since&per_page=100" \
+            --jq '.workflow_runs[] | select(.display_title == "Production deploy") | .updated_at')
+          while read -r finished; do
+            [[ -n "$finished" ]] || continue
+            day=$(date -d "$finished" +%F)
+            if [[ "$day" == "$today" ]]; then
+              echo "::error::Already deployed today (Europe/Berlin). Wait until tomorrow or dispatch with an urgent reason."
+              exit 1
+            fi
+          done <<< "$history"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}

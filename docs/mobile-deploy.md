@@ -25,3 +25,5 @@ To change code from the phone first, start a Claude Code session on the reposito
 ## Withdraw the access
 
 Remove the line of the GitHub deploy key from `~/.ssh/authorized_keys` on the server, and delete the secrets in the repository settings.
+
+One approved release per Berlin day. Only fill in urgent_reason for a necessary extra release.
