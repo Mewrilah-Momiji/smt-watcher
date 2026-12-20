@@ -51,6 +51,26 @@ function withinHourlyLimit(): bool
     return contactWithinLimit(sourceHash(), MAX_MESSAGES_PER_HOUR, MAX_MESSAGES_PER_SOURCE_PER_HOUR);
 }
 
+// Match combinations typical of unsolicited pitches, never a sender or a link alone.
+function isContactSpam(string $message): bool
+{
+    $text = preg_replace('/\p{Cf}/u', '', $message);
+    if ($text === null) return false;
+    $text = preg_replace('/\s+/u', ' ', str_replace('’', "'", $text));
+    $domain = '(?:https?://)?(?:www\.)?smtwatcher\.com\b';
+
+    // Search indexing pitches followed by a submission address.
+    if (preg_match("~\bregister $domain/? (?:in|with|on) (?:google's |the )?search (?:index|engines?)\b~i", $text)
+        && preg_match("~\b(?:submit|add|register) $domain/? (?:here|now) *: *(?:https?://)?[a-z0-9.-]+\.[a-z]{2,}\b~i", $text)) {
+        return true;
+    }
+
+    $addressedToSite = preg_match("~\A(?:hello|hi|dear)[, ]+{$domain}/?(?:[,! ]|$)~i", $text);
+    $keywordPitch = preg_match('~\btarget keywords\b.{0,100}\bproposal\b~i', $text);
+    $salesPitch = preg_match('~\b(?:seo (?:action plan|packages|services|strategies|plan)|online seo consultant|google 1st page|top google rankings)\b~i', $text);
+    return $salesPitch && ($addressedToSite || $keywordPitch);
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
     header('Allow: POST');
@@ -79,6 +99,9 @@ $email = field('email');
 $message = field('message');
 if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || $message === '' || mb_strlen($message) > MAX_MESSAGE_LENGTH || mb_strlen($name) > 200) {
     finish('invalid');
+}
+if (isContactSpam($message)) {
+    finish('sent');
 }
 if (!withinHourlyLimit()) {
     finish('busy');
