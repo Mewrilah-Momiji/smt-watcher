@@ -18,7 +18,8 @@ To change code from the phone first, start a Claude Code session on the reposito
 
 ## What it does not do
 
-- It does not release the Thunderbird extension. The server keeps the one it has.
+- The site modes leave Thunderbird unchanged. The separate `thunderbird` mode always builds the dispatched private dev revision and ignores the ref input. It shares the daily production limit.
+- For an extension release, build with the production site URL and test the package in Thunderbird. Obtain its fingerprint with `node --input-type=module -e "import {fingerprint} from './scripts/thunderbird-lib.mjs'; console.log(fingerprint())"`. Enter it in `tested_fingerprint`. After a successful release verify the feed and both downloads, then run `node scripts/thunderbird-check.mjs --record` on that same build and commit the release record.
 - It does not set a version or a tag and does not push to the public repository. Do that on the PC afterwards.
 - A tag from before 0.5.68 has no SSH deploy and cannot be used. Going back below 0.5.71 is untested, as the database changed there.
 

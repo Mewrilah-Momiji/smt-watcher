@@ -1,5 +1,5 @@
 # Emergency deploy from a phone or any browser: Actions > Deploy > Run workflow. docs/mobile-deploy.md explains it.
-# It uploads the site only. The Thunderbird extension on the server stays as it is, as its release is recorded in Git.
+# Site and Thunderbird uploads are separate manual actions.
 name: Deploy
 
 run-name: ${{ (inputs.mode != 'check') && 'Production deploy' || 'Server check' }}
@@ -14,10 +14,14 @@ on:
         description: Branch or tag to deploy, e.g. dev, or v0.5.71 to roll back
         required: true
         default: dev
+      tested_fingerprint:
+        description: SHA-256 build fingerprint of the locally tested Thunderbird extension (Thunderbird only)
+        type: string
+        required: false
       mode:
         description: check builds and connects without uploading
         type: choice
-        options: [check, deploy]
+        options: [check, deploy, thunderbird]
         default: check
 
 permissions:
@@ -69,7 +73,7 @@ jobs:
           done <<< "$history"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref || github.sha }}
+          ref: ${{ inputs.mode == 'thunderbird' && github.sha || inputs.ref || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -95,6 +99,12 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
       - run: npx vite build --mode senderdb
+        if: env.MODE != 'thunderbird'
+      - name: Publish only the tested Thunderbird extension
+        if: env.MODE == 'thunderbird'
+        env:
+          TESTED_FINGERPRINT: ${{ inputs.tested_fingerprint }}
+        run: node scripts/publish-thunderbird.mjs
       - name: Check the server connection
         if: env.MODE == 'check'
         run: |

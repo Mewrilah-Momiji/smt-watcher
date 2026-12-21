@@ -75,7 +75,12 @@ export function packageExtension() {
   rmSync(target, { force: true });
   // The tar of Windows writes zip files, the tar of Git Bash cannot. Elsewhere bsdtar does it.
   const tar = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'bsdtar';
-  execFileSync(tar, ['--format', 'zip', '-cf', target, '-C', dist, 'background.js', 'icon.svg', 'manifest.json', 'page.html', 'page.js', 'assets'], { stdio: 'inherit' });
+  const entries = ['background.js', 'icon.svg', 'manifest.json', 'page.html', 'page.js', 'assets'];
+  if (process.platform === 'linux') {
+    execFileSync('zip', ['-qr', target, ...entries], { cwd: dist, stdio: 'inherit' });
+  } else {
+    execFileSync(tar, ['--format', 'zip', '-cf', target, '-C', dist, ...entries], { stdio: 'inherit' });
+  }
   copyFileSync(target, join(packageDir, 'smt-watcher.xpi'));
   const hash = createHash('sha256').update(readFileSync(target)).digest('hex');
   const updates = {

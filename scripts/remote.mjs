@@ -90,6 +90,11 @@ async function connectSsh(config) {
   };
   run(`mkdir -p ${quote(web)}`);
   return {
+    async replaceFile(path, bytes) {
+      const target = resolve(path);
+      const staging = quote(target + '.tmp');
+      run(`cat > ${staging} && mv -f -- ${staging} ${quote(target)}`, bytes);
+    },
     async uploadDir(local, remote = '.', skip = []) {
       const entries = readdirSync(local).filter((name) => !skip.includes(name));
       if (entries.length === 0) return;
