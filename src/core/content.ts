@@ -111,7 +111,7 @@ const WINDFALL_PATTERN = /(beg[üu]nstigter|erbschaft|lotterie|lottery|spende in
 // Also "500.000 US-Dollar" and "$". Measured on 2026-11-03: one more spam email and no legitimate one.
 // The currency before the number, as in "€3,540,225.33", added on 2026-11-14: 1 of 316 private spam emails and 3 public ones,
 // none of 1872 legitimate emails or 5149 Apache list emails.
-const LARGE_AMOUNT_PATTERN = /\d{1,3}(?:[.,]\d{3}){1,3}(?:,\d{2})?\s*(?:€|euro|usd|(?:us[- ]?)?dollar|\$)|million|(?:€|\$|£|\beur|\busd|\bgbp)\s?\d{1,3}(?:[.,]\d{3}){1,3}(?:[.,]\d{2})?/i;
+const LARGE_AMOUNT_PATTERN = /\d{1,3}(?:[.,]\d{3}){1,3}(?:,\d{2})?\s*(?:€|eur(?:o)?\b|usd|(?:us[- ]?)?dollar|\$)|million|(?:€|\$|£|\beur|\busd|\bgbp)\s?\d{1,3}(?:[.,]\d{3}){1,3}(?:[.,]\d{2})?/i;
 /** Licensed lotteries in Germany print this. Measured on one recipient's emails, no spam does. */
 const GAMBLING_NOTICE = /gl[üu]cksspiel kann s[üu]chtig/i;
 /** Shipping notices through a shop or service name the carrier like this. */
@@ -371,6 +371,61 @@ function foreignScript(text: string): 'cyrillic' | 'other' | null {
   return (foreign - cyrillic) / letters < FOREIGN_SCRIPT_SHARE ? 'cyrillic' : 'other';
 }
 
+// Match the action itself. Legal links in the footer neither trigger nor excuse it.
+function externalBrandAction(words: string, links: MailLink[]): Finding | undefined {
+  const text = words.replace(/\s+/g, ' ');
+  const rules = [
+    { brand: 'BahnBonus', domains: ['bahn.de', 'bahnbonus.de', 'deutschebahn.com'],
+      applies: /\bbahn[ -]?bonus\b/i.test(text) && /verfall|ablauf|laufen.{0,30}ab\b/i.test(text),
+      label: /^(?:jetzt )?(?:meine )?punkte (?:jetzt )?einlösen$/i },
+    { brand: 'DHL', domains: ['dhl.de', 'dhl.com', 'deutschepost.de'],
+      applies: /\bdhl\b/i.test(text) && /sendungsverfolgung|zustellung|nachzahlung|zollgebühr/i.test(text)
+        && /(?:zahlung|gebühr).{0,45}\b\d{1,5}(?:[.,]\d{2})?\s*(?:€|eur\b)/i.test(text),
+      label: /^(?:weiter zur bestätigung|(?:jetzt )?(?:bezahlen|zahlen)|zahlung bestätigen)$/i },
+    { brand: 'N26', domains: ['n26.com', 'n26.de'],
+      applies: /\bn\s?26\b/i.test(text) && /identität.{0,40}(?:prüfen|bestätigen)|(?:prüfen|bestätigen).{0,40}identität/i.test(text),
+      label: /^(?:zum kundenportal|identität (?:bestätigen|überprüfen)|jetzt bestätigen)$/i },
+  ];
+  for (const rule of rules) {
+    if (!rule.applies) continue;
+    const link = links.find(({ visibleText, host }) => visibleText && rule.label.test(visibleText)
+      && !matchesHost(host.replace(/\.$/, ''), rule.domains));
+    if (link) return { code: 'external-brand-action', severity: 'warning',
+      params: { brand: rule.brand, action: link.visibleText!, host: link.host } };
+  }
+}
+
+// A free mailbox or an outsourced newsletter link alone is not suspicious.
+function datingPromotion(context: MailContext, text: string, links: MailLink[]): Finding | undefined {
+  if (context.isList || context.hasReplyHeaders || !context.fromDomain || !FREEMAIL_DOMAINS.has(context.fromDomain)) return;
+  const body = text.replace(/\s+/g, ' ').toLowerCase();
+  if (!/\b(?:neue kontakte|neue menschen|partnersuche|dating|singles)\b/.test(body)) return;
+  // Require the advertised name in the pitch as well as on the button.
+  const services = new Set(Array.from(body.matchAll(/([\p{L}\d-]{4,48}) (?:kennenlernen|kennenzulernen|ausprobieren)\b/gu), m => m[1]));
+  if (!services.size) return;
+
+  const unsubscribe = new Set(links.filter(link => /\b(?:abmelden|abbestellen|unsubscribe)\b/i.test(link.visibleText ?? ''))
+    .map(link => baseDomain(link.host)));
+  if (!unsubscribe.size) return;
+  for (const { host, visibleText } of links) {
+    const service = /^([\p{L}\d-]{4,48}) entdecken$/iu.exec(visibleText ?? '')?.[1];
+    if (!service || !services.has(service.toLowerCase()) || /^(jetzt|mehr|hier|neuheiten|menschen|kontakte)$/i.test(service)) continue;
+    const domain = baseDomain(host);
+    if (!unsubscribe.has(domain) || domain === context.fromDomain) continue;
+    const name = service.toLowerCase().replace(/-/g, '');
+    if (domain.split('.')[0].replace(/-/g, '').includes(name)) continue;
+    return { code: 'dating-promotion', severity: 'warning', params: { service, host, sender: context.fromDomain } };
+  }
+}
+
+function vehicleCatalogue(words: string): boolean {
+  const text = words.replace(/\s+/g, ' ');
+  return /fahrzeug(?:bestand|verzeichnis|liste|katalog)/i.test(text)
+    && /bei interesse.{0,65}(?:wenden|melden|kontakt)|(?:liste|katalog|details).{0,30}auf anfrage/i.test(text)
+    && (/insolvenzverwalter|rechtsanwalt|rechtsanwältin/i.test(text)
+      || (/verschiedener klassen und baujahre/i.test(text) && /zustandsbewertungen/i.test(text)));
+}
+
 export function findContentIssues(content: MailContent, context: MailContext): Finding[] {
   const findings: Finding[] = [];
   const links = extractLinks(content.bodyHtml, content.bodyText);
@@ -538,6 +593,10 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
   }
 
   const words = `${subject}\n${content.bodyText ?? ''}`;
+  const action = externalBrandAction(words, links);
+  if (action) findings.push(action);
+  const promotion = datingPromotion(context, bodyWithoutLinks, links);
+  if (promotion) findings.push(promotion);
   if (WINDFALL_PATTERN.test(words) && LARGE_AMOUNT_PATTERN.test(words) && !GAMBLING_NOTICE.test(words)) {
     findings.push({
       code: 'windfall-promise',
@@ -556,7 +615,9 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
       severity: 'warning',
     });
   }
-  if (LIQUIDATION_PATTERN.test(words)) {
+  if (vehicleCatalogue(words)) {
+    findings.push({ code: 'vehicle-catalogue', severity: 'warning' });
+  } else if (LIQUIDATION_PATTERN.test(words)) {
     findings.push({
       code: 'liquidation-offer',
       severity: 'warning',

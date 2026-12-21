@@ -4,6 +4,12 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.79 - 2026-12-21
+
+- Checks where buttons for BahnBonus points, DHL payments and N26 identity checks lead, even when the footer links to the real site.
+- Recognizes suspicious vehicle catalogues and large promised donations with EUR after the amount.
+- Flags a pattern of dating ads sent from free email accounts as spam without assuming phishing.
+
 ## 0.5.78 - 2026-12-18
 
 - The footer links to ravenomaly.com with a small raven logo.

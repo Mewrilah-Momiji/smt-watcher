@@ -17,6 +17,83 @@ function finding(code: FindingCode): Finding {
   return { code, severity: 'note' };
 }
 
+describe('fraud involving branded actions and offers', () => {
+  it.each([
+    ['BahnBonus', 'BahnBonus-Punkte verfallen bald.', 'Punkte einlösen', 'konto.bahn.de'],
+    ['DHL', 'DHL Sendungsverfolgung. Bitte bestätigen Sie die Zahlung (2,99 €).', 'Weiter zur Bestätigung', 'www.dhl.de'],
+    ['N26', 'N 26 – Bitte überprüfen Sie Ihre Identität.', 'Zum Kundenportal', 'app.n26.com'],
+  ])('checks the %s action independently of footer links and signatures', (brand, bodyText, action, own) => {
+    const check = (host: string, footer: string) => findContentIssues({
+      ...empty, bodyText,
+      bodyHtml: `<a href="https://${host}/"><span>${action}</span></a><a href="https://${footer}/">Kontakt</a>`,
+    }, {
+      fromName: '', fromDomain: own, fromAddress: null, hasReplyHeaders: false, signedBySender: true, recipientAddresses: [],
+    });
+    const host = own + '.example';
+    const findings = check(host, own);
+    expect(findings).toContainEqual({ code: 'external-brand-action', severity: 'warning', params: { brand, action, host } });
+    expect(assess(findings)).toMatchObject({ level: 'many-signs', phishingSigns: true });
+    expect(check(own, host).map(f => f.code)).not.toContain('external-brand-action');
+  });
+
+  it('does not treat a shop checkout with a DHL shipping option as a delivery scam', () => {
+    expect(codes({ bodyText: 'Versand per DHL. Zahlung 25,00 EUR.',
+      bodyHtml: '<a href="https://shop.example/">Jetzt bezahlen</a>' })).not.toContain('external-brand-action');
+  });
+
+  it('recognizes EUR after a large promised donation but not a small donation', () => {
+    const donation = (amount: string) => codes({ bodyText: `Persönliche Spende in Höhe von ${amount} EUR` });
+    expect(donation('1.650.000,00')).toContain('windfall-promise');
+    expect(donation('25,00')).not.toContain('windfall-promise');
+  });
+
+  it('requires a vehicle inventory, a request to make contact and supporting context', () => {
+    const subject = 'Aktualisierter Fahrzeugbestand';
+    const contact = 'Bei Interesse wenden Sie sich bitte an uns.';
+    const inventory = 'Fahrzeuge verschiedener Klassen und Baujahre mit Zustandsbewertungen.';
+    for (const context of [inventory, 'Rechtsanwalt', 'Insolvenzverwalter']) {
+      expect(codes({ subject, bodyText: contact + ' ' + context })).toContain('vehicle-catalogue');
+    }
+    expect(codes({ subject, bodyText: contact })).not.toContain('vehicle-catalogue');
+    expect(codes({ subject, bodyText: inventory })).not.toContain('vehicle-catalogue');
+    expect(codes({ bodyText: contact + ' Rechtsanwalt' })).not.toContain('vehicle-catalogue');
+  });
+});
+
+describe('dating promotions', () => {
+  const bodyText = 'Neue Kontakte gesucht? Du kannst BeispielTreff kennenlernen.';
+  const offer = '<a href="https://ads.example/">BeispielTreff entdecken</a>';
+  const unsubscribe = '<a href="https://ads.example/leave">E-Mail-Empfang abmelden</a>';
+  const content = { bodyText, bodyHtml: offer + unsubscribe };
+  const context = { fromName: '', fromDomain: 'gmail.com', fromAddress: null, hasReplyHeaders: false,
+    recipientAddresses: [], signedBySender: true };
+
+  it('flags the pattern as spam without inferring phishing', () => {
+    const findings = findContentIssues({ ...empty, ...content }, context);
+    expect(findings).toContainEqual({ code: 'dating-promotion', severity: 'warning',
+      params: { service: 'BeispielTreff', sender: 'gmail.com', host: 'ads.example' } });
+    expect(assess(findings)).toMatchObject({ level: 'many-signs', phishingSigns: false });
+  });
+
+  it('leaves replies, mailing lists and service newsletters alone', () => {
+    for (const change of [{ hasReplyHeaders: true }, { isList: true }, { fromDomain: 'beispieltreff.example' }]) {
+      expect(findContentIssues({ ...empty, ...content }, { ...context, ...change }).map(f => f.code))
+        .not.toContain('dating-promotion');
+    }
+  });
+
+  it('requires matching promotional text and two links on the same unrelated domain', () => {
+    for (const change of [
+      { bodyText: 'Neue Kontakte gesucht? AnderePlattform kennenlernen.' },
+      { bodyHtml: offer },
+      { bodyHtml: offer + unsubscribe.replace('ads.example', 'news.example') },
+      { bodyHtml: content.bodyHtml.replaceAll('ads.example', 'www.beispiel-treff.example') },
+    ]) {
+      expect(codes({ ...content, ...change }, '', 'gmail.com')).not.toContain('dating-promotion');
+    }
+  });
+});
+
 describe('extractLinks', () => {
   it('reads href as a browser does', () => {
     const hosts = (html: string) => extractLinks(html, null).map((link) => link.host);
