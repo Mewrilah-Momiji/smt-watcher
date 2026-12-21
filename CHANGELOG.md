@@ -9,6 +9,7 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 - Checks where buttons for BahnBonus points, DHL payments and N26 identity checks lead, even when the footer links to the real site.
 - Recognizes suspicious vehicle catalogues and large promised donations with EUR after the amount.
 - Flags a pattern of dating ads sent from free email accounts as spam without assuming phishing.
+- Thunderbird 0.5.64 includes the same checks.
 
 ## 0.5.78 - 2026-12-18
 
