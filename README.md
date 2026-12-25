@@ -4,11 +4,13 @@ Analyzes a suspicious email locally in the browser, explains the signs it finds 
 
 Spam and phishing are hard to judge from an email program, and reporting them often means finding the right body and the right data first. SMT Watcher does both, for 59 countries and in 23 languages. In German it is called SMT Wächter.
 
+Use it at [smtwatcher.com](https://smtwatcher.com/), or in German at [smtwatcher.com/de](https://smtwatcher.com/de/).
+
 ![Start page with a field to drop an email](docs/screenshots/start.png)
 
 ## What it does
 
-- Reads `.msg` and `.eml` files, or pasted headers or email source. Up to 200 emails at once give a list with the most signs first, which can be saved as CSV.
+- Reads `.msg` and `.eml` files, an email source saved as `.txt`, or pasted headers or email source. Up to 200 emails at once give a list with the most signs first, which can be saved as CSV.
 - Shows the delivery route and the SPF, DKIM and DMARC results recorded by the receiving server.
 - Checks the text, links and attachments without loading anything from the email.
 - Gives one of three levels with reasons. There is no percentage and no all-clear: "no signs found" does not make an email safe.
@@ -26,7 +28,7 @@ The screenshots show a made-up test email.
 
 ## Privacy
 
-- The email is read and analyzed in the browser, and neither it nor its text is uploaded. The page sets no cookies and only keeps the chosen language and theme in the browser.
+- The email is read and analyzed in the browser, and neither it nor its text is uploaded. The page sets no cookies and only keeps the chosen language, country and theme in the browser.
 - The content security policy only allows connections to the RDAP registries and the page's own server. After a click on the abuse contact lookup, the IP address of the sending server goes to the registries.
 - Only after a click on "Send", a few details about the sender go to the sender database, as described in words right before the click. The normal build of `npm run deploy` leaves this feature out, and the live page uses `npm run deploy:senderdb`.
 - Reports are never sent from the page: the user reviews and sends them. The Thunderbird extension only creates drafts and has no permission to send.
@@ -45,11 +47,11 @@ Before the first build, copy `.env.example` to `.env.local` and enter the operat
 | `npm run test:browser` | Build the page and test it in the installed Chrome |
 | `npm run build` | Build the web page into `dist/` |
 | `npm run test:browser:db` | Build the page with the sender database and run its browser tests |
-| `npm run deploy` | Build the page and upload `dist/` over encrypted FTP. Needs `.deploy.env`, see `.deploy.env.example` |
+| `npm run deploy` | Build the page and upload `dist/` over SSH if `SSH_HOST` is set, otherwise over encrypted FTP (FTPS). Needs `.deploy.env`, see `.deploy.env.example` |
 | `npm run deploy:senderdb` | The same with the sender database on, as the live page uses. The server keeps the sender database as a SQLite file in its closed `private/` folder |
 | `npm run build:thunderbird` | Build the extension into `dist-thunderbird/`. Load its `manifest.json` as a temporary add-on |
 | `npm run check:thunderbird` | Report whether the extension changed since its last release |
-| `npm run package:thunderbird` | Build the extension and write `public/thunderbird/` (XPI and `updates.json`) to test it. The deploy packages and uploads the extension by itself when it changed |
+| `npm run package:thunderbird` | Build the extension and write `public/thunderbird/` (XPI and `updates.json`) to test it. `npm run deploy` and `npm run deploy:senderdb` package and upload the extension by themselves when it changed |
 
 ## Structure
 
@@ -63,6 +65,7 @@ Before the first build, copy `.env.example` to `.env.local` and enter the operat
 | `e2e/` | Browser tests of the built page |
 | `docs/roadmap.md` | Current state and next steps |
 | `CHANGELOG.md` | Changes per version. The version itself is set in `package.json` |
+| `.github/workflows/deploy.yml` | Manual deploy of the live page from the maintainer's private repository, over FTPS. A site deploy leaves the Thunderbird extension unchanged. See `docs/mobile-deploy.md` |
 | `docs/reporting-channels.md` | Checked reporting channels and their sources |
 | `CONTRIBUTING.md`, `cla/` | How to contribute, and the Harmony contributor license agreements |
 | `SECURITY.md` | How to report security problems privately |
