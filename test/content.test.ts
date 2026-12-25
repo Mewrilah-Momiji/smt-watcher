@@ -22,6 +22,7 @@ describe('fraud involving branded actions and offers', () => {
     ['BahnBonus', 'BahnBonus-Punkte verfallen bald.', 'Punkte einlösen', 'konto.bahn.de'],
     ['DHL', 'DHL Sendungsverfolgung. Bitte bestätigen Sie die Zahlung (2,99 €).', 'Weiter zur Bestätigung', 'www.dhl.de'],
     ['N26', 'N 26 – Bitte überprüfen Sie Ihre Identität.', 'Zum Kundenportal', 'app.n26.com'],
+    ['Easybank', 'Letzter Aufruf für Ihr Easybank-Konto: Zwei-Faktor-Authentifizierung.', '2FA jetzt aktivieren', 'www.easybank.de'],
   ])('checks the %s action independently of footer links and signatures', (brand, bodyText, action, own) => {
     const check = (host: string, footer: string) => findContentIssues({
       ...empty, bodyText,
@@ -148,6 +149,20 @@ describe('findContentIssues', () => {
     expect(codes({}, 'PayPal Service', 'mail.paypal.de')).toEqual([]);
     expect(codes({}, 'Sparkasse Musterstadt', 'sparkasse-musterstadt.de')).toEqual([]);
     expect(codes({}, 'Apple Support', 'icloud.com')).toEqual([]);
+  });
+
+  it('knows AUTO1, Easybank, 7-Eleven and Office 2024 with their real domains', () => {
+    for (const [name, foreign] of [['Autos1com GmbH', 'aktion-auto1.example'], ['AUTO1.com', 'mailer.example'], ['Easy-bank', 'mailer.example'],
+      ['easybank Service', 'mailer.example'], ['7-Eleven', 'mailer.example'], ['セブン-イレブン', 'mailer.example'], ['OFFICE 2024', 'mailer.example']]) {
+      expect(codes({}, name, foreign)).toContain('brand-impersonation');
+    }
+    for (const [name, own] of [['AUTO1.com', 'auto1.com'], ['AUTO1 Group', 'auto1-group.com'], ['AUTO1', 'autohero.com'], ['easybank', 'easybank.at'],
+      ['easybank', 'mail.easybank.de'], ['7-Eleven', '7-eleven.com'], ['セブン-イレブン', 'sej.co.jp'], ['Microsoft Office 2024', 'microsoft.com']]) {
+      expect(codes({}, name, own)).toEqual([]);
+    }
+    // Ordinary words close to the new names.
+    expect(codes({}, 'Autohaus Muster', 'autohaus-muster.example')).toEqual([]);
+    expect(codes({}, 'Office Team', 'firma.example')).toEqual([]);
   });
 
   it('does not accept a longer domain that only contains the brand, unless the brand has many own domains', () => {

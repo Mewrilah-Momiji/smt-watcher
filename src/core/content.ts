@@ -385,6 +385,10 @@ function externalBrandAction(words: string, links: MailLink[]): Finding | undefi
     { brand: 'N26', domains: ['n26.com', 'n26.de'],
       applies: /\bn\s?26\b/i.test(text) && /identität.{0,40}(?:prüfen|bestätigen)|(?:prüfen|bestätigen).{0,40}identität/i.test(text),
       label: /^(?:zum kundenportal|identität (?:bestätigen|überprüfen)|jetzt bestätigen)$/i },
+    // The sender's name in this email says only "Aktualisierung", so the brand list cannot catch it.
+    { brand: 'Easybank', domains: ['easybank.at', 'easybank.de', 'bawag.at'],
+      applies: /\beasy[ -]?bank\b/i.test(text) && /\b2fa\b|zwei-faktor/i.test(text),
+      label: /^(?:2fa jetzt aktivieren|(?:jetzt )?2fa aktivieren)$/i },
   ];
   for (const rule of rules) {
     if (!rule.applies) continue;

@@ -80,6 +80,8 @@ export const BRANDS: Brand[] = [
   { name: 'fedex', domains: [] },
   { name: 'ups', domains: [] },
   { name: 'office 365', domains: ['microsoft.com', 'office.com', 'outlook.com'] },
+  // Added on 2026-12-25 with AUTO1, Easybank and 7-Eleven below, each after private spam emails that used the name.
+  { name: 'office 2024', domains: ['microsoft.com', 'office.com', 'outlook.com'] },
   { name: 'sharepoint', domains: ['microsoft.com', 'sharepointonline.com'] },
   { name: 'onedrive', domains: ['microsoft.com', 'live.com'] },
   { name: 'adobe', domains: [] },
@@ -96,6 +98,13 @@ export const BRANDS: Brand[] = [
   { name: 'advanzia', domains: ['gebuhrenfrei.com'] },
   { name: 'interactive brokers', domains: ['ibkr.com'] },
   { name: 'huk-coburg', domains: ['huk.de', 'huk24.de'] },
+  // Fake car dealers write as "Autos1com GmbH" and copy the company details of AUTO1.
+  { name: 'auto1', domains: ['auto1.com', 'auto1-group.com', 'autohero.com', 'wirkaufendeinauto.de'] },
+  { name: 'autos1com', domains: ['auto1.com', 'auto1-group.com', 'autohero.com', 'wirkaufendeinauto.de'] },
+  { name: 'easybank', domains: ['bawag.at', 'bawaggroup.com'] },
+  { name: 'easy-bank', domains: ['easybank.at', 'easybank.de', 'bawag.at', 'bawaggroup.com'] },
+  { name: '7-eleven', domains: ['sej.co.jp', 'omni7.jp'] },
+  { name: 'セブン-イレブン', domains: ['sej.co.jp', 'omni7.jp', '7-eleven.com'] },
   { name: 'santander', domains: [], manyDomains: true },
   { name: 'hypovereinsbank', domains: ['hvb.de', 'unicredit.de'] },
   { name: 'trade republic', domains: ['traderepublic.com'] },
