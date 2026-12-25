@@ -518,6 +518,20 @@ describe('patterns found in real spam', () => {
     expect(level('<a href="https://docs.google.com/document/d/abc/edit">Agenda</a>')).toBe('some-signs');
   });
 
+  it('weighs a link to unsubscribe more when it leads to file storage', () => {
+    const result = (bodyHtml: string) => {
+      const findings = findContentIssues({ ...empty, bodyHtml }, { fromName: '', fromDomain: 'shop.example', fromAddress: null, hasReplyHeaders: false, recipientAddresses: [] });
+      return { level: assess(findings).level, host: findings.find((finding) => finding.code === 'link-public-host')?.params?.host };
+    };
+    const shop = '<a href="https://shop.example/">Shop</a> ';
+    expect(result(`${shop}<a href="https://storage.googleapis.com/unsubgift/lis">hier</a>`)).toEqual({ level: 'many-signs', host: 'storage.googleapis.com' });
+    expect(result(`${shop}<a href="https://name.web.app/">Angebot</a> <a href="https://b.s3.amazonaws.com/x">Vom Newsletter abmelden</a>`)).toEqual({ level: 'many-signs', host: 'b.s3.amazonaws.com' });
+    // Other files there, hosting that runs code, and the sender's own page stay as they were.
+    expect(result(`${shop}<a href="https://storage.googleapis.com/b/plan.pdf">Plan</a>`).level).toBe('some-signs');
+    expect(result(`${shop}<a href="https://name.workers.dev/unsubscribe">Abmelden</a>`).level).toBe('some-signs');
+    expect(result(`${shop}<a href="https://shop.example/unsubscribe">Abmelden</a>`).level).toBe('no-signs');
+  });
+
   it('reports text mostly in another script', () => {
     expect(codes({ bodyText: 'お支払い情報の確認が取れません Apple' })).toEqual(['foreign-script']);
     expect(codes({ bodyText: 'Ein deutscher Text mit einem Wort: 東京' })).toEqual([]);

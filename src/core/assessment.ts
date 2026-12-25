@@ -122,9 +122,12 @@ function isSignedOwnAccountNotice(reasons: Finding[]): boolean {
   return reasons.length === 1 && reasons[0].code === 'credential-request' && reasons[0].params?.signedOwnLink === 'yes';
 }
 
-/** An email whose links all lead to public hosting, one of them to an uploaded web page, counts as much as a failed SPF check. */
+/**
+ * An email whose links all lead to public hosting, one of them to an uploaded web page, counts as much as a failed SPF check.
+ * So does a link to unsubscribe that leads to file storage.
+ */
 function weightOf(finding: Finding): number {
-  if (finding.code === 'link-public-host' && finding.params?.onlyHostedPage === 'yes') return 3;
+  if (finding.code === 'link-public-host' && (finding.params?.onlyHostedPage === 'yes' || finding.params?.storedUnsubscribe === 'yes')) return 3;
   return WEIGHTS[finding.code];
 }
 

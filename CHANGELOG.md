@@ -7,7 +7,8 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 ## 0.5.82 - 2026-12-26
 
 - The German page and the preview image for shared links also say SMT Watcher. The name is no longer translated.
-- Thunderbird 0.5.66 includes the same change.
+- An email whose link to unsubscribe leads to plain file storage, such as Google Cloud Storage, now shows many signs. Nobody can unsubscribe there.
+- Thunderbird 0.5.66 includes the same changes.
 
 ## 0.5.81 - 2026-12-25
 

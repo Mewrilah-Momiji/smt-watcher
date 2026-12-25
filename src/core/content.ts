@@ -36,6 +36,8 @@ export interface MailLink {
   page?: true;
   /** Free public hosting that the address passes the reader on to, named in one of its parameters. */
   redirectHost?: string;
+  /** Set when a link to unsubscribe leads to plain file storage. */
+  storedUnsubscribe?: true;
 }
 
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google'];
@@ -47,6 +49,10 @@ const PUBLIC_FILE_HOSTS = ['storage.googleapis.com', 'firebasestorage.googleapis
 // Google Apps Script and justpaste.it were added on 2026-12-15: 7 private spam emails, none of 1872 legitimate ones.
 // Spaces and Azure storage were added to the hosts above on 2026-11-29: 14 private spam emails, 3 in Nazario, 1 of 1872 legitimate emails.
 const BUCKET_HOST_PATTERN = /\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com$/;
+/** Hosts above that only hand out files and run no code. */
+const FILE_STORAGE_HOSTS = ['storage.googleapis.com', 'firebasestorage.googleapis.com', 'r2.dev', 'contabostorage.com', 'digitaloceanspaces.com', 'blob.core.windows.net', 'web.core.windows.net'];
+/** The word in the address or in the linked text, in the most common languages of the page. */
+const UNSUBSCRIBE_WORD = /unsub|opt[-_ ]?out|abmeld|abbestell|austragen|désabonn|désinscri|desuscri|darse de baja|cancelar (?:la |su |tu |sua )?(?:suscripci|subscri|inscri)|disiscri|annulla(?:re)? (?:l['’])?iscri|uitschrijv|afmeld|avregistrer|avprenumer|wypisz|odhl[aá]s/i;
 /** Gateways to IPFS, where a page cannot be taken down, often carry the name in their own domain. */
 const IPFS_HOST_PATTERN = /(?:^|[.-])ipfs(?:[.-]|$)/;
 const PRIVATE_IP = /^(?:127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|169\.254\.|0\.)|^\[(?:::1|f[cd][0-9a-f]*:|fe80:)/i;
@@ -204,7 +210,22 @@ function linkOf(url: string, visibleText: string | null): MailLink | null {
   const host = hostOf(url);
   if (!host) return null;
   const redirectHost = hiddenPublicHost(url, host);
-  return { host, visibleText, ...(isPagePath(url) ? { page: true as const } : {}), ...(redirectHost ? { redirectHost } : {}) };
+  return {
+    host,
+    visibleText,
+    ...(isPagePath(url) ? { page: true as const } : {}),
+    ...(redirectHost ? { redirectHost } : {}),
+    ...(isStoredUnsubscribe(url, host, visibleText) ? { storedUnsubscribe: true as const } : {}),
+  };
+}
+
+/**
+ * Unsubscribing takes a server that runs code. File storage only shows a file, so a sender who links there for it does
+ * not mean it. Measured on 2026-12-25: 152 of 741 private spam emails and 4 of 26 new ones, none of 1872 legitimate or
+ * 4404 public legitimate emails. No email changed its level.
+ */
+function isStoredUnsubscribe(url: string, host: string, visibleText: string | null): boolean {
+  return (matchesHost(host, FILE_STORAGE_HOSTS) || BUCKET_HOST_PATTERN.test(host)) && UNSUBSCRIBE_WORD.test(`${url} ${visibleText ?? ''}`);
 }
 
 function isPublicHost(host: string): boolean {
@@ -602,7 +623,11 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     findings.push({
       code: 'link-public-host',
       severity: 'note',
-      params: onlyHostedPage ? { host: fileHost, onlyHostedPage: 'yes' } : { host: fileHost },
+      params: {
+        host: links.find((link) => link.storedUnsubscribe)?.host ?? fileHost,
+        ...(onlyHostedPage ? { onlyHostedPage: 'yes' } : {}),
+        ...(links.some((link) => link.storedUnsubscribe) ? { storedUnsubscribe: 'yes' } : {}),
+      },
     });
   }
 
