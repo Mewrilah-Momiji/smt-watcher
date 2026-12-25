@@ -404,7 +404,7 @@ export const sl: Messages = {
     } },
     'risky-attachment': { title: 'Tvegana priloga', detail: (p) => `Priloga »${p.name}« lahko zažene kodo ali odpre lažno prijavno stran. Ne odpiraj je.` },
     'hidden-characters': { title: 'Nevidni znaki v besedah', detail: () => 'Besedilo vsebuje nevidne znake znotraj besed. Goljufi jih uporabljajo, da se izognejo filtrom neželene pošte.' },
-    'styled-letters': { title: 'Prikrite črke', detail: () => 'Besedilo uporablja okrasne matematične črke, ki so le videti kot običajne. Goljufi jih uporabljajo, da se izognejo filtrom neželene pošte.' },
+    'styled-letters': { title: 'Prikrite črke', detail: () => 'Besedilo uporablja okrasne črke, ki so le videti kot običajne. Goljufi jih uporabljajo, da se izognejo filtrom neželene pošte.' },
     'unfilled-placeholder': { title: 'Neizpolnjeno nadomestno polje', detail: () => 'Ime pošiljatelja, zadeva ali vrstica glave vsebuje polje predloge, na primer [first_name] ali {{name}}, ki nikoli ni bilo izpolnjeno. Množični pošiljatelji pustijo kaj takega.' },
     'garbled-sender-name': { title: 'Popačeno ime pošiljatelja', detail: () => 'Ime pošiljatelja vsebuje pokvarjene posebne znake. Podjetja, ki pošiljajo pravilno, tega redko imajo.' },
     'fake-reply': { title: 'Se pretvarja, da je odgovor', detail: () => 'Zadeva je videti kot odgovor ali posredovanje, e-pošta pa ne spada v noben pogovor.' },

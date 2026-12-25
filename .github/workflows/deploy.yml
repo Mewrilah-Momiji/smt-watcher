@@ -82,35 +82,45 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
-      - name: Write settings and key
+      - name: Write settings
         env:
           SITE_ENV: ${{ secrets.SITE_ENV }}
           DEPLOY_ENV: ${{ secrets.DEPLOY_ENV }}
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        # DEPLOY_ENV gives the server and its folders. Its SSH settings are left out, so that remote.mjs uses encrypted FTP.
         run: |
-          for name in SITE_ENV DEPLOY_ENV DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
-            [ -n "${!name}" ] || { echo "Secret $name is missing. The owner sets it with a script outside the repository."; exit 1; }
+          for name in SITE_ENV DEPLOY_ENV FTP_USER FTP_PASSWORD; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name is missing. The owner adds it under Settings > Secrets and variables > Actions."; exit 1; }
           done
           umask 077
-          mkdir -p ~/.ssh
           printf '%s\n' "$SITE_ENV" | tr -d '\r' > .env.local
-          printf '%s\n' "$DEPLOY_ENV" | tr -d '\r' > .deploy.env
-          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          settings=$(printf '%s\n' "$DEPLOY_ENV" | tr -d '\r')
+          value() { sed -n "s/^$1=//p" <<< "$settings" | head -n 1; }
+          host=$(value FTP_HOST)
+          {
+            printf 'FTP_HOST=%s\n' "${host:-$(value SSH_HOST)}"
+            printf 'FTP_USER=%s\n' "$FTP_USER"
+            printf 'FTP_PASSWORD=%s\n' "$FTP_PASSWORD"
+            printf 'FTP_DIR=%s\n' "$(value FTP_DIR)"
+            printf 'PRIVATE_DIR=%s\n' "$(value PRIVATE_DIR)"
+          } > .deploy.env
       - run: npx vite build --mode senderdb
         if: env.MODE != 'thunderbird'
+      - name: Check the server connection
+        # Tags before 0.5.81 do not have this script.
+        run: |
+          if [ -f scripts/check-connection.mjs ]; then
+            node scripts/check-connection.mjs
+          elif [ "$MODE" = check ]; then
+            echo "::error::This revision cannot check the connection."
+            exit 1
+          fi
       - name: Publish only the tested Thunderbird extension
         if: env.MODE == 'thunderbird'
         env:
           TESTED_FINGERPRINT: ${{ inputs.tested_fingerprint }}
         run: node scripts/publish-thunderbird.mjs
-      - name: Check the server connection
-        if: env.MODE == 'check'
-        run: |
-          value() { grep "^$1=" .deploy.env | cut -d= -f2-; }
-          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$(value SSH_USER)@$(value SSH_HOST)" "test -d '$(value SSH_ROOT)'"
-          echo "Build and connection work. Nothing was uploaded."
       - name: Upload
         if: env.MODE == 'deploy'
         run: node scripts/deploy.mjs --sender-db

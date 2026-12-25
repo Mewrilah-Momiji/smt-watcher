@@ -404,7 +404,7 @@ export const et: Messages = {
     } },
     'risky-attachment': { title: 'Riskantne manus', detail: (p) => `Manus „${p.name}” võib käivitada koodi või avada võltsitud sisselogimislehe. Ära ava seda.` },
     'hidden-characters': { title: 'Nähtamatud märgid sõnades', detail: () => 'Tekst sisaldab sõnade sees nähtamatuid märke. Petturid kasutavad neid rämpspostifiltritest mööda pääsemiseks.' },
-    'styled-letters': { title: 'Varjatud tähed', detail: () => 'Tekst kasutab dekoratiivseid matemaatilisi tähti, mis ainult näevad välja nagu tavalised. Petturid kasutavad neid rämpspostifiltritest mööda pääsemiseks.' },
+    'styled-letters': { title: 'Varjatud tähed', detail: () => 'Tekst kasutab dekoratiivseid tähti, mis ainult näevad välja nagu tavalised. Petturid kasutavad neid rämpspostifiltritest mööda pääsemiseks.' },
     'unfilled-placeholder': { title: 'Täitmata kohatäide', detail: () => 'Saatja nimi, teema või päiserida sisaldab malliväli, näiteks [first_name] või {{name}}, mida pole kunagi täidetud. Masssaatjad jätavad sellist maha.' },
     'garbled-sender-name': { title: 'Moonutatud saatja nimi', detail: () => 'Saatja nimes on katkised erimärgid. Korrektselt saatvatel ettevõtetel esineb seda harva.' },
     'fake-reply': { title: 'Teeskleb vastust', detail: () => 'Teema näib vastuse või edastusena, kuid e-kiri ei kuulu ühtegi vestlusesse.' },

@@ -404,7 +404,7 @@ export const nl: Messages = {
     } },
     'risky-attachment': { title: 'Riskante bijlage', detail: (p) => `De bijlage “${p.name}” kan code uitvoeren of een valse inlogpagina openen. Open haar niet.` },
     'hidden-characters': { title: 'Onzichtbare tekens in woorden', detail: () => 'De tekst bevat onzichtbare tekens midden in woorden. Oplichters gebruiken die om spamfilters te omzeilen.' },
-    'styled-letters': { title: 'Vermomde letters', detail: () => 'De tekst gebruikt decoratieve wiskundige letters die alleen op gewone letters lijken. Oplichters gebruiken die om spamfilters te omzeilen.' },
+    'styled-letters': { title: 'Vermomde letters', detail: () => 'De tekst gebruikt decoratieve letters die alleen op gewone letters lijken. Oplichters gebruiken die om spamfilters te omzeilen.' },
     'unfilled-placeholder': { title: 'Niet ingevulde plaatshouder', detail: () => 'De naam van de afzender, het onderwerp of een kopregel bevat een sjabloonveld zoals [first_name] of {{name}} dat nooit is ingevuld. Massaverzenders laten zoiets staan.' },
     'garbled-sender-name': { title: 'Verminkte afzendernaam', detail: () => 'De naam van de afzender bevat kapotte speciale tekens. Bij bedrijven die netjes versturen, komt dit zelden voor.' },
     'fake-reply': { title: 'Doet zich voor als antwoord', detail: () => 'Het onderwerp lijkt op een antwoord of doorgestuurd bericht, maar de e-mail hoort bij geen enkel gesprek.' },

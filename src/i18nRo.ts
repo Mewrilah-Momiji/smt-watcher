@@ -404,7 +404,7 @@ export const ro: Messages = {
     } },
     'risky-attachment': { title: 'Atașament riscant', detail: (p) => `Atașamentul „${p.name}” poate rula cod sau deschide o pagină de autentificare falsă. Nu-l deschide.` },
     'hidden-characters': { title: 'Caractere invizibile în cuvinte', detail: () => 'Textul conține caractere invizibile în interiorul cuvintelor. Escrocii le folosesc ca să ocolească filtrele de spam.' },
-    'styled-letters': { title: 'Litere deghizate', detail: () => 'Textul folosește litere matematice decorative care doar arată ca unele obișnuite. Escrocii le folosesc ca să ocolească filtrele de spam.' },
+    'styled-letters': { title: 'Litere deghizate', detail: () => 'Textul folosește litere decorative care doar arată ca unele obișnuite. Escrocii le folosesc ca să ocolească filtrele de spam.' },
     'unfilled-placeholder': { title: 'Câmp de șablon necompletat', detail: () => 'Numele expeditorului, subiectul sau un rând de antet conține un câmp de șablon, de exemplu [first_name] sau {{name}}, care nu a fost completat niciodată. Expeditorii în masă lasă astfel de urme.' },
     'garbled-sender-name': { title: 'Nume de expeditor deformat', detail: () => 'Numele expeditorului conține caractere speciale stricate. Firmele care trimit corect au rar așa ceva.' },
     'fake-reply': { title: 'Se dă drept răspuns', detail: () => 'Subiectul arată ca un răspuns sau o redirecționare, dar e-mailul nu aparține niciunei conversații.' },

@@ -404,7 +404,7 @@ export const sv: Messages = {
     } },
     'risky-attachment': { title: 'Riskabel bilaga', detail: (p) => `Bilagan ”${p.name}” kan köra kod eller öppna en falsk inloggningssida. Öppna den inte.` },
     'hidden-characters': { title: 'Osynliga tecken i ord', detail: () => 'Texten innehåller osynliga tecken inuti ord. Bedragare använder dem för att ta sig förbi skräppostfilter.' },
-    'styled-letters': { title: 'Förklädda bokstäver', detail: () => 'Texten använder dekorativa matematiska bokstäver som bara ser ut som vanliga. Bedragare använder dem för att ta sig förbi skräppostfilter.' },
+    'styled-letters': { title: 'Förklädda bokstäver', detail: () => 'Texten använder dekorativa bokstäver som bara ser ut som vanliga. Bedragare använder dem för att ta sig förbi skräppostfilter.' },
     'unfilled-placeholder': { title: 'Platshållare som inte fyllts i', detail: () => 'Avsändarens namn, ämnet eller en huvudrad innehåller ett mallfält som [first_name] eller {{name}} som aldrig fylldes i. Massutskick lämnar sådant efter sig.' },
     'garbled-sender-name': { title: 'Förvanskat avsändarnamn', detail: () => 'Avsändarens namn innehåller trasiga specialtecken. Företag som skickar korrekt har sällan detta.' },
     'fake-reply': { title: 'Utger sig för att vara ett svar', detail: () => 'Ämnet ser ut som ett svar eller en vidarebefordran, men mejlet hör inte till någon konversation.' },

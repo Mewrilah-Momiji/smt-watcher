@@ -404,7 +404,7 @@ export const pt: Messages = {
     } },
     'risky-attachment': { title: 'Anexo perigoso', detail: (p) => `O anexo «${p.name}» pode executar código ou abrir uma página de início de sessão falsa. Não o abras.` },
     'hidden-characters': { title: 'Caracteres invisíveis dentro das palavras', detail: () => 'O texto contém caracteres invisíveis dentro de palavras. As burlas usam-nos para contornar os filtros de spam.' },
-    'styled-letters': { title: 'Letras disfarçadas', detail: () => 'O texto usa letras matemáticas decorativas que só parecem normais. As burlas usam-nas para contornar os filtros de spam.' },
+    'styled-letters': { title: 'Letras disfarçadas', detail: () => 'O texto usa letras decorativas que só parecem normais. As burlas usam-nas para contornar os filtros de spam.' },
     'unfilled-placeholder': { title: 'Campo de modelo por preencher', detail: () => 'O nome do remetente, o assunto ou uma linha de cabeçalho contém um campo de modelo como [first_name] ou {{name}} que nunca foi preenchido. Os envios em massa deixam coisas destas.' },
     'garbled-sender-name': { title: 'Nome do remetente corrompido', detail: () => 'O nome do remetente contém caracteres especiais estragados. As empresas que enviam corretamente raramente têm isto.' },
     'fake-reply': { title: 'Finge ser uma resposta', detail: () => 'O assunto parece uma resposta ou um reencaminhamento, mas o e-mail não pertence a nenhuma conversa.' },

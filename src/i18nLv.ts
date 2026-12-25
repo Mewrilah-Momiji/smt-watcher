@@ -404,7 +404,7 @@ export const lv: Messages = {
     } },
     'risky-attachment': { title: 'Riskants pielikums', detail: (p) => `Pielikums “${p.name}” var palaist kodu vai atvērt viltotu pieteikšanās lapu. Neatver to.` },
     'hidden-characters': { title: 'Neredzamas rakstzīmes vārdos', detail: () => 'Tekstā vārdu iekšienē ir neredzamas rakstzīmes. Krāpnieki tās izmanto, lai apietu surogātpasta filtrus.' },
-    'styled-letters': { title: 'Maskēti burti', detail: () => 'Tekstā izmantoti dekoratīvi matemātiskie burti, kas tikai izskatās pēc parastiem. Krāpnieki tos izmanto, lai apietu surogātpasta filtrus.' },
+    'styled-letters': { title: 'Maskēti burti', detail: () => 'Tekstā izmantoti dekoratīvi burti, kas tikai izskatās pēc parastiem. Krāpnieki tos izmanto, lai apietu surogātpasta filtrus.' },
     'unfilled-placeholder': { title: 'Neaizpildīts vietturis', detail: () => 'Sūtītāja vārdā, tematā vai galvenes rindā ir veidnes lauks, piemēram, [first_name] vai {{name}}, kas nekad nav aizpildīts. Masveida sūtītāji atstāj ko tādu.' },
     'garbled-sender-name': { title: 'Sagrozīts sūtītāja vārds', detail: () => 'Sūtītāja vārdā ir bojātas īpašās rakstzīmes. Uzņēmumiem, kas sūta pareizi, tā gadās reti.' },
     'fake-reply': { title: 'Izliekas par atbildi', detail: () => 'Temats izskatās pēc atbildes vai pārsūtīšanas, bet e-pasts nepieder nevienai sarunai.' },

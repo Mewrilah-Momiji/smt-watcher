@@ -1,9 +1,9 @@
 // Uploads the built page in dist/ over SSH with a key, or over encrypted FTP. Access data stays in .deploy.env,
 // which Git ignores. scripts/remote.mjs describes both ways.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { connect, describe, missingSettings } from './remote.mjs';
+import { connect, describe, missingSettings, readEnv } from './remote.mjs';
 import { record } from './thunderbird-lib.mjs';
 
 // SMTW_PROFILE=old uploads with .deploy.old.env instead of .deploy.env, and .env.old.local on top of .env.local,
@@ -20,15 +20,6 @@ const DIST = new URL('../dist/', import.meta.url);
 // Only with this switch is the database switched on and the server accepts reports. The database is a SQLite file
 // that the server's PHP creates in private/ on first use, so it needs no access data.
 const withSenderDb = process.argv.includes('--sender-db');
-
-function readEnv(file) {
-  return Object.fromEntries(
-    readFileSync(file, 'utf8')
-      .split(/\r?\n/)
-      .filter((line) => /^[A-Z_]+=/.test(line))
-      .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1).trim()]),
-  );
-}
 
 // Older Thunderbird packages stay downloadable forever otherwise. Only the version that updates.json on the server
 // offers is kept, together with smt-watcher.xpi and updates.json. Without a readable updates.json nothing is removed.

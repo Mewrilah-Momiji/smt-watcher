@@ -292,6 +292,21 @@ describe('findContentIssues', () => {
     expect(codes({ bodyText: 'Die Formel 𝑥 + 𝑦' })).toEqual([]);
   });
 
+  it('reports words in phonetic small capitals, but not phonetic spelling', () => {
+    expect(codes({ bodyText: 'Ihr ʀᴀʙᴀᴛᴛ wartet' })).toEqual(['styled-letters']);
+    expect(codes({ bodyText: 'linguistics /lɪŋˈɡwɪstɪks/, minimum /ˈmɪnɪməm/, visibility /ˌvɪzɪˈbɪlɪti/' })).toEqual([]);
+  });
+
+  it('reports a link that passes the reader on to free hosting', () => {
+    const link = (url: string) => codes({ bodyHtml: `<a href="${url}">Weiter</a>` });
+    expect(link('https://ads.example/click?id=1&amp;ds_dest_url=//name-1.web.app?x=1')).toEqual(['link-public-host']);
+    expect(link('https://ads.example/click?to=https%3A%2F%2Fname-1.pages.dev%2F')).toEqual(['link-public-host']);
+    expect(link('https://ads.example/click?to=https%3A%2F%2Fshop.example%2F')).toEqual([]);
+    expect(link('https://ads.example/click?utm_source=name-1.web.app')).toEqual([]);
+    expect(link('https://accounts.google.com/signin?continue=https://docs.google.com/x')).toEqual([]);
+    expect(link('https://ads.example/click?to=%E0%A4%A')).toEqual([]);
+  });
+
   it('reports a garbled sender name, but not umlauts', () => {
     expect(codes({}, 'BestÃ¤tigungs E-Mail')).toEqual(['garbled-sender-name']);
     expect(codes({}, 'Bestätigungs E-Mail')).toEqual([]);

@@ -404,7 +404,7 @@ export const nb: Messages = {
     } },
     'risky-attachment': { title: 'Risikabelt vedlegg', detail: (p) => `Vedlegget «${p.name}» kan kjøre kode eller åpne en falsk innloggingsside. Ikke åpne det.` },
     'hidden-characters': { title: 'Usynlige tegn i ord', detail: () => 'Teksten inneholder usynlige tegn inne i ord. Svindlere bruker dem for å komme forbi søppelpostfiltre.' },
-    'styled-letters': { title: 'Forkledde bokstaver', detail: () => 'Teksten bruker dekorative matematiske bokstaver som bare ligner vanlige. Svindlere bruker dem for å komme forbi søppelpostfiltre.' },
+    'styled-letters': { title: 'Forkledde bokstaver', detail: () => 'Teksten bruker dekorative bokstaver som bare ligner vanlige. Svindlere bruker dem for å komme forbi søppelpostfiltre.' },
     'unfilled-placeholder': { title: 'Plassholder som ikke er fylt ut', detail: () => 'Avsenderens navn, emnet eller en hodelinje inneholder et malfelt som [first_name] eller {{name}} som aldri ble fylt ut. Masseutsendere etterlater slikt.' },
     'garbled-sender-name': { title: 'Forvrengt avsendernavn', detail: () => 'Avsenderens navn inneholder ødelagte spesialtegn. Bedrifter som sender riktig, har sjelden dette.' },
     'fake-reply': { title: 'Utgir seg for å være et svar', detail: () => 'Emnet ser ut som et svar eller en videresending, men e-posten hører ikke til noen samtale.' },

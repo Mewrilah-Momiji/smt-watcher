@@ -404,7 +404,7 @@ export const lt: Messages = {
     } },
     'risky-attachment': { title: 'Rizikingas priedas', detail: (p) => `Priedas „${p.name}“ gali paleisti kodą arba atidaryti netikrą prisijungimo puslapį. Neatidaryk jo.` },
     'hidden-characters': { title: 'Nematomi simboliai žodžiuose', detail: () => 'Tekste žodžių viduje yra nematomų simbolių. Sukčiai juos naudoja šlamšto filtrams apeiti.' },
-    'styled-letters': { title: 'Užmaskuotos raidės', detail: () => 'Tekste naudojamos dekoratyvios matematinės raidės, kurios tik atrodo kaip įprastos. Sukčiai jas naudoja šlamšto filtrams apeiti.' },
+    'styled-letters': { title: 'Užmaskuotos raidės', detail: () => 'Tekste naudojamos dekoratyvios raidės, kurios tik atrodo kaip įprastos. Sukčiai jas naudoja šlamšto filtrams apeiti.' },
     'unfilled-placeholder': { title: 'Neužpildytas vietos rezervavimo laukas', detail: () => 'Siuntėjo varde, temoje ar antraštės eilutėje yra šablono laukas, pavyzdžiui, [first_name] ar {{name}}, kuris niekada nebuvo užpildytas. Masiniai siuntėjai palieka tokių dalykų.' },
     'garbled-sender-name': { title: 'Iškraipytas siuntėjo vardas', detail: () => 'Siuntėjo varde yra sugadintų specialiųjų simbolių. Įmonėms, kurios siunčia tvarkingai, taip nutinka retai.' },
     'fake-reply': { title: 'Apsimeta atsakymu', detail: () => 'Tema atrodo kaip atsakymas ar persiuntimas, bet laiškas nepriklauso jokiam pokalbiui.' },

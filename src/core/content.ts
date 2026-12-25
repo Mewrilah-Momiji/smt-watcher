@@ -34,6 +34,8 @@ export interface MailLink {
   visibleText: string | null;
   /** Set when the address ends in a web page file such as .html, as a page uploaded to a storage bucket does. */
   page?: true;
+  /** Free public hosting that the address passes the reader on to, named in one of its parameters. */
+  redirectHost?: string;
 }
 
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google'];
@@ -55,6 +57,11 @@ const ORG_NAME_MINIMUM = 4;
 /** Mathematical alphanumerics such as 𝕁𝕒𝕦𝕔𝕙 look like letters, but filters do not read them as words. */
 const STYLED_LETTERS = /[\u{1D400}-\u{1D7FF}]/gu;
 const STYLED_LETTERS_MINIMUM = 5;
+/**
+ * Phonetic small capitals such as ᴜʙᴇʀ do the same. Only three or more in a row count: phonetic spelling mixes single ones
+ * into other letters. Added on 2026-12-25 after a fake Uber email: none of 4404 legitimate public emails.
+ */
+const SMALL_CAPITALS = /[\u1d00-\u1d22\u0299\u0262\u029c\u026a\u029f\u0274\u0280\u028f\ua730\ua731]{3,}/g;
 /** UTF-8 read as Latin-1: the ä in "Bestätigung" becomes Ã¤. */
 const GARBLED_TEXT = /Ã[\u0080-¿]/;
 const UNFILLED_PLACEHOLDER = /\[\s*(?:first_?name|last_?name|full_?name|name|vorname|nachname|e-?mail)\s*\]|\{\{\s*\w*name\w*\s*\}\}|%(?:first_?name|name|vorname)%/i;
@@ -196,7 +203,26 @@ function isPagePath(url: string): boolean {
 function linkOf(url: string, visibleText: string | null): MailLink | null {
   const host = hostOf(url);
   if (!host) return null;
-  return isPagePath(url) ? { host, visibleText, page: true } : { host, visibleText };
+  const redirectHost = hiddenPublicHost(url, host);
+  return { host, visibleText, ...(isPagePath(url) ? { page: true as const } : {}), ...(redirectHost ? { redirectHost } : {}) };
+}
+
+function isPublicHost(host: string): boolean {
+  return matchesHost(host, PUBLIC_FILE_HOSTS) || BUCKET_HOST_PATTERN.test(host) || IPFS_HOST_PATTERN.test(host);
+}
+
+/**
+ * Free hosting that a link reaches through another site, as in an ad server's "?ds_dest_url=//name.web.app". Other
+ * targets do not count, as newsletters pass their own addresses to their click counters all the time.
+ * Added on 2026-12-25 after a fake Uber email: none of 4404 legitimate public emails.
+ */
+function hiddenPublicHost(url: string, host: string): string | null {
+  if (!url.includes('?')) return null;
+  for (const value of new URL(url.startsWith('//') ? `https:${url}` : url).searchParams.values()) {
+    const target = /^(?:https?:)?\/\//i.test(value) ? hostOf(value) : null;
+    if (target && isPublicHost(target) && baseDomain(target) !== baseDomain(host)) return target;
+  }
+  return null;
 }
 
 function hostOf(url: string): string | null {
@@ -475,7 +501,9 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     });
   }
 
-  if ((`${fromName}\n${subject}\n${bodyWithoutLinks}`.match(STYLED_LETTERS)?.length ?? 0) >= STYLED_LETTERS_MINIMUM) {
+  const readText = `${fromName}\n${subject}\n${bodyWithoutLinks}`;
+  const smallCapitals = (readText.match(SMALL_CAPITALS) ?? []).join('').length;
+  if ((readText.match(STYLED_LETTERS)?.length ?? 0) + smallCapitals >= STYLED_LETTERS_MINIMUM) {
     findings.push({
       code: 'styled-letters',
       severity: 'warning',
@@ -565,8 +593,7 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     });
   }
 
-  const isPublicHost = (host: string) => matchesHost(host, PUBLIC_FILE_HOSTS) || BUCKET_HOST_PATTERN.test(host) || IPFS_HOST_PATTERN.test(host);
-  const fileHost = links.find((link) => isPublicHost(link.host));
+  const fileHost = links.find((link) => isPublicHost(link.host))?.host ?? links.find((link) => link.redirectHost)?.redirectHost;
   if (fileHost) {
     // Spam that only links to a web page uploaded to public hosting, measured on 2026-12-18: 635 of 3309 Untroubled emails
     // from September to November 2026 (552 of them rose to many signs), 53 private spam emails, 125 in Nazario and Phishing Pot,
@@ -575,7 +602,7 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     findings.push({
       code: 'link-public-host',
       severity: 'note',
-      params: onlyHostedPage ? { host: fileHost.host, onlyHostedPage: 'yes' } : { host: fileHost.host },
+      params: onlyHostedPage ? { host: fileHost, onlyHostedPage: 'yes' } : { host: fileHost },
     });
   }
 

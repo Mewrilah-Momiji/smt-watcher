@@ -404,7 +404,7 @@ export const hu: Messages = {
     } },
     'risky-attachment': { title: 'Kockázatos melléklet', detail: (p) => `A(z) „${p.name}” melléklet kódot futtathat, vagy hamis bejelentkezési oldalt nyithat meg. Ne nyisd meg.` },
     'hidden-characters': { title: 'Láthatatlan karakterek a szavakban', detail: () => 'A szöveg a szavak belsejében láthatatlan karaktereket tartalmaz. A csalók ezekkel kerülik meg a levélszemétszűrőket.' },
-    'styled-letters': { title: 'Álcázott betűk', detail: () => 'A szöveg díszes matematikai betűket használ, amelyek csak hasonlítanak a normálisakra. A csalók ezekkel kerülik meg a levélszemétszűrőket.' },
+    'styled-letters': { title: 'Álcázott betűk', detail: () => 'A szöveg díszes betűket használ, amelyek csak hasonlítanak a normálisakra. A csalók ezekkel kerülik meg a levélszemétszűrőket.' },
     'unfilled-placeholder': { title: 'Kitöltetlen helyőrző', detail: () => 'A feladó neve, a tárgy vagy egy fejlécsor egy sablonmezőt tartalmaz, például [first_name] vagy {{name}}, amelyet soha nem töltöttek ki. A tömeges küldők ilyesmit hagynak maguk után.' },
     'garbled-sender-name': { title: 'Torz feladónév', detail: () => 'A feladó neve hibás különleges karaktereket tartalmaz. A rendesen küldő cégeknél ez ritka.' },
     'fake-reply': { title: 'Válasznak adja ki magát', detail: () => 'A tárgy válasznak vagy továbbításnak tűnik, de az e-mail nem tartozik egyik beszélgetéshez sem.' },

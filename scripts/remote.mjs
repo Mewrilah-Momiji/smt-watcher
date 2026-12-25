@@ -5,7 +5,7 @@
 // Paths are written as the FTP user sees them: relative ones inside FTP_DIR (the web root), absolute ones from the
 // account's root, such as PRIVATE_DIR. SSH puts SSH_ROOT in front of both.
 import { spawn, spawnSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { Readable, Writable } from 'node:stream';
 import { Client } from 'basic-ftp';
@@ -17,6 +17,16 @@ const TAR = process.platform === 'win32' ? join(SYSTEM, 'System32', 'tar.exe') :
 
 const quote = (value) => `'${value.replace(/'/g, `'\\''`)}'`;
 
+/** Settings as KEY=value lines. Values are taken as they are: a password may contain # or quotes. */
+export function readEnv(file) {
+  return Object.fromEntries(
+    readFileSync(file, 'utf8')
+      .split(/\r?\n/)
+      .filter((line) => /^[A-Z_]+=/.test(line))
+      .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1).trim()]),
+  );
+}
+
 export function describe(config) {
   return config.SSH_HOST ? `SSH ${config.SSH_USER}@${config.SSH_HOST}` : `FTPS ${config.FTP_HOST}`;
 }
@@ -27,16 +37,26 @@ export function missingSettings(config) {
   return keys.filter((key) => !config[key]);
 }
 
-export async function connect(config) {
-  return config.SSH_HOST ? connectSsh(config) : connectFtp(config);
+/** Creates the web root if it is missing, unless create is false: then a missing one is an error. */
+export async function connect(config, { create = true } = {}) {
+  return config.SSH_HOST ? connectSsh(config, create) : connectFtp(config, create);
 }
 
-async function connectFtp(config) {
+async function connectFtp(config, create) {
   const client = new Client(30_000);
-  await client.access({ host: config.FTP_HOST, user: config.FTP_USER, password: config.FTP_PASSWORD, secure: true });
-  // The web root becomes the working folder, so relative paths land there.
-  await client.ensureDir(config.FTP_DIR);
+  try {
+    await client.access({ host: config.FTP_HOST, user: config.FTP_USER, password: config.FTP_PASSWORD, secure: true });
+    // The web root becomes the working folder, so relative paths land there.
+    await (create ? client.ensureDir(config.FTP_DIR) : client.cd(config.FTP_DIR));
+  } catch (error) {
+    client.close();
+    throw error;
+  }
   return {
+    async replaceFile(path, bytes) {
+      await client.uploadFrom(Readable.from([bytes]), `${path}.tmp`);
+      await client.rename(`${path}.tmp`, path);
+    },
     async uploadDir(local, remote = '.', skip = []) {
       if (skip.length === 0) {
         await client.uploadFromDir(local, remote === '.' ? undefined : remote);
@@ -76,7 +96,7 @@ async function connectFtp(config) {
   };
 }
 
-async function connectSsh(config) {
+async function connectSsh(config, create) {
   const root = posix.normalize(`${config.SSH_ROOT}/`);
   const web = posix.join(root, config.FTP_DIR);
   const resolve = (path) => posix.join(path.startsWith('/') ? root : web, path);
@@ -88,7 +108,7 @@ async function connectSsh(config) {
     if (result.status !== 0) throw new Error(`ssh: ${String(result.stderr).trim() || `exit ${result.status}`}`);
     return String(result.stdout);
   };
-  run(`mkdir -p ${quote(web)}`);
+  run(`${create ? 'mkdir -p' : 'test -d'} ${quote(web)}`);
   return {
     async replaceFile(path, bytes) {
       const target = resolve(path);

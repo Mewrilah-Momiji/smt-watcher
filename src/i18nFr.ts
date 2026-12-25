@@ -404,7 +404,7 @@ export const fr: Messages = {
     } },
     'risky-attachment': { title: 'Pièce jointe risquée', detail: (p) => `La pièce jointe « ${p.name} » peut exécuter du code ou ouvrir une fausse page de connexion. Ne l’ouvre pas.` },
     'hidden-characters': { title: 'Caractères invisibles dans les mots', detail: () => 'Le texte contient des caractères invisibles au milieu des mots. Les arnaques s’en servent pour passer les filtres anti-spam.' },
-    'styled-letters': { title: 'Lettres déguisées', detail: () => 'Le texte utilise des lettres mathématiques décoratives qui ressemblent seulement à des lettres normales. Les arnaques s’en servent pour passer les filtres anti-spam.' },
+    'styled-letters': { title: 'Lettres déguisées', detail: () => 'Le texte utilise des lettres décoratives qui ressemblent seulement à des lettres normales. Les arnaques s’en servent pour passer les filtres anti-spam.' },
     'unfilled-placeholder': { title: 'Champ de modèle non rempli', detail: () => 'Le nom de l’expéditeur, l’objet ou une ligne d’en-tête contient un champ de modèle comme [first_name] ou {{name}} qui n’a jamais été rempli. Les envois de masse en laissent traîner.' },
     'garbled-sender-name': { title: 'Nom d’expéditeur illisible', detail: () => 'Le nom de l’expéditeur contient des caractères spéciaux cassés. Les entreprises qui envoient correctement ont rarement ce problème.' },
     'fake-reply': { title: 'Se fait passer pour une réponse', detail: () => 'L’objet ressemble à une réponse ou à un transfert, mais le courriel n’appartient à aucune conversation.' },

@@ -4,7 +4,16 @@ The workflow `.github/workflows/deploy.yml` builds and uploads the site from the
 
 ## Once
 
-The workflow needs the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_ENV` (the SSH settings of `.deploy.env`) and `SITE_ENV` (`.env.local`), and `dev` as the default branch of the private repository. The owner sets them with a script that stays outside the repository. The key must not have a passphrase and is used for deploys from GitHub only.
+The workflow uploads over encrypted FTP (FTPS) and refuses unencrypted connections. It needs `dev` as the default branch of the private repository and these repository secrets, which the owner sets under Settings > Secrets and variables > Actions:
+
+| Secret | Content |
+|---|---|
+| `FTP_USER` | Name of the FTP user |
+| `FTP_PASSWORD` | Password of that FTP user |
+| `DEPLOY_ENV` | `FTP_DIR` and `PRIVATE_DIR` as in `.deploy.env`, and the server as `FTP_HOST` or `SSH_HOST`. Other lines are ignored |
+| `SITE_ENV` | `.env.local` |
+
+The FTP user must see both folders under the paths in `DEPLOY_ENV`. Before every upload, the workflow signs in and checks that the live site and `private/` are there.
 
 ## On the phone
 
@@ -21,10 +30,10 @@ To change code from the phone first, start a Claude Code session on the reposito
 - The site modes leave Thunderbird unchanged. The separate `thunderbird` mode always builds the dispatched private dev revision and ignores the ref input. It shares the daily production limit.
 - For an extension release, build with the production site URL and test the package in Thunderbird. Obtain its fingerprint with `node --input-type=module -e "import {fingerprint} from './scripts/thunderbird-lib.mjs'; console.log(fingerprint())"`. Enter it in `tested_fingerprint`. After a successful release verify the feed and both downloads, then run `node scripts/thunderbird-check.mjs --record` on that same build and commit the release record.
 - It does not set a version or a tag and does not push to the public repository. Do that on the PC afterwards.
-- A tag from before 0.5.68 has no SSH deploy and cannot be used. Going back below 0.5.71 is untested, as the database changed there.
+- A tag from before 0.5.68 cannot be used. Going back below 0.5.71 is untested, as the database changed there.
 
 ## Withdraw the access
 
-Remove the line of the GitHub deploy key from `~/.ssh/authorized_keys` on the server, and delete the secrets in the repository settings.
+Change the password of the FTP user or delete the user at the host, and delete the secrets in the repository settings.
 
 One approved release per Berlin day. Only fill in urgent_reason for a necessary extra release.

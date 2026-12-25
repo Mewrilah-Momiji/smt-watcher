@@ -404,7 +404,7 @@ export const es: Messages = {
     } },
     'risky-attachment': { title: 'Adjunto peligroso', detail: (p) => `El adjunto «${p.name}» puede ejecutar código o abrir una página de acceso falsa. No lo abras.` },
     'hidden-characters': { title: 'Caracteres invisibles dentro de palabras', detail: () => 'El texto contiene caracteres invisibles dentro de palabras. Las estafas los usan para esquivar los filtros de spam.' },
-    'styled-letters': { title: 'Letras disfrazadas', detail: () => 'El texto usa letras matemáticas decorativas que solo parecen normales. Las estafas las usan para esquivar los filtros de spam.' },
+    'styled-letters': { title: 'Letras disfrazadas', detail: () => 'El texto usa letras decorativas que solo parecen normales. Las estafas las usan para esquivar los filtros de spam.' },
     'unfilled-placeholder': { title: 'Campo de plantilla sin rellenar', detail: () => 'El nombre del remitente, el asunto o una línea de cabecera contiene un campo de plantilla como [first_name] o {{name}} que nunca se rellenó. Los envíos masivos dejan cosas así.' },
     'garbled-sender-name': { title: 'Nombre de remitente corrupto', detail: () => 'El nombre del remitente contiene caracteres especiales rotos. Las empresas que envían correctamente rara vez lo tienen.' },
     'fake-reply': { title: 'Finge ser una respuesta', detail: () => 'El asunto parece una respuesta o un reenvío, pero el correo no pertenece a ninguna conversación.' },

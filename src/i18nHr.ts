@@ -404,7 +404,7 @@ export const hr: Messages = {
     } },
     'risky-attachment': { title: 'Rizičan privitak', detail: (p) => `Privitak „${p.name}” može pokrenuti kod ili otvoriti lažnu stranicu za prijavu. Ne otvaraj ga.` },
     'hidden-characters': { title: 'Nevidljivi znakovi u riječima', detail: () => 'Tekst sadrži nevidljive znakove unutar riječi. Prevaranti ih koriste kako bi zaobišli filtre za spam.' },
-    'styled-letters': { title: 'Prikrivena slova', detail: () => 'Tekst koristi ukrasna matematička slova koja samo izgledaju kao obična. Prevaranti ih koriste kako bi zaobišli filtre za spam.' },
+    'styled-letters': { title: 'Prikrivena slova', detail: () => 'Tekst koristi ukrasna slova koja samo izgledaju kao obična. Prevaranti ih koriste kako bi zaobišli filtre za spam.' },
     'unfilled-placeholder': { title: 'Neispunjeno rezervirano mjesto', detail: () => 'Ime pošiljatelja, predmet ili redak zaglavlja sadrži polje predloška, primjerice [first_name] ili {{name}}, koje nikad nije ispunjeno. Masovni pošiljatelji ostavljaju takvo što.' },
     'garbled-sender-name': { title: 'Iskrivljeno ime pošiljatelja', detail: () => 'Ime pošiljatelja sadrži pokvarene posebne znakove. Tvrtke koje ispravno šalju to rijetko imaju.' },
     'fake-reply': { title: 'Pretvara se da je odgovor', detail: () => 'Predmet izgleda kao odgovor ili prosljeđivanje, ali e-poruka ne pripada nijednom razgovoru.' },

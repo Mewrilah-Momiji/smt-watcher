@@ -1,8 +1,7 @@
 // Manual release from private dev. Do not rebuild or upload the site.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseEnv } from 'node:util';
-import { connect, missingSettings } from './remote.mjs';
+import { connect, missingSettings, readEnv } from './remote.mjs';
 import { buildExtension, compareVersions, fingerprint, manifestInfo, packageDir, packageExtension, released, thunderbirdVersion } from './thunderbird-lib.mjs';
 
 const check = process.argv.includes('--check');
@@ -29,8 +28,8 @@ console.log('Verified tested Thunderbird build', version, expected);
 if (check) process.exit(0);
 
 if (process.env.GITHUB_REF !== 'refs/heads/dev' || process.env.MODE !== 'thunderbird') throw new Error('Use the manual Thunderbird workflow on dev.');
-const config = parseEnv(readFileSync('.deploy.env', 'utf8'));
-if (!config.SSH_HOST || missingSettings(config).length) throw new Error('Missing SSH deploy settings.');
+const config = readEnv('.deploy.env');
+if (missingSettings(config).length) throw new Error(`Missing deploy settings: ${missingSettings(config).join(', ')}`);
 packageExtension();
 const remote = await connect(config);
 try {

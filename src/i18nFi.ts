@@ -404,7 +404,7 @@ export const fi: Messages = {
     } },
     'risky-attachment': { title: 'Vaarallinen liite', detail: (p) => `Liite ”${p.name}” voi suorittaa koodia tai avata väärennetyn kirjautumissivun. Älä avaa sitä.` },
     'hidden-characters': { title: 'Näkymättömiä merkkejä sanojen sisällä', detail: () => 'Tekstissä on näkymättömiä merkkejä sanojen sisällä. Huijarit käyttävät niitä roskapostisuodattimien ohittamiseen.' },
-    'styled-letters': { title: 'Naamioituja kirjaimia', detail: () => 'Tekstissä käytetään koristeellisia matemaattisia kirjaimia, jotka vain näyttävät tavallisilta. Huijarit käyttävät niitä roskapostisuodattimien ohittamiseen.' },
+    'styled-letters': { title: 'Naamioituja kirjaimia', detail: () => 'Tekstissä käytetään koristeellisia kirjaimia, jotka vain näyttävät tavallisilta. Huijarit käyttävät niitä roskapostisuodattimien ohittamiseen.' },
     'unfilled-placeholder': { title: 'Täyttämätön paikkamerkki', detail: () => 'Lähettäjän nimessä, aiheessa tai otsakerivillä on mallipohjan kenttä, kuten [first_name] tai {{name}}, jota ei koskaan täytetty. Joukkolähettäjät jättävät tällaista jälkeensä.' },
     'garbled-sender-name': { title: 'Sotkeutunut lähettäjän nimi', detail: () => 'Lähettäjän nimessä on rikkinäisiä erikoismerkkejä. Oikein lähettävillä yrityksillä tätä esiintyy harvoin.' },
     'fake-reply': { title: 'Esiintyy vastauksena', detail: () => 'Aihe näyttää vastaukselta tai välitetyltä viestiltä, mutta sähköposti ei kuulu mihinkään keskusteluun.' },

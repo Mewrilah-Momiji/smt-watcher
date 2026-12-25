@@ -404,7 +404,7 @@ export const cs: Messages = {
     } },
     'risky-attachment': { title: 'Riziková příloha', detail: (p) => `Příloha „${p.name}“ může spustit kód nebo otevřít falešnou přihlašovací stránku. Neotvírej ji.` },
     'hidden-characters': { title: 'Neviditelné znaky ve slovech', detail: () => 'Text obsahuje neviditelné znaky uvnitř slov. Podvodníci je používají k obejití spamových filtrů.' },
-    'styled-letters': { title: 'Maskovaná písmena', detail: () => 'Text používá ozdobná matematická písmena, která jen vypadají jako běžná. Podvodníci je používají k obejití spamových filtrů.' },
+    'styled-letters': { title: 'Maskovaná písmena', detail: () => 'Text používá ozdobná písmena, která jen vypadají jako běžná. Podvodníci je používají k obejití spamových filtrů.' },
     'unfilled-placeholder': { title: 'Nevyplněný zástupný text', detail: () => 'Jméno odesílatele, předmět nebo řádek hlavičky obsahuje pole šablony, například [first_name] nebo {{name}}, které nikdy nebylo vyplněno. Hromadní odesílatelé něco takového nechávají.' },
     'garbled-sender-name': { title: 'Zkomolené jméno odesílatele', detail: () => 'Jméno odesílatele obsahuje rozbité zvláštní znaky. Firmy, které odesílají správně, to mají zřídka.' },
     'fake-reply': { title: 'Vydává se za odpověď', detail: () => 'Předmět vypadá jako odpověď nebo přeposlání, ale e-mail nepatří k žádné konverzaci.' },

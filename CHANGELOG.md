@@ -4,12 +4,15 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
-## 0.5.80 - 2026-12-25
+## 0.5.81 - 2026-12-25
 
 - AUTO1, Easybank, 7-Eleven and Office 2024 count as brands that phishing imitates, also in the spelling "Autos1com" of fake car dealers.
 - Checks where a button to activate 2FA for Easybank leads.
 - New sign: a logo is loaded from an image search or from Wikimedia instead of the sender's server.
 - New sign: a Gmail email to someone else was sent on by a server that does not belong to Google.
+- Disguised letters now include small capitals such as "ᴜʙᴇʀ".
+- Links that pass through another site to free public hosting count like direct links to it.
+- This version includes 0.5.80, which was never uploaded.
 
 ## 0.5.79 - 2026-12-21
 

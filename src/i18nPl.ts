@@ -404,7 +404,7 @@ export const pl: Messages = {
     } },
     'risky-attachment': { title: 'Ryzykowny załącznik', detail: (p) => `Załącznik „${p.name}” może uruchomić kod lub otworzyć fałszywą stronę logowania. Nie otwieraj go.` },
     'hidden-characters': { title: 'Niewidoczne znaki w słowach', detail: () => 'Tekst zawiera niewidoczne znaki wewnątrz słów. Oszuści używają ich, aby ominąć filtry antyspamowe.' },
-    'styled-letters': { title: 'Zamaskowane litery', detail: () => 'Tekst używa ozdobnych liter matematycznych, które tylko wyglądają jak zwykłe. Oszuści używają ich, aby ominąć filtry antyspamowe.' },
+    'styled-letters': { title: 'Zamaskowane litery', detail: () => 'Tekst używa ozdobnych liter, które tylko wyglądają jak zwykłe. Oszuści używają ich, aby ominąć filtry antyspamowe.' },
     'unfilled-placeholder': { title: 'Niewypełnione pole szablonu', detail: () => 'Nazwa nadawcy, temat lub wiersz nagłówka zawiera pole szablonu, na przykład [first_name] lub {{name}}, którego nigdy nie wypełniono. Masowi nadawcy zostawiają takie ślady.' },
     'garbled-sender-name': { title: 'Zniekształcona nazwa nadawcy', detail: () => 'Nazwa nadawcy zawiera uszkodzone znaki specjalne. Firmy, które wysyłają poprawnie, rzadko mają ten problem.' },
     'fake-reply': { title: 'Udaje odpowiedź', detail: () => 'Temat wygląda jak odpowiedź lub przekazanie, ale wiadomość nie należy do żadnej rozmowy.' },

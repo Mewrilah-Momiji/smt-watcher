@@ -404,7 +404,7 @@ export const da: Messages = {
     } },
     'risky-attachment': { title: 'Risikabel vedhæftet fil', detail: (p) => `Den vedhæftede fil “${p.name}” kan køre kode eller åbne en falsk login-side. Åbn den ikke.` },
     'hidden-characters': { title: 'Usynlige tegn i ord', detail: () => 'Teksten indeholder usynlige tegn inde i ord. Svindlere bruger dem til at komme uden om spamfiltre.' },
-    'styled-letters': { title: 'Forklædte bogstaver', detail: () => 'Teksten bruger dekorative matematiske bogstaver, der kun ligner almindelige. Svindlere bruger dem til at komme uden om spamfiltre.' },
+    'styled-letters': { title: 'Forklædte bogstaver', detail: () => 'Teksten bruger dekorative bogstaver, der kun ligner almindelige. Svindlere bruger dem til at komme uden om spamfiltre.' },
     'unfilled-placeholder': { title: 'Ikke-udfyldt pladsholder', detail: () => 'Afsenderens navn, emnet eller en headerlinje indeholder et skabelonfelt som [first_name] eller {{name}}, der aldrig blev udfyldt. Masseudsendere efterlader den slags.' },
     'garbled-sender-name': { title: 'Forvansket afsendernavn', detail: () => 'Afsenderens navn indeholder ødelagte specialtegn. Virksomheder, der sender korrekt, har sjældent dette.' },
     'fake-reply': { title: 'Udgiver sig for at være et svar', detail: () => 'Emnet ligner et svar eller en videresendelse, men e-mailen hører ikke til nogen samtale.' },
