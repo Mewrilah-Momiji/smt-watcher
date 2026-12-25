@@ -88,6 +88,6 @@ The page itself is static and runs on any web server. The sender database and th
 
 ## License
 
-Copyright (C) 2026 Marc Trinklein, [pixel-heaven.net](https://pixel-heaven.net)
+Copyright (C) 2026 Marc Trinklein, [ravenomaly.com](https://ravenomaly.com)
 
 SMT Watcher is free software: you can redistribute and change it under the terms of the GNU Affero General Public License, version 3, see [LICENSE](LICENSE). It comes without any warranty. For other license terms, use the contact form in the [imprint](https://smtwatcher.com/imprint.html).
