@@ -1,6 +1,6 @@
 // Draws the site's preview images and icons into public/ with the installed Chrome: one preview image per language with
 // its own pages (og-image.png, og-image-de.png), favicon.ico for programs that do not read SVG, and apple-touch-icon.png.
-// Run it after changing favicon.svg or the start page's question: node scripts/site-images.mjs
+// Run it after changing favicon.svg, the name or the start page's question: node scripts/site-images.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';

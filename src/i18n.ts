@@ -479,15 +479,15 @@ const en = {
 
 const de: typeof en = {
   static: {
-    brand: 'SMT Wächter',
+    brand: 'SMT Watcher',
     slogan: 'Der Lieblingsfeind der Spammer',
-    kicker: 'Simple Mail Transfer Wächter',
+    kicker: 'Simple Mail Transfer Watcher',
     question: 'Ist diese E-Mail echt?',
     lead: 'Leg eine verdächtige E-Mail hier ab. Du bekommst eine klare Einschätzung und auf Wunsch eine fertige Meldung.',
     drop: 'Eine oder mehrere E-Mails hier ablegen',
     dropHint: 'oder klicken und .msg-, .eml- oder .txt-Dateien wählen',
     privacy: 'Deine E-Mail bleibt in deinem Browser. Es wird nichts hochgeladen.',
-    addonHint: 'Nutzt du Thunderbird? Die Erweiterung SMT Wächter prüft die geöffnete E-Mail direkt dort. Installiere die Datei in der Add-ons-Verwaltung über das Zahnrad-Menü.',
+    addonHint: 'Nutzt du Thunderbird? Die Erweiterung SMT Watcher prüft die geöffnete E-Mail direkt dort. Installiere die Datei in der Add-ons-Verwaltung über das Zahnrad-Menü.',
     privacyWithSenderDb: 'Deine E-Mail bleibt in deinem Browser. Nur wenn du es möchtest, werden wenige Angaben zum Absender gesendet, nie die E-Mail.',
     imprintLink: 'Impressum',
     privacyLink: 'Datenschutz',
@@ -520,7 +520,7 @@ const de: typeof en = {
     guideThunderbirdTitle: 'Thunderbird, Header',
     guideThunderbird: 'Wähle über der geöffneten E-Mail „Mehr“ > „Quelltext anzeigen“ und kopiere den ganzen Text.',
     guideThunderbirdAddonTitle: 'Thunderbird, Erweiterung',
-    guideThunderbirdAddon: 'Einfacher: Die Erweiterung SMT Wächter prüft die geöffnete E-Mail direkt in Thunderbird, ohne dass du eine Datei speicherst. Lade die Datei herunter, öffne in Thunderbird die Add-ons-Verwaltung und installiere sie über das Zahnrad-Menü aus der Datei.',
+    guideThunderbirdAddon: 'Einfacher: Die Erweiterung SMT Watcher prüft die geöffnete E-Mail direkt in Thunderbird, ohne dass du eine Datei speicherst. Lade die Datei herunter, öffne in Thunderbird die Add-ons-Verwaltung und installiere sie über das Zahnrad-Menü aus der Datei.',
     guideThunderbirdAddonLink: 'Erweiterung herunterladen',
     guideMobileTitle: 'Smartphone, Header oder Quelltext',
     guideMobile: 'Mail-Apps auf dem Handy speichern E-Mails selten als Datei. Zeigt deine App oder dein Webmailer die Header oder den Quelltext einer E-Mail, kopiere alles und füge es oben unter „Keine Datei? Header einfügen“ ein. Du kannst den kopierten Text auch als .txt-Datei speichern und diese wählen.',
@@ -620,7 +620,7 @@ const de: typeof en = {
     responsibleTitle: 'Verantwortlich für den Inhalt',
     responsible: (name: string) => `${name}, Anschrift wie oben (§ 18 Abs. 2 Medienstaatsvertrag, MStV).`,
     privacyTitle: 'Datenschutzerklärung',
-    privacyIntro: 'Hier steht, welche personenbezogenen Daten verarbeitet werden, wenn du den SMT Wächter nutzt.',
+    privacyIntro: 'Hier steht, welche personenbezogenen Daten verarbeitet werden, wenn du den SMT Watcher nutzt.',
     controllerTitle: 'Verantwortlicher',
     privacySections: [
       { title: 'Die E-Mails, die du prüfst', paragraphs: ['Die E-Mail wird nur in deinem Browser gelesen und ausgewertet. Sie wird nicht hochgeladen, und der Betreiber erhält weder sie noch ihren Inhalt.'] },
@@ -636,7 +636,7 @@ const de: typeof en = {
     senderDbSection: {
       title: 'Absender-Datenbank',
       paragraphs: [
-        'Was gesendet wird: Nur wenn du nach der Wahl einer Antwort auf „Senden“ klickst, sendet dein Browser diese Angaben an den Betreiber: die Stammdomain des Absenders, die Ergebnisse der Absender-Prüfungen, ob die Absenderdomain die E-Mail signiert hat, die Befund-Codes, die Stufe der Einschätzung, die Stammdomains der Links, deine Antwort und ob du die Einschätzung als falsch gemeldet hast. Die Seite beschreibt dir diese Angaben vor dem Klick. Wie sie gebildet werden, steht im öffentlichen Quellcode des SMT Wächters auf GitHub. Die E-Mail selbst, deine Adresse, der Name des Absenders, der Adressteil vor dem @, der Betreff und der Text werden nicht gesendet.',
+        'Was gesendet wird: Nur wenn du nach der Wahl einer Antwort auf „Senden“ klickst, sendet dein Browser diese Angaben an den Betreiber: die Stammdomain des Absenders, die Ergebnisse der Absender-Prüfungen, ob die Absenderdomain die E-Mail signiert hat, die Befund-Codes, die Stufe der Einschätzung, die Stammdomains der Links, deine Antwort und ob du die Einschätzung als falsch gemeldet hast. Die Seite beschreibt dir diese Angaben vor dem Klick. Wie sie gebildet werden, steht im öffentlichen Quellcode des SMT Watcher auf GitHub. Die E-Mail selbst, deine Adresse, der Name des Absenders, der Adressteil vor dem @, der Betreff und der Text werden nicht gesendet.',
         'Absender prüfen: Nur wenn du die Prüfung anklickst, sendet dein Browser die Stammdomain des Absenders an den Betreiber, um sie mit der Datenbank zu vergleichen. Der Betreiber kann dabei erkennen, dass jemand eine E-Mail von dieser Domain erhalten hat. Die Domain wird dafür nicht gespeichert. Nur ein Hash deiner IP-Adresse bleibt etwa 2 Stunden erhalten, um die Zahl der Prüfungen zu begrenzen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO: Dein Klick ist deine Einwilligung in diese eine Prüfung. Ein Widerruf ändert nichts an einer bereits erfolgten Prüfung.',
       'Zweck: Meldungen zur selben Kampagne werden gebündelt, um Absender und die Regeln dieses Tools besser zu beurteilen.',
         'Was gespeichert wird: Eine Meldung wird nicht als einzelner Datensatz gespeichert, sondern sofort zu den Zählern ihrer Gruppe addiert. Die Domain eines Absenders wird zunächst nur als Hash mit geheimem Schlüssel gespeichert, was eine Pseudonymisierung und keine Anonymisierung ist, und erst ab mindestens 5 unabhängigen Meldungen lesbar. Das schützt Domains von Privatpersonen so weit wie möglich, schließt aber nicht aus, dass sich eine gespeicherte Domain auf eine Person bezieht. Meldungen zu Freemail-Diensten und zu deiner eigenen Domain werden nicht angenommen. Außerdem enthält die Datenbank Startdaten aus Spam- und Phishing-Mails, die der Betreiber selbst erhalten hat, und aus öffentlich zugänglichen Sammlungen solcher Mails, dem Untroubled Spam Archive von Bruce Guenter und dem Phishing-Korpus von José Nazario (CC BY 4.0): je Gruppe nur einen solchen Hash und eine Anzahl. Absender, deren Domain die E-Mail gültig signiert hat, werden dabei nicht übernommen, weil das oft gekaperte Konten seriöser Absender sind. Startdaten zählen nie als Meldung und machen keine Domain lesbar. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse besteht darin, Spam- und Betrugskampagnen zu erkennen.',
@@ -649,8 +649,8 @@ const de: typeof en = {
     updated: 'Stand: November 2026.',
   },
   help: {
-    title: 'So funktioniert der SMT Wächter',
-    intro: 'Der SMT Wächter prüft eine verdächtige E-Mail in deinem Browser, erklärt die Anzeichen, die er findet, und bereitet auf Wunsch eine Meldung vor. Hier steht, wie du ihn bedienst und worauf du achten solltest.',
+    title: 'So funktioniert der SMT Watcher',
+    intro: 'Der SMT Watcher prüft eine verdächtige E-Mail in deinem Browser, erklärt die Anzeichen, die er findet, und bereitet auf Wunsch eine Meldung vor. Hier steht, wie du ihn bedienst und worauf du achten solltest.',
     sections: [
       {
         title: 'Eine E-Mail prüfen',
@@ -760,7 +760,7 @@ const de: typeof en = {
   reportIntroEnglish: (country) => `Für ${country}. Von dieser Seite wird nichts gesendet: Du prüfst und verschickst alles selbst. Alle Meldungen sind auf Englisch.`,
   reportLanguages: { de: 'Deutsch', en: 'Englisch', fr: 'Französisch', it: 'Italienisch', nl: 'Niederländisch', pl: 'Polnisch', da: 'Dänisch', cs: 'Tschechisch', sk: 'Slowakisch', hu: 'Ungarisch', sl: 'Slowenisch', sv: 'Schwedisch', fi: 'Finnisch', es: 'Spanisch', pt: 'Portugiesisch', nb: 'Norwegisch', bg: 'Bulgarisch', ro: 'Rumänisch', el: 'Griechisch', et: 'Estnisch', lv: 'Lettisch', lt: 'Litauisch', hr: 'Kroatisch', 'pt-BR': 'brasilianischem Portugiesisch', ja: 'Japanisch', ko: 'Koreanisch' },
   reportIntroOther: 'Von dieser Seite wird nichts gesendet: Du prüfst und verschickst alles selbst. Der Abuse-Kontakt des sendenden Netzes funktioniert von überall, diese Meldung ist auf Englisch.',
-  independent: 'SMT Wächter ist ein unabhängiges Projekt. Es handelt nicht im Auftrag der hier genannten Stellen, und diese haben es weder geprüft noch empfohlen.',
+  independent: 'SMT Watcher ist ein unabhängiges Projekt. Es handelt nicht im Auftrag der hier genannten Stellen, und diese haben es weder geprüft noch empfohlen.',
   extortionTitle: "Erpressung: Polizei und Bitcoin-Adresse",
   extortionIntro: "Die E-Mail droht mit einer Veröffentlichung und fordert Geld. Zahle nicht und antworte nicht. Solche Drohungen werden massenhaft verschickt, oft mit alten Passwörtern aus Datenlecks.",
   extortionPoliceDe: "Eine Strafanzeige wegen versuchter Erpressung kannst du online bei der Polizei erstatten. Wähle „im Internet“ und das Bundesland deiner Wohnadresse. Die Anzeige ist nicht anonym. Hänge die E-Mail als Datei an.",

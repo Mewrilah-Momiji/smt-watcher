@@ -45,12 +45,18 @@ describe('findingText', () => {
 });
 
 describe('texts', () => {
-  it('uses the name and slogan of the chosen language', () => {
-    expect(t().static.brand).toBe('SMT Watcher');
+  it('uses the slogan of the chosen language', () => {
     expect(t().static.slogan).toBe("Spammers' beloved foe");
     setLang('de');
-    expect(t().static.brand).toBe('SMT Wächter');
     expect(t().static.slogan).toBe('Der Lieblingsfeind der Spammer');
+  });
+
+  it('never translates the name', () => {
+    for (const lang of LANGS) {
+      setLang(lang);
+      expect(t().static.brand, lang).toBe('SMT Watcher');
+      expect(t().static.kicker, lang).toBe('Simple Mail Transfer Watcher');
+    }
   });
 
   it('writes every guide title as "program, kind", so that the guide can group by program', () => {

@@ -2,7 +2,7 @@
 
 Goal: a universal tool that analyzes a suspicious email locally in the browser, explains the signs it finds and prepares a report to the right body for the chosen country. Germany comes first.
 
-Name: SMT Watcher (Simple Mail Transfer Watcher), slogan "Spammers' beloved foe". In German: SMT Wächter, "Der Lieblingsfeind der Spammer". The local folder is still called `Applikation`.
+Name: SMT Watcher (Simple Mail Transfer Watcher), slogan "Spammers' beloved foe". The name is the same in every language and never translated (owner, 2026-12-25). The German slogan is "Der Lieblingsfeind der Spammer". The local folder is still called `Applikation`.
 
 Last updated: 2026-12-25. Live: version 0.5.81 on smtwatcher.com since 2026-12-25, uploaded over FTPS by the GitHub workflow (see [mobile-deploy.md](mobile-deploy.md)), and Thunderbird 0.5.65 since the same day, tested by the owner in Thunderbird. The changes per version are in the [changelog](../CHANGELOG.md). The former address smtw.pixel-heaven.net forwards. Thunderbird: on 2026-11-07 the owner decided not to publish in the catalog (addons.thunderbird.net) any more. The extension is offered as an optional download on the page, from `thunderbird/` on the same server, with `updates.json` for updates. The owner deleted the catalog entry on 2026-11-07. It had no users yet.
 

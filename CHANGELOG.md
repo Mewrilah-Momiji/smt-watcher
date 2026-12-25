@@ -4,6 +4,11 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.82 - 2026-12-26
+
+- The German page and the preview image for shared links also say SMT Watcher. The name is no longer translated.
+- Thunderbird 0.5.66 includes the same change.
+
 ## 0.5.81 - 2026-12-25
 
 - AUTO1, Easybank, 7-Eleven and Office 2024 count as brands that phishing imitates, also in the spelling "Autos1com" of fake car dealers.

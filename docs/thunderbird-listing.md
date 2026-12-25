@@ -28,17 +28,17 @@ The full privacy policy is below and on <https://smtwatcher.com/privacy.html>. S
 
 ## Description (de)
 
-SMT Wächter prüft eine verdächtige E-Mail direkt in Thunderbird. Klicke über einer geöffneten E-Mail auf den Knopf „SMT Watcher“, und ein Tab zeigt eine Einschätzung in drei Stufen mit den Gründen dafür: Absender-Prüfungen (SPF, DKIM, DMARC), Zustellweg, Links und ihre echten Ziele, Anhänge und typische Tricks von Betrugsmails. Es gibt keine Prozentangabe und keine Entwarnung: „keine Anzeichen gefunden“ macht eine E-Mail nicht sicher.
+SMT Watcher prüft eine verdächtige E-Mail direkt in Thunderbird. Klicke über einer geöffneten E-Mail auf den Knopf „SMT Watcher“, und ein Tab zeigt eine Einschätzung in drei Stufen mit den Gründen dafür: Absender-Prüfungen (SPF, DKIM, DMARC), Zustellweg, Links und ihre echten Ziele, Anhänge und typische Tricks von Betrugsmails. Es gibt keine Prozentangabe und keine Entwarnung: „keine Anzeichen gefunden“ macht eine E-Mail nicht sicher.
 
-Wenn du die E-Mail melden möchtest, nennt SMT Wächter geprüfte Meldestellen für dein Land und bereitet den Text vor. Er legt nur einen Entwurf in Thunderbird an. Du prüfst ihn und sendest ihn selbst, automatisch wird nie etwas gesendet.
+Wenn du die E-Mail melden möchtest, nennt SMT Watcher geprüfte Meldestellen für dein Land und bereitet den Text vor. Er legt nur einen Entwurf in Thunderbird an. Du prüfst ihn und sendest ihn selbst, automatisch wird nie etwas gesendet.
 
 **Beta.** Die Stufen wurden an den E-Mails eines Empfängers abgestimmt und an öffentlichen Spam-, Phishing- und Mailinglisten-Sammlungen geprüft. An den E-Mails vieler anderer Menschen sind sie noch nicht gemessen. Rückmeldungen zu falschen Einschätzungen sind sehr willkommen.
 
 **Was deinen Rechner verlässt.** Die E-Mail wird nur auf deinem Rechner gelesen und ausgewertet. Gesendet wird nur, wenn du einen dieser Knöpfe anklickst:
 
 - „Abuse-Kontakt finden“: Die IP-Adresse des Servers, der die E-Mail verschickt hat, geht an rdap.org und eine regionale Internet-Registry, die den Abuse-Kontakt des Netzes nennen.
-- „Absender in der Datenbank prüfen“: Die Stammdomain des Absenders, etwa example.com, geht an den Server von SMT Wächter, der antwortet, ob es Meldungen dazu gibt.
-- „Senden“ unter „Die Absender-Datenbank verbessern“: Nachdem du eine Antwort gewählt und gelesen hast, was gesendet würde, gehen wenige Angaben zum Absender an den Server von SMT Wächter, nie die E-Mail selbst, deine Adresse oder der Text.
+- „Absender in der Datenbank prüfen“: Die Stammdomain des Absenders, etwa example.com, geht an den Server von SMT Watcher, der antwortet, ob es Meldungen dazu gibt.
+- „Senden“ unter „Die Absender-Datenbank verbessern“: Nachdem du eine Antwort gewählt und gelesen hast, was gesendet würde, gehen wenige Angaben zum Absender an den Server von SMT Watcher, nie die E-Mail selbst, deine Adresse oder der Text.
 
 Die vollständige Datenschutzerklärung steht unten und auf <https://smtwatcher.com/privacy.html>. Quellcode: <https://github.com/Mewrilah-Momiji/smt-watcher> (AGPL-3.0).
 

@@ -156,7 +156,7 @@ test.describe('getting an email into the page', () => {
     await expect(page.locator('#contact')).toHaveCount(0);
     await choose(page.getByRole('combobox', { name: 'Language' }), 'de');
     await expect(page.getByRole('heading', { level: 1, name: 'Datenschutzerklärung' })).toBeVisible();
-    await page.getByRole('link', { name: 'SMT Wächter' }).click();
+    await page.getByRole('link', { name: 'SMT Watcher' }).click();
     await expect(page.locator('#dropzone')).toBeVisible();
   });
 
@@ -294,7 +294,7 @@ test.describe('getting an email into the page', () => {
     await page.goto('/de/');
     await page.getByRole('link', { name: 'So funktioniert es' }).click();
     await expect(page).toHaveURL(/\/de\/help\.html$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'So funktioniert der SMT Wächter' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'So funktioniert der SMT Watcher' })).toBeVisible();
     await page.getByRole('link', { name: 'Alle Einzelheiten stehen in der Datenschutzerklärung.' }).click();
     await expect(page).toHaveURL(/\/privacy\.html$/);
     // French was chosen on purpose, so it stays.

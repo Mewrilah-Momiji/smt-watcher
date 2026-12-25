@@ -2,7 +2,7 @@
 
 Analyzes a suspicious email locally in the browser, explains the signs it finds and prepares a report for the user to review and send.
 
-Spam and phishing are hard to judge from an email program, and reporting them often means finding the right body and the right data first. SMT Watcher does both, for 59 countries and in 23 languages. In German it is called SMT Wächter.
+Spam and phishing are hard to judge from an email program, and reporting them often means finding the right body and the right data first. SMT Watcher does both, for 59 countries and in 23 languages.
 
 Use it at [smtwatcher.com](https://smtwatcher.com/), or in German at [smtwatcher.com/de](https://smtwatcher.com/de/).
 
