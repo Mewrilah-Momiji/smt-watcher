@@ -10,6 +10,7 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 - Checks where a button to activate 2FA for Easybank leads.
 - New sign: a logo is loaded from an image search or from Wikimedia instead of the sender's server.
 - New sign: a Gmail email to someone else was sent on by a server that does not belong to Google.
+- Thunderbird 0.5.65 includes the same checks.
 
 ## 0.5.79 - 2026-12-21
 
