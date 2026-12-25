@@ -437,5 +437,7 @@ export const et: Messages = {
     'mass-mailer-script': { title: 'Saadetud masspostituse skriptiga', detail: (p) => `E-kiri nimetab saatmisprogrammina „${p.mailer}“: isetehtud skript masspostituseks või juhuslik nimi, nagu rämpspostiprogrammid kasutavad.` },
     'relayed-other-sender': { title: 'Kirjutatud algul teiselt aadressilt', detail: (p) => `Gmail on märkinud, et e-kiri kirjutati algul aadressilt ${p.address}, mitte näidatud saatja aadressilt. Rämpspostitajad saadavad laenatud Gmaili kontode kaudu ja näitavad teist saatjat.` },
     'freemail-subdomain': { title: 'Väljamõeldud aadress tasuta e-postiteenuses', detail: (p) => `Saatja aadress on domeenis ${p.domain}. ${p.provider} ei anna kellelegi sellise alamdomeeni all aadressi, seega on aadress välja mõeldud.` },
+    'borrowed-logo': { title: 'Logo pildiotsingust', detail: (p) => `E-kirja pilt laaditakse aadressilt ${p.host}, mitte saatja serverist. Ettevõtted ei võta oma logo pildiotsingust ega Wikimediast, jäljendajad võtavad.` },
+    'gmail-resent': { title: 'Gmaili kiri, mille saatis edasi võõras server', detail: (p) => `Gmail toimetas selle e-kirja esmalt kellelegi teisele. Seejärel saatis server ${p.host}, mis ei kuulu Google’ile, selle teile. Rämpspostitajad teevad nii, et peituda Gmaili ehtsa allkirja taha.` },
   },
 };

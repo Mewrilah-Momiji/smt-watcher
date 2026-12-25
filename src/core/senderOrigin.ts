@@ -30,6 +30,24 @@ export function isPublicIp(ip: string): boolean {
   );
 }
 
+const GOOGLE_HOST = /(?:^|\.)(?:google|googlemail|gmail)\.com$/i;
+
+/**
+ * A Gmail email that Google already delivered to someone else, and that another server then handed to the recipient with
+ * an empty return path. Its Gmail signature stays valid, so the checks say nothing against it. Google's own forwarding
+ * comes from Google's servers, and mailing lists and delivery failure notices are left out.
+ * Measured on 2026-12-25: 17 of 741 private spam emails and 6 of 23 new ones, none of 1872 legitimate emails.
+ */
+export function findResentGmail(hops: ReceivedHop[], from: string | null, returnPath: string | null, isList: boolean): Finding[] {
+  if (isList || !/^\s*<\s*>\s*$/.test(returnPath ?? '')) return [];
+  if (!from || !/@(?:gmail|googlemail)\.com$/i.test(from) || /^(?:mailer-daemon|postmaster)@/i.test(from)) return [];
+  const origin = findSenderOrigin(hops);
+  if (!origin || !hops.slice(0, -1).some((hop) => hop.by?.toLowerCase() === 'mx.google.com')) return [];
+  if (hops.at(-1)?.by && GOOGLE_HOST.test(hops.at(-1)!.by!)) return [];
+  if (origin.reverseName && GOOGLE_HOST.test(origin.reverseName)) return [];
+  return [{ code: 'gmail-resent', severity: 'warning', params: { host: origin.reverseName ?? origin.claimedName ?? origin.ip } }];
+}
+
 /**
  * Finds the server that handed the email to the recipient's mail provider.
  * Only servers of that provider are trusted, as senders can forge all older entries.

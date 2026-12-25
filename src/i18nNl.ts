@@ -437,5 +437,7 @@ export const nl: Messages = {
     'mass-mailer-script': { title: 'Verstuurd door een script voor massamail', detail: (p) => `De e-mail noemt „${p.mailer}” als verzendprogramma: een zelfgemaakt script voor massamail of een willekeurige naam, zoals spamprogramma’s gebruiken.` },
     'relayed-other-sender': { title: 'Eerst vanaf een ander adres geschreven', detail: (p) => `Gmail heeft genoteerd dat de e-mail eerst vanaf ${p.address} is geschreven, niet vanaf het getoonde afzenderadres. Spammers versturen via geleende Gmail-accounts en tonen een andere afzender.` },
     'freemail-subdomain': { title: 'Verzonnen adres bij een gratis maildienst', detail: (p) => `Het afzenderadres is van ${p.domain}. ${p.provider} geeft niemand een adres onder zo’n subdomein, dus het adres is verzonnen.` },
+    'borrowed-logo': { title: 'Logo uit een zoekmachine voor afbeeldingen', detail: (p) => `Een afbeelding in de e-mail wordt geladen van ${p.host}, niet van de server van de afzender. Bedrijven halen hun logo niet uit een zoekmachine voor afbeeldingen of van Wikimedia, nabootsers wel.` },
+    'gmail-resent': { title: 'Gmail-bericht doorgestuurd door een vreemde server', detail: (p) => `Gmail heeft deze e-mail eerst bij iemand anders bezorgd. Daarna stuurde de server ${p.host}, die niet van Google is, hem naar u door. Spammers doen dit om zich achter de echte Gmail-handtekening te verschuilen.` },
   },
 };

@@ -437,5 +437,7 @@ export const lt: Messages = {
     'mass-mailer-script': { title: 'Išsiųsta masinio siuntimo scenarijumi', detail: (p) => `Laiške kaip siuntimo programa nurodyta „${p.mailer}“: pačių sukurtas masinio siuntimo scenarijus arba atsitiktinis pavadinimas, kokius naudoja šlamšto programos.` },
     'relayed-other-sender': { title: 'Iš pradžių parašyta iš kito adreso', detail: (p) => `Gmail pažymėjo, kad laiškas iš pradžių parašytas iš ${p.address}, o ne iš rodomo siuntėjo adreso. Šlamšto siuntėjai siunčia per svetimas Gmail paskyras ir rodo kitą siuntėją.` },
     'freemail-subdomain': { title: 'Išgalvotas adresas nemokamoje el. pašto tarnyboje', detail: (p) => `Siuntėjo adresas yra ${p.domain}. ${p.provider} niekam nesuteikia adresų tokiame subdomene, todėl adresas išgalvotas.` },
+    'borrowed-logo': { title: 'Logotipas iš vaizdų paieškos', detail: (p) => `Laiško paveikslėlis įkeliamas iš ${p.host}, o ne iš siuntėjo serverio. Įmonės neima savo logotipo iš vaizdų paieškos ar „Wikimedia“, o mėgdžiotojai ima.` },
+    'gmail-resent': { title: '„Gmail“ laiškas, persiųstas svetimo serverio', detail: (p) => `„Gmail“ šį laišką pirmiausia pristatė kažkam kitam. Tada serveris ${p.host}, kuris nepriklauso „Google“, išsiuntė jį jums. Šlamšto siuntėjai taip daro, kad pasislėptų už tikro „Gmail“ parašo.` },
   },
 };

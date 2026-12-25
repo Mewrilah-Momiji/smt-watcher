@@ -2,7 +2,7 @@ import { decodeWords } from 'postal-mime';
 import { collectProviderSignals, providerSaysSpam, summarizeAuthentication, type AuthSummary, type ProviderSignal } from './auth';
 import { extractLinks, findContentIssues, type MailContent } from './content';
 import { baseDomain, findIssues, isSignedBySender, parseAddress, type Finding } from './findings';
-import { findOriginIssues, findRecipientAddresses, findRouteIssues, findSenderOrigin } from './senderOrigin';
+import { findOriginIssues, findRecipientAddresses, findResentGmail, findRouteIssues, findSenderOrigin } from './senderOrigin';
 
 export interface Header {
   name: string;
@@ -186,6 +186,7 @@ export function buildReport(raw: string, content: Partial<MailContent> = {}): He
       ...(providerSaysSpam(headers) && !(authentication.dkim?.result === 'pass' && !authentication.dkim.forgeable) ? [{ code: 'provider-spam-verdict' as const, severity: 'note' as const }] : []),
       ...findOriginIssues(findSenderOrigin(received), first('date')),
       ...findRouteIssues(received),
+      ...findResentGmail(received, sender?.address ?? null, returnPath, headers.some((h) => /^list-(id|post)$/i.test(h.name))),
       ...findMailerIssues(headers, sender?.domain ?? null),
       ...findContentIssues(
         { subject: subject ?? decoded('subject'), bodyText, bodyHtml: content.bodyHtml ?? null, attachmentNames: content.attachmentNames ?? [] },

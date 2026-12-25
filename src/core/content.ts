@@ -240,6 +240,25 @@ export function extractLinks(html: string | null, text: string | null): MailLink
   return links;
 }
 
+/**
+ * Image search previews, and logo files at Wikimedia. A company loads its logo from its own server.
+ * Measured on 2026-12-25: 11 of 741 private spam emails, none of 1872 legitimate ones, and 7 of 23 new spam emails, among them fake bank, car dealer and Doctolib emails.
+ */
+const IMAGE_SEARCH_HOST = /^(?:tse\d+(?:\.mm|\.explicit)?\.bing\.(?:net|com)|encrypted-tbn\d\.(?:gstatic|google)\.com)$/;
+const WIKIMEDIA_IMAGE_HOST = /^(?:upload|thumb)\.wikimedia\.org$/;
+/** Google Alerts, Microsoft and Wikimedia emails show such images themselves. */
+const IMAGE_SEARCH_OWNERS = new Set(['google.com', 'youtube.com', 'microsoft.com', 'bing.com', 'msn.com', 'wikimedia.org', 'wikipedia.org']);
+
+function borrowedLogoHost(html: string | null, fromDomain: string | null): string | null {
+  if (!html || (fromDomain && IMAGE_SEARCH_OWNERS.has(baseDomain(fromDomain)))) return null;
+  for (const [, quoted, single, bare] of html.matchAll(/<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+    const url = (quoted ?? single ?? bare).trim();
+    const host = hostOf(url);
+    if (host && (IMAGE_SEARCH_HOST.test(host) || (WIKIMEDIA_IMAGE_HOST.test(host) && /logo/i.test(url)))) return host;
+  }
+  return null;
+}
+
 function visibleDomain(text: string | null): string | null {
   if (!text) return null;
   const match = /^(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:[/\s]|$)/i.exec(text);
@@ -594,6 +613,11 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
       severity: 'note',
       params: { script },
     });
+  }
+
+  const logoHost = context.isList ? null : borrowedLogoHost(content.bodyHtml, fromDomain);
+  if (logoHost) {
+    findings.push({ code: 'borrowed-logo', severity: 'warning', params: { host: logoHost } });
   }
 
   const words = `${subject}\n${content.bodyText ?? ''}`;

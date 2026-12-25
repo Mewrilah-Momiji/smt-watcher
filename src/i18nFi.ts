@@ -437,5 +437,7 @@ export const fi: Messages = {
     'mass-mailer-script': { title: 'Lähetetty joukkopostitusskriptillä', detail: (p) => `Sähköposti ilmoittaa lähetysohjelmakseen ”${p.mailer}”: itse tehdyn joukkopostitusskriptin tai satunnaisen nimen, jollaisia roskapostiohjelmat käyttävät.` },
     'relayed-other-sender': { title: 'Kirjoitettu ensin toisesta osoitteesta', detail: (p) => `Gmail on merkinnyt, että sähköposti kirjoitettiin ensin osoitteesta ${p.address} eikä näytetystä lähettäjän osoitteesta. Roskapostittajat lähettävät lainattujen Gmail-tilien kautta ja näyttävät toisen lähettäjän.` },
     'freemail-subdomain': { title: 'Keksitty osoite ilmaisessa sähköpostipalvelussa', detail: (p) => `Lähettäjän osoite on verkkotunnuksessa ${p.domain}. ${p.provider} ei anna kenellekään osoitetta tällaisen aliverkkotunnuksen alle, joten osoite on keksitty.` },
+    'borrowed-logo': { title: 'Logo kuvahausta', detail: (p) => `Sähköpostin kuva ladataan osoitteesta ${p.host} eikä lähettäjän omalta palvelimelta. Yritykset eivät hae logoaan kuvahausta tai Wikimediasta, jäljittelijät hakevat.` },
+    'gmail-resent': { title: 'Vieraan palvelimen edelleen lähettämä Gmail-viesti', detail: (p) => `Gmail toimitti tämän sähköpostin ensin jollekulle toiselle. Sen jälkeen palvelin ${p.host}, joka ei kuulu Googlelle, lähetti sen sinulle. Roskapostittajat tekevät näin piiloutuakseen aidon Gmail-allekirjoituksen taakse.` },
   },
 };

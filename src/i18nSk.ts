@@ -437,5 +437,7 @@ export const sk: Messages = {
     'mass-mailer-script': { title: 'Odoslané skriptom na hromadné rozosielanie', detail: (p) => `E-mail uvádza ako odosielací program „${p.mailer}“: podomácky vytvorený skript na hromadné rozosielanie alebo náhodný názov, aký používajú spamovacie programy.` },
     'relayed-other-sender': { title: 'Najprv napísané z inej adresy', detail: (p) => `Gmail zaznamenal, že e-mail bol najprv napísaný z ${p.address}, nie zo zobrazenej adresy odosielateľa. Spameri posielajú cez cudzie účty Gmail a ukazujú iného odosielateľa.` },
     'freemail-subdomain': { title: 'Vymyslená adresa v bezplatnej e-mailovej službe', detail: (p) => `Adresa odosielateľa je na ${p.domain}. ${p.provider} nikomu nedáva adresy pod takouto subdoménou, adresa je teda vymyslená.` },
+    'borrowed-logo': { title: 'Logo z vyhľadávača obrázkov', detail: (p) => `Obrázok v e-maile sa načítava z ${p.host}, nie zo servera odosielateľa. Firmy neberú svoje logo z vyhľadávača obrázkov ani z Wikimedia, napodobňovatelia áno.` },
+    'gmail-resent': { title: 'Správa z Gmailu preposlaná cudzím serverom', detail: (p) => `Gmail tento e-mail najprv doručil niekomu inému. Server ${p.host}, ktorý nepatrí Googlu, ho potom poslal vám. Spameri to robia, aby sa skryli za pravý podpis Gmailu.` },
   },
 };

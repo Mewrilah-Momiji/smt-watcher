@@ -437,5 +437,7 @@ export const sl: Messages = {
     'mass-mailer-script': { title: 'Poslano s skriptom za množično pošiljanje', detail: (p) => `E-pošta kot program za pošiljanje navaja »${p.mailer}«: doma narejen skript za množično pošiljanje ali naključno ime, kakršna uporabljajo programi za neželeno pošto.` },
     'relayed-other-sender': { title: 'Najprej napisano z drugega naslova', detail: (p) => `Gmail je zabeležil, da je bilo sporočilo najprej napisano z naslova ${p.address}, ne s prikazanega naslova pošiljatelja. Pošiljatelji neželene pošte pošiljajo prek tujih računov Gmail in prikažejo drugega pošiljatelja.` },
     'freemail-subdomain': { title: 'Izmišljen naslov pri brezplačni e-poštni storitvi', detail: (p) => `Naslov pošiljatelja je na ${p.domain}. ${p.provider} nikomur ne dodeli naslova pod takšno poddomeno, zato je naslov izmišljen.` },
+    'borrowed-logo': { title: 'Logotip iz iskalnika slik', detail: (p) => `Slika v e-sporočilu se naloži z ${p.host}, ne s pošiljateljevega strežnika. Podjetja svojega logotipa ne jemljejo iz iskalnika slik ali z Wikimedie, posnemovalci pa.` },
+    'gmail-resent': { title: 'Sporočilo Gmail, ki ga je posredoval tuj strežnik', detail: (p) => `Gmail je to e-sporočilo najprej dostavil nekomu drugemu. Nato ga je strežnik ${p.host}, ki ne pripada Googlu, poslal vam. Pošiljatelji neželene pošte to počnejo, da se skrijejo za pristnim podpisom Gmaila.` },
   },
 };

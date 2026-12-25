@@ -437,5 +437,7 @@ export const ro: Messages = {
     'mass-mailer-script': { title: 'Trimis cu un script de trimitere în masă', detail: (p) => `E-mailul indică „${p.mailer}” ca program de trimitere: un script făcut în casă pentru trimiteri în masă sau un nume aleatoriu, cum folosesc programele de spam.` },
     'relayed-other-sender': { title: 'Scris mai întâi de la altă adresă', detail: (p) => `Gmail a notat că e-mailul a fost scris mai întâi de la ${p.address}, nu de la adresa de expeditor afișată. Spammerii trimit prin conturi Gmail străine și afișează alt expeditor.` },
     'freemail-subdomain': { title: 'Adresă inventată la un serviciu de e-mail gratuit', detail: (p) => `Adresa expeditorului este la ${p.domain}. ${p.provider} nu dă nimănui adrese sub un astfel de subdomeniu, deci adresa este inventată.` },
+    'borrowed-logo': { title: 'Siglă dintr-o căutare de imagini', detail: (p) => `O imagine din e-mail se încarcă de la ${p.host}, nu de pe serverul expeditorului. Companiile nu își iau sigla dintr-o căutare de imagini sau de pe Wikimedia, imitatorii da.` },
+    'gmail-resent': { title: 'Mesaj Gmail retrimis de un server străin', detail: (p) => `Gmail a livrat mai întâi acest e-mail altcuiva. Apoi serverul ${p.host}, care nu aparține Google, vi l-a trimis. Spammerii fac asta pentru a se ascunde în spatele semnăturii autentice Gmail.` },
   },
 };

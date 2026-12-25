@@ -472,6 +472,8 @@ const en = {
     'mass-mailer-script': { title: 'Sent by a mass-mailing script', detail: (p) => `The email names "${p.mailer}" as the program that sent it: a home-made script for mass mailings or a random name, as spam programs use.` },
     'relayed-other-sender': { title: 'First written from another address', detail: (p) => `Gmail noted that the email was first written from ${p.address}, not from the sender address shown. Spammers send through borrowed Gmail accounts and show another sender.` },
     'freemail-subdomain': { title: 'Invented address at a free mail service', detail: (p) => `The sender address is at ${p.domain}. ${p.provider} gives no one an address under such a subdomain, so the address is made up.` },
+    'borrowed-logo': { title: 'Logo from an image search', detail: (p) => `An image in the email is loaded from ${p.host}, not from the sender’s own server. Companies do not take their logo from an image search or Wikimedia, imitators do.` },
+    'gmail-resent': { title: 'Gmail message resent by another server', detail: (p) => `Gmail first delivered this email to someone else. The server ${p.host}, which does not belong to Google, then sent it on to you. Spammers do this so that the genuine Gmail signature hides them.` },
   } satisfies Record<FindingCode, FindingText> as Record<FindingCode, FindingText>,
 };
 
@@ -912,6 +914,8 @@ const de: typeof en = {
     'mass-mailer-script': { title: 'Von einem Massenmail-Skript verschickt', detail: (p) => `Als Absendeprogramm nennt die E-Mail „${p.mailer}“: ein selbst gebautes Skript für Massenmails oder ein Zufallsname, wie ihn Spamprogramme verwenden.` },
     'relayed-other-sender': { title: 'Zuerst von einer anderen Adresse geschrieben', detail: (p) => `Gmail hat vermerkt, dass die E-Mail zuerst von ${p.address} geschrieben wurde, nicht von der angezeigten Absenderadresse. Spammer verschicken über fremde Gmail-Konten und zeigen einen anderen Absender.` },
     'freemail-subdomain': { title: 'Erfundene Adresse bei einem Freemail-Dienst', detail: (p) => `Die Absenderadresse liegt bei ${p.domain}. ${p.provider} vergibt niemandem eine Adresse unter einer solchen Unterdomain, die Adresse ist also erfunden.` },
+    'borrowed-logo': { title: 'Logo aus einer Bildersuche', detail: (p) => `Ein Bild in der E-Mail wird von ${p.host} geladen, nicht vom Server des Absenders. Firmen holen ihr Logo nicht aus einer Bildersuche oder von Wikimedia, Nachahmer schon.` },
+    'gmail-resent': { title: 'Gmail-Nachricht von fremdem Server weitergeschickt', detail: (p) => `Gmail hat diese E-Mail zuerst jemand anderem zugestellt. Danach hat der Server ${p.host}, der nicht zu Google gehört, sie an Sie weitergeschickt. Spammer tun das, um sich hinter der echten Gmail-Signatur zu verstecken.` },
   },
 };
 

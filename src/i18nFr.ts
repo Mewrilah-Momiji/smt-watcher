@@ -437,5 +437,7 @@ export const fr: Messages = {
     'mass-mailer-script': { title: 'Envoyé par un script d’envoi de masse', detail: (p) => `L’e-mail indique « ${p.mailer} » comme programme d’envoi : un script maison pour les envois de masse ou un nom aléatoire, comme en utilisent les programmes de spam.` },
     'relayed-other-sender': { title: 'Écrit d’abord depuis une autre adresse', detail: (p) => `Gmail a noté que l’e-mail a d’abord été écrit depuis ${p.address}, et non depuis l’adresse d’expéditeur affichée. Les spammeurs envoient par des comptes Gmail empruntés et affichent un autre expéditeur.` },
     'freemail-subdomain': { title: 'Adresse inventée chez un service de messagerie gratuit', detail: (p) => `L’adresse de l’expéditeur est chez ${p.domain}. ${p.provider} ne donne à personne d’adresse sous un tel sous-domaine, l’adresse est donc inventée.` },
+    'borrowed-logo': { title: 'Logo tiré d’une recherche d’images', detail: (p) => `Une image de l’e-mail est chargée depuis ${p.host}, et non depuis le serveur de l’expéditeur. Les entreprises ne prennent pas leur logo dans une recherche d’images ou sur Wikimedia, les imitateurs si.` },
+    'gmail-resent': { title: 'Message Gmail renvoyé par un autre serveur', detail: (p) => `Gmail a d’abord remis cet e-mail à quelqu’un d’autre. Le serveur ${p.host}, qui n’appartient pas à Google, vous l’a ensuite envoyé. Les spammeurs font cela pour se cacher derrière la vraie signature de Gmail.` },
   },
 };

@@ -245,3 +245,26 @@ describe('signs added on 2026-12-15', () => {
     expect(codes('Feedback-ID: 42:3679898.3313631:MJ')).not.toContain('unfilled-placeholder');
   });
 });
+
+describe('Gmail emails resent by another server', () => {
+  const google = [
+    'Received: by 2002:a59:ad26:0:b0:660:2a77:3118 with SMTP id z6csp129209vqy; Tue, 22 Dec 2026 00:48:47 -0800 (PST)',
+    'Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41]) by mx.google.com with SMTPS id 5b1f for <stranger@gmail.com>; Tue, 22 Dec 2026 00:48:46 -0800 (PST)',
+  ];
+  const codes = ({ server = 'x.example (mail.cheap.example [198.51.100.7])', from = 'someone@gmail.com', returnPath = '<>', extra = [] as string[], inner = google } = {}) =>
+    buildReport([`Return-Path: ${returnPath}`, `Received: from ${server} by mx.mine.example; Tue, 22 Dec 2026 09:52:15 +0100`, ...inner, `From: Offer <${from}>`, 'To: stranger@gmail.com', ...extra].join('\r\n'))
+      .findings.map((finding) => finding.code);
+
+  it('flags one that Google delivered to someone else first', () => {
+    expect(codes()).toContain('gmail-resent');
+  });
+
+  it('leaves out normal forwarding, mailing lists, failure notices and direct Gmail emails', () => {
+    expect(codes({ server: 'mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])' })).not.toContain('gmail-resent');
+    expect(codes({ returnPath: '<SRS0=ab=cd=gmail.com=someone@forwarder.example>' })).not.toContain('gmail-resent');
+    expect(codes({ extra: ['List-Id: <dev.example.org>'] })).not.toContain('gmail-resent');
+    expect(codes({ from: 'mailer-daemon@googlemail.com' })).not.toContain('gmail-resent');
+    expect(codes({ inner: [] })).not.toContain('gmail-resent');
+    expect(codes({ from: 'news@shop.example' })).not.toContain('gmail-resent');
+  });
+});

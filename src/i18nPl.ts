@@ -437,5 +437,7 @@ export const pl: Messages = {
     'mass-mailer-script': { title: 'Wysłane skryptem do masowej wysyłki', detail: (p) => `E-mail podaje „${p.mailer}” jako program wysyłający: domowej roboty skrypt do masowej wysyłki albo losową nazwę, jakich używają programy spamerskie.` },
     'relayed-other-sender': { title: 'Najpierw napisane z innego adresu', detail: (p) => `Gmail odnotował, że e-mail został najpierw napisany z ${p.address}, a nie z wyświetlanego adresu nadawcy. Spamerzy wysyłają przez cudze konta Gmail i pokazują innego nadawcę.` },
     'freemail-subdomain': { title: 'Zmyślony adres w darmowej usłudze poczty', detail: (p) => `Adres nadawcy jest w domenie ${p.domain}. ${p.provider} nie daje nikomu adresów w takiej subdomenie, więc adres jest zmyślony.` },
+    'borrowed-logo': { title: 'Logo z wyszukiwarki obrazów', detail: (p) => `Obraz w e-mailu jest wczytywany z ${p.host}, a nie z serwera nadawcy. Firmy nie biorą swojego logo z wyszukiwarki obrazów ani z Wikimedia, a naśladowcy tak.` },
+    'gmail-resent': { title: 'Wiadomość z Gmaila przesłana dalej przez obcy serwer', detail: (p) => `Gmail najpierw dostarczył ten e-mail komuś innemu. Następnie serwer ${p.host}, który nie należy do Google, wysłał go do Ciebie. Spamerzy robią to, aby ukryć się za prawdziwym podpisem Gmaila.` },
   },
 };

@@ -437,5 +437,7 @@ export const sv: Messages = {
     'mass-mailer-script': { title: 'Skickat av ett skript för massutskick', detail: (p) => `Meddelandet anger ”${p.mailer}” som avsändarprogram: ett hemmagjort skript för massutskick eller ett slumpmässigt namn, som spamprogram använder.` },
     'relayed-other-sender': { title: 'Först skrivet från en annan adress', detail: (p) => `Gmail har noterat att meddelandet först skrevs från ${p.address}, inte från den visade avsändaradressen. Spammare skickar via lånade Gmail-konton och visar en annan avsändare.` },
     'freemail-subdomain': { title: 'Påhittad adress hos en gratis e-posttjänst', detail: (p) => `Avsändaradressen finns på ${p.domain}. ${p.provider} ger ingen en adress under en sådan underdomän, så adressen är påhittad.` },
+    'borrowed-logo': { title: 'Logotyp från en bildsökning', detail: (p) => `En bild i mejlet laddas från ${p.host}, inte från avsändarens egen server. Företag hämtar inte sin logotyp från en bildsökning eller Wikimedia, det gör efterapare.` },
+    'gmail-resent': { title: 'Gmail-meddelande vidaresänt av en främmande server', detail: (p) => `Gmail levererade först mejlet till någon annan. Därefter skickade servern ${p.host}, som inte tillhör Google, det vidare till dig. Spammare gör så för att gömma sig bakom den äkta Gmail-signaturen.` },
   },
 };

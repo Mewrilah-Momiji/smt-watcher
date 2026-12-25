@@ -437,5 +437,7 @@ export const hr: Messages = {
     'mass-mailer-script': { title: 'Poslano skriptom za masovno slanje', detail: (p) => `E-poruka kao program za slanje navodi „${p.mailer}”: kućno izrađenu skriptu za masovno slanje ili nasumično ime kakvo koriste programi za neželjenu poštu.` },
     'relayed-other-sender': { title: 'Najprije napisano s druge adrese', detail: (p) => `Gmail je zabilježio da je e-poruka najprije napisana s adrese ${p.address}, a ne s prikazane adrese pošiljatelja. Pošiljatelji neželjene pošte šalju preko tuđih Gmail računa i prikazuju drugog pošiljatelja.` },
     'freemail-subdomain': { title: 'Izmišljena adresa kod besplatne usluge e-pošte', detail: (p) => `Adresa pošiljatelja je na ${p.domain}. ${p.provider} nikome ne dodjeljuje adrese pod takvom poddomenom, pa je adresa izmišljena.` },
+    'borrowed-logo': { title: 'Logotip iz tražilice slika', detail: (p) => `Slika u e-poruci učitava se s ${p.host}, a ne s poslužitelja pošiljatelja. Tvrtke ne uzimaju svoj logotip iz tražilice slika ili s Wikimedije, oponašatelji to čine.` },
+    'gmail-resent': { title: 'Gmail poruka koju je proslijedio strani poslužitelj', detail: (p) => `Gmail je ovu e-poruku najprije dostavio nekom drugom. Zatim ju je poslužitelj ${p.host}, koji ne pripada Googleu, poslao vama. Pošiljatelji neželjene pošte to čine kako bi se sakrili iza pravog potpisa Gmaila.` },
   },
 };

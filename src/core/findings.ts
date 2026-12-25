@@ -72,7 +72,9 @@ export type FindingCode =
   | 'brand-domain-unverified'
   | 'mass-mailer-script'
   | 'relayed-other-sender'
-  | 'freemail-subdomain';
+  | 'freemail-subdomain'
+  | 'borrowed-logo'
+  | 'gmail-resent';
 
 export interface Finding {
   code: FindingCode;

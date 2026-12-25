@@ -165,6 +165,20 @@ describe('findContentIssues', () => {
     expect(codes({}, 'Office Team', 'firma.example')).toEqual([]);
   });
 
+  it('flags a logo loaded from an image search or Wikimedia', () => {
+    const image = (src: string, domain = 'mailer.example', context = {}) => codes({ bodyHtml: `<p><img alt="a" src="${src}"></p>` }, 'Team', domain, context);
+    const bing = 'https://tse2.mm.bing.net/th/id/OIP.abc?r=0&amp;pid=ImgDetMain';
+    expect(image(bing)).toEqual(['borrowed-logo']);
+    expect(image('https://encrypted-tbn0.gstatic.com/images?q=tbn:abc')).toEqual(['borrowed-logo']);
+    expect(image('https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Shop_Logo.svg/960px-Shop_Logo.svg.png')).toEqual(['borrowed-logo']);
+    expect(image('https://upload.wikimedia.org/wikipedia/commons/a/ab/Castle.jpg')).toEqual([]);
+    expect(image('https://fonts.gstatic.com/logo.png')).toEqual([]);
+    expect(image('https://cdn.mailer.example/logo.png')).toEqual([]);
+    // Google Alerts and Bing show such previews themselves, and people paste them on mailing lists.
+    expect(image('https://encrypted-tbn0.gstatic.com/images?q=tbn:abc', 'google.com')).toEqual([]);
+    expect(image(bing, 'mailer.example', { isList: true })).toEqual([]);
+  });
+
   it('does not accept a longer domain that only contains the brand, unless the brand has many own domains', () => {
     expect(codes({}, 'HELLWEG Baumarkt', 'hellweg-angebote.example')).toEqual(['brand-impersonation']);
     expect(codes({}, 'PayPal Service', 'paypal-secure.example')).toEqual(['brand-impersonation']);

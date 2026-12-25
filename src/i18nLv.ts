@@ -437,5 +437,7 @@ export const lv: Messages = {
     'mass-mailer-script': { title: 'Nosūtīts ar masveida sūtīšanas skriptu', detail: (p) => `E-pasts kā sūtīšanas programmu norāda “${p.mailer}”: paštaisītu masveida sūtīšanas skriptu vai nejaušu nosaukumu, kādus izmanto surogātpasta programmas.` },
     'relayed-other-sender': { title: 'Vispirms rakstīts no citas adreses', detail: (p) => `Gmail ir atzīmējis, ka e-pasts vispirms rakstīts no ${p.address}, nevis no parādītās sūtītāja adreses. Surogātpasta sūtītāji sūta caur aizņemtiem Gmail kontiem un rāda citu sūtītāju.` },
     'freemail-subdomain': { title: 'Izdomāta adrese bezmaksas e-pasta pakalpojumā', detail: (p) => `Sūtītāja adrese ir domēnā ${p.domain}. ${p.provider} nevienam nepiešķir adresi zem šāda apakšdomēna, tāpēc adrese ir izdomāta.` },
+    'borrowed-logo': { title: 'Logotips no attēlu meklētāja', detail: (p) => `E-pasta attēls tiek ielādēts no ${p.host}, nevis no sūtītāja servera. Uzņēmumi neņem savu logotipu no attēlu meklētāja vai Wikimedia, atdarinātāji gan.` },
+    'gmail-resent': { title: 'Gmail ziņojums, ko pārsūtījis svešs serveris', detail: (p) => `Gmail šo e-pastu vispirms piegādāja kādam citam. Pēc tam serveris ${p.host}, kas nepieder Google, to nosūtīja jums. Surogātpasta sūtītāji tā dara, lai paslēptos aiz īstā Gmail paraksta.` },
   },
 };

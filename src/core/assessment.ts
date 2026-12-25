@@ -64,6 +64,10 @@ const WEIGHTS: Record<FindingCode, number> = {
   'relayed-other-sender': 2,
   // 3 private spam emails.
   'freemail-subdomain': 2,
+  // The next two were measured on 2026-12-25: 11 and 17 of 741 private spam emails and 7 and 6 of 23 new ones, none of
+  // 1872 legitimate emails.
+  'borrowed-logo': 2,
+  'gmail-resent': 2,
   'crypto-recovery': 2,
   // Measured on 2026-11-08: 1 of 244 private spam emails and 3 in the public spam and phishing collections, none of 1872 legitimate emails or 5149 Apache list emails.
   'extortion-threat': 3,

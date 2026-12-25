@@ -437,5 +437,7 @@ export const hu: Messages = {
     'mass-mailer-script': { title: 'Tömeges küldésre írt szkripttel küldve', detail: (p) => `Az e-mail küldőprogramként ezt nevezi meg: „${p.mailer}”. Ez házilag készült szkript tömeges küldéshez vagy véletlenszerű név, amilyet a spamprogramok használnak.` },
     'relayed-other-sender': { title: 'Először egy másik címről írták', detail: (p) => `A Gmail feljegyezte, hogy az e-mailt először a(z) ${p.address} címről írták, nem a megjelenített feladói címről. A spammerek kölcsönvett Gmail-fiókokon át küldenek, és más feladót mutatnak.` },
     'freemail-subdomain': { title: 'Kitalált cím egy ingyenes levelezőszolgáltatásnál', detail: (p) => `A feladó címe a(z) ${p.domain} alatt van. A(z) ${p.provider} senkinek sem ad címet ilyen aldomain alatt, így a cím kitalált.` },
+    'borrowed-logo': { title: 'Képkeresőből vett logó', detail: (p) => `Az e-mail egyik képe innen töltődik be: ${p.host}, nem a feladó szerveréről. A cégek nem képkeresőből vagy a Wikimediáról veszik a logójukat, az utánzók igen.` },
+    'gmail-resent': { title: 'Idegen szerver által továbbküldött Gmail-üzenet', detail: (p) => `A Gmail ezt az e-mailt először valaki másnak kézbesítette. Ezután egy nem a Google-hoz tartozó szerver (${p.host}) küldte tovább Önnek. A spammerek azért teszik ezt, hogy a valódi Gmail-aláírás mögé rejtőzzenek.` },
   },
 };
