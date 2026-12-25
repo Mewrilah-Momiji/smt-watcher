@@ -13,6 +13,7 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 - Disguised letters now include small capitals such as "ᴜʙᴇʀ".
 - Links that pass through another site to free public hosting count like direct links to it.
 - This version includes 0.5.80, which was never uploaded.
+- Thunderbird 0.5.65 includes the same checks.
 
 ## 0.5.79 - 2026-12-21
 
