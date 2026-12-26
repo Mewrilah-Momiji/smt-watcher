@@ -439,5 +439,8 @@ export const pt: Messages = {
     'freemail-subdomain': { title: 'Endereço inventado num serviço de e-mail gratuito', detail: (p) => `O endereço do remetente é de ${p.domain}. ${p.provider} não atribui a ninguém endereços sob um subdomínio assim, por isso o endereço é inventado.` },
     'borrowed-logo': { title: 'Logótipo de uma pesquisa de imagens', detail: (p) => `Uma imagem do e-mail é carregada de ${p.host}, e não do servidor do remetente. As empresas não vão buscar o seu logótipo a uma pesquisa de imagens ou à Wikimedia, os imitadores sim.` },
     'gmail-resent': { title: 'Mensagem do Gmail reenviada por outro servidor', detail: (p) => `O Gmail entregou primeiro este e-mail a outra pessoa. Depois, o servidor ${p.host}, que não pertence à Google, enviou-o para si. Os spammers fazem isto para se esconderem atrás da assinatura verdadeira do Gmail.` },
+    'gmail-forged': { title: 'Endereço do Gmail, mas não enviado pelo Gmail', detail: (p) => `O remetente mostra um endereço do Gmail, mas o e-mail não tem a assinatura do Gmail e veio do servidor ${p.host}, que não pertence à Google. O endereço é provavelmente falsificado.` },
+    'app-sideload': { title: 'Aplicação de origem desconhecida', detail: () => 'O e-mail pede a instalação de uma aplicação fora da loja oficial e a autorização para isso no dispositivo. É assim que os burlões espalham software malicioso.' },
+    'bulk-read-receipt': { title: 'Recibo de leitura num e-mail em massa', detail: () => 'O e-mail foi enviado em massa e pede um recibo de leitura. Este revela ao remetente que o endereço está em uso. O melhor é recusar.' },
   },
 };

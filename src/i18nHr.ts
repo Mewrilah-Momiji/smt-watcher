@@ -439,5 +439,8 @@ export const hr: Messages = {
     'freemail-subdomain': { title: 'Izmišljena adresa kod besplatne usluge e-pošte', detail: (p) => `Adresa pošiljatelja je na ${p.domain}. ${p.provider} nikome ne dodjeljuje adrese pod takvom poddomenom, pa je adresa izmišljena.` },
     'borrowed-logo': { title: 'Logotip iz tražilice slika', detail: (p) => `Slika u e-poruci učitava se s ${p.host}, a ne s poslužitelja pošiljatelja. Tvrtke ne uzimaju svoj logotip iz tražilice slika ili s Wikimedije, oponašatelji to čine.` },
     'gmail-resent': { title: 'Gmail poruka koju je proslijedio strani poslužitelj', detail: (p) => `Gmail je ovu e-poruku najprije dostavio nekom drugom. Zatim ju je poslužitelj ${p.host}, koji ne pripada Googleu, poslao vama. Pošiljatelji neželjene pošte to čine kako bi se sakrili iza pravog potpisa Gmaila.` },
+    'gmail-forged': { title: 'Gmail adresa, ali nije poslano s Gmaila', detail: (p) => `Pošiljatelj prikazuje Gmail adresu, ali e-poruka nema potpis Gmaila i stigla je s poslužitelja ${p.host}, koji ne pripada Googleu. Adresa je vjerojatno krivotvorena.` },
+    'app-sideload': { title: 'Aplikacija iz nepoznatog izvora', detail: () => 'E-poruka traži instalaciju aplikacije izvan službene trgovine i dopuštenje za to na uređaju. Prevaranti tako šire zlonamjerni softver.' },
+    'bulk-read-receipt': { title: 'Potvrda čitanja u masovnoj e-poruci', detail: () => 'E-poruka je poslana masovno i traži potvrdu čitanja. Ona pošiljatelju otkriva da se adresa koristi. Najbolje ju je odbiti.' },
   },
 };

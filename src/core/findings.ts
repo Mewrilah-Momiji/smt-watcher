@@ -74,7 +74,10 @@ export type FindingCode =
   | 'relayed-other-sender'
   | 'freemail-subdomain'
   | 'borrowed-logo'
-  | 'gmail-resent';
+  | 'gmail-resent'
+  | 'gmail-forged'
+  | 'app-sideload'
+  | 'bulk-read-receipt';
 
 export interface Finding {
   code: FindingCode;

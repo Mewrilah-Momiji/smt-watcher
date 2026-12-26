@@ -3,7 +3,7 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "version": "0.5.83",
-  "thunderbirdVersion": "0.5.66",
+  "thunderbirdVersion": "0.5.67",
   "type": "module",
   "scripts": {
     "dev": "vite",

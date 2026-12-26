@@ -439,5 +439,8 @@ export const ro: Messages = {
     'freemail-subdomain': { title: 'Adresă inventată la un serviciu de e-mail gratuit', detail: (p) => `Adresa expeditorului este la ${p.domain}. ${p.provider} nu dă nimănui adrese sub un astfel de subdomeniu, deci adresa este inventată.` },
     'borrowed-logo': { title: 'Siglă dintr-o căutare de imagini', detail: (p) => `O imagine din e-mail se încarcă de la ${p.host}, nu de pe serverul expeditorului. Companiile nu își iau sigla dintr-o căutare de imagini sau de pe Wikimedia, imitatorii da.` },
     'gmail-resent': { title: 'Mesaj Gmail retrimis de un server străin', detail: (p) => `Gmail a livrat mai întâi acest e-mail altcuiva. Apoi serverul ${p.host}, care nu aparține Google, vi l-a trimis. Spammerii fac asta pentru a se ascunde în spatele semnăturii autentice Gmail.` },
+    'gmail-forged': { title: 'Adresă Gmail, dar netrimis de Gmail', detail: (p) => `Expeditorul afișează o adresă Gmail, dar e-mailul nu are semnătura Gmail și a venit de la serverul ${p.host}, care nu aparține Google. Adresa este probabil falsificată.` },
+    'app-sideload': { title: 'Aplicație dintr-o sursă necunoscută', detail: () => 'E-mailul cere instalarea unei aplicații din afara magazinului oficial și permiterea acesteia pe dispozitiv. Așa răspândesc escrocii programe malware.' },
+    'bulk-read-receipt': { title: 'Confirmare de citire într-un e-mail în masă', detail: () => 'E-mailul a fost trimis în masă și cere o confirmare de citire. Aceasta îi arată expeditorului că adresa este folosită. Cel mai bine este să fie refuzată.' },
   },
 };

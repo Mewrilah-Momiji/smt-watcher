@@ -104,6 +104,7 @@ export const BRANDS: Brand[] = [
   { name: 'easybank', domains: ['bawag.at', 'bawaggroup.com'] },
   { name: 'easy-bank', domains: ['easybank.at', 'easybank.de', 'bawag.at', 'bawaggroup.com'] },
   { name: '7-eleven', domains: ['sej.co.jp', 'omni7.jp'] },
+  { name: '711オンライン', domains: ['sej.co.jp', 'omni7.jp', '7-eleven.com'] },
   { name: 'セブン-イレブン', domains: ['sej.co.jp', 'omni7.jp', '7-eleven.com'] },
   { name: 'santander', domains: [], manyDomains: true },
   { name: 'hypovereinsbank', domains: ['hvb.de', 'unicredit.de'] },

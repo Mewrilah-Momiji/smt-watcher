@@ -439,5 +439,8 @@ export const sk: Messages = {
     'freemail-subdomain': { title: 'Vymyslená adresa v bezplatnej e-mailovej službe', detail: (p) => `Adresa odosielateľa je na ${p.domain}. ${p.provider} nikomu nedáva adresy pod takouto subdoménou, adresa je teda vymyslená.` },
     'borrowed-logo': { title: 'Logo z vyhľadávača obrázkov', detail: (p) => `Obrázok v e-maile sa načítava z ${p.host}, nie zo servera odosielateľa. Firmy neberú svoje logo z vyhľadávača obrázkov ani z Wikimedia, napodobňovatelia áno.` },
     'gmail-resent': { title: 'Správa z Gmailu preposlaná cudzím serverom', detail: (p) => `Gmail tento e-mail najprv doručil niekomu inému. Server ${p.host}, ktorý nepatrí Googlu, ho potom poslal vám. Spameri to robia, aby sa skryli za pravý podpis Gmailu.` },
+    'gmail-forged': { title: 'Adresa Gmail, ale neodoslané z Gmailu', detail: (p) => `Odosielateľ uvádza adresu Gmail, ale e-mail nemá podpis Gmailu a prišiel zo servera ${p.host}, ktorý nepatrí Googlu. Adresa je pravdepodobne sfalšovaná.` },
+    'app-sideload': { title: 'Aplikácia z neznámeho zdroja', detail: () => 'E-mail vyzýva na inštaláciu aplikácie mimo oficiálneho obchodu a na jej povolenie v zariadení. Podvodníci tak šíria škodlivý softvér.' },
+    'bulk-read-receipt': { title: 'Potvrdenie o prečítaní v hromadnom e-maile', detail: () => 'E-mail bol rozoslaný hromadne a žiada potvrdenie o prečítaní. To odosielateľovi prezradí, že sa adresa používa. Najlepšie je odmietnuť.' },
   },
 };

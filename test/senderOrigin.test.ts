@@ -268,3 +268,29 @@ describe('Gmail emails resent by another server', () => {
     expect(codes({ from: 'news@shop.example' })).not.toContain('gmail-resent');
   });
 });
+
+describe('Gmail addresses on emails that Gmail did not send', () => {
+  const codes = ({ server = 'x.example (unknown [198.51.100.7])', from = 'someone@gmail.com', extra = [] as string[] } = {}) =>
+    buildReport([`Received: from ${server} by mx.mine.example; Sat, 26 Dec 2026 01:31:00 +0100`, `From: Shop <${from}>`, 'To: me@mine.example', ...extra].join('\r\n'))
+      .findings.map((finding) => finding.code);
+
+  it('flags one from another server without a Gmail signature, even with a made-up Gmail entry', () => {
+    expect(codes()).toContain('gmail-forged');
+    expect(codes({ extra: ['Received: from abc ([127.0.0.1]) by mail.gmail.com (OpenSMTPD) with ESMTP id 1; Fri, 25 Dec 2026 20:30:26 -0400', 'List-Id: "Gmail" <digest.gmail.com>'] })).toContain('gmail-forged');
+  });
+
+  it('leaves out Google servers, forwarded emails with their signature, other senders and emails without a route', () => {
+    expect(codes({ server: 'mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])' })).not.toContain('gmail-forged');
+    expect(codes({ extra: ['DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20230601; b=abc'] })).not.toContain('gmail-forged');
+    expect(codes({ from: 'someone@shop.example' })).not.toContain('gmail-forged');
+    expect(buildReport('From: Someone <someone@gmail.com>\r\nTo: me@mine.example').findings.map((finding) => finding.code)).not.toContain('gmail-forged');
+  });
+
+  it('flags a read receipt in a mass mailing only', () => {
+    const receipt = 'Disposition-Notification-To: someone@shop.example';
+    expect(codes({ extra: [receipt, 'List-Unsubscribe: <https://shop.example/u>'] })).toContain('bulk-read-receipt');
+    expect(codes({ extra: [receipt, 'Precedence: bulk'] })).toContain('bulk-read-receipt');
+    expect(codes({ extra: [receipt] })).not.toContain('bulk-read-receipt');
+    expect(codes({ extra: ['List-Unsubscribe: <https://shop.example/u>'] })).not.toContain('bulk-read-receipt');
+  });
+});

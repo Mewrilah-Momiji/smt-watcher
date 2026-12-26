@@ -439,5 +439,8 @@ export const lv: Messages = {
     'freemail-subdomain': { title: 'Izdomāta adrese bezmaksas e-pasta pakalpojumā', detail: (p) => `Sūtītāja adrese ir domēnā ${p.domain}. ${p.provider} nevienam nepiešķir adresi zem šāda apakšdomēna, tāpēc adrese ir izdomāta.` },
     'borrowed-logo': { title: 'Logotips no attēlu meklētāja', detail: (p) => `E-pasta attēls tiek ielādēts no ${p.host}, nevis no sūtītāja servera. Uzņēmumi neņem savu logotipu no attēlu meklētāja vai Wikimedia, atdarinātāji gan.` },
     'gmail-resent': { title: 'Gmail ziņojums, ko pārsūtījis svešs serveris', detail: (p) => `Gmail šo e-pastu vispirms piegādāja kādam citam. Pēc tam serveris ${p.host}, kas nepieder Google, to nosūtīja jums. Surogātpasta sūtītāji tā dara, lai paslēptos aiz īstā Gmail paraksta.` },
+    'gmail-forged': { title: 'Gmail adrese, bet nav sūtīts no Gmail', detail: (p) => `Sūtītājs rāda Gmail adresi, bet e-pastam nav Gmail paraksta un tas nāca no servera ${p.host}, kas nepieder Google. Adrese, visticamāk, ir viltota.` },
+    'app-sideload': { title: 'Lietotne no nezināma avota', detail: () => 'E-pastā aicināts instalēt lietotni ārpus oficiālā veikala un atļaut to ierīcē. Tā krāpnieki izplata ļaunprogrammatūru.' },
+    'bulk-read-receipt': { title: 'Lasīšanas apstiprinājums masveida e-pastā', detail: () => 'E-pasts nosūtīts masveidā un prasa lasīšanas apstiprinājumu. Tas atklāj sūtītājam, ka adrese tiek lietota. Vislabāk to noraidīt.' },
   },
 };

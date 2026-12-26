@@ -4,10 +4,15 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
-## 0.5.83 - 2026-12-27
+## 0.5.83 - 2026-12-26
 
 - The contact form keeps out more spam: each form works once, the browser solves a small puzzle in the background, and there are limits per day. The message stays in the form if sending fails.
 - The privacy policy describes the new checks.
+- New sign: the sender shows a Gmail address, but the email carries no Gmail signature and came from another server.
+- New sign: the email asks for an app from an unknown source to be installed and allowed.
+- New sign: a bulk email asks for a read receipt, which would tell the sender that the address is in use.
+- Google links with a hidden target count like short links, and "711オンライン" counts as an imitation of 7-Eleven.
+- Thunderbird 0.5.67 includes the same checks.
 
 ## 0.5.82 - 2026-12-26
 

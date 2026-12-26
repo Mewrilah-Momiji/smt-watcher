@@ -439,5 +439,8 @@ export const fr: Messages = {
     'freemail-subdomain': { title: 'Adresse inventée chez un service de messagerie gratuit', detail: (p) => `L’adresse de l’expéditeur est chez ${p.domain}. ${p.provider} ne donne à personne d’adresse sous un tel sous-domaine, l’adresse est donc inventée.` },
     'borrowed-logo': { title: 'Logo tiré d’une recherche d’images', detail: (p) => `Une image de l’e-mail est chargée depuis ${p.host}, et non depuis le serveur de l’expéditeur. Les entreprises ne prennent pas leur logo dans une recherche d’images ou sur Wikimedia, les imitateurs si.` },
     'gmail-resent': { title: 'Message Gmail renvoyé par un autre serveur', detail: (p) => `Gmail a d’abord remis cet e-mail à quelqu’un d’autre. Le serveur ${p.host}, qui n’appartient pas à Google, vous l’a ensuite envoyé. Les spammeurs font cela pour se cacher derrière la vraie signature de Gmail.` },
+    'gmail-forged': { title: 'Adresse Gmail, mais pas envoyé par Gmail', detail: (p) => `L’expéditeur affiche une adresse Gmail, mais l’e-mail ne porte pas la signature de Gmail et vient du serveur ${p.host}, qui n’appartient pas à Google. L’adresse est probablement falsifiée.` },
+    'app-sideload': { title: 'Application de source inconnue', detail: () => 'L’e-mail demande d’installer une application hors de la boutique officielle et de l’autoriser sur l’appareil. Les escrocs diffusent ainsi des logiciels malveillants.' },
+    'bulk-read-receipt': { title: 'Accusé de lecture dans un envoi en masse', detail: () => 'L’e-mail a été envoyé en masse et demande un accusé de lecture. Celui-ci révèle à l’expéditeur que l’adresse est utilisée. Mieux vaut refuser.' },
   },
 };

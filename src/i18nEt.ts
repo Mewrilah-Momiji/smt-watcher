@@ -439,5 +439,8 @@ export const et: Messages = {
     'freemail-subdomain': { title: 'Väljamõeldud aadress tasuta e-postiteenuses', detail: (p) => `Saatja aadress on domeenis ${p.domain}. ${p.provider} ei anna kellelegi sellise alamdomeeni all aadressi, seega on aadress välja mõeldud.` },
     'borrowed-logo': { title: 'Logo pildiotsingust', detail: (p) => `E-kirja pilt laaditakse aadressilt ${p.host}, mitte saatja serverist. Ettevõtted ei võta oma logo pildiotsingust ega Wikimediast, jäljendajad võtavad.` },
     'gmail-resent': { title: 'Gmaili kiri, mille saatis edasi võõras server', detail: (p) => `Gmail toimetas selle e-kirja esmalt kellelegi teisele. Seejärel saatis server ${p.host}, mis ei kuulu Google’ile, selle teile. Rämpspostitajad teevad nii, et peituda Gmaili ehtsa allkirja taha.` },
+    'gmail-forged': { title: 'Gmaili aadress, kuid mitte Gmailist saadetud', detail: (p) => `Saatja näitab Gmaili aadressi, kuid e-kirjal pole Gmaili allkirja ja see tuli serverist ${p.host}, mis ei kuulu Google’ile. Aadress on tõenäoliselt võltsitud.` },
+    'app-sideload': { title: 'Rakendus tundmatust allikast', detail: () => 'E-kiri kutsub paigaldama rakendust väljastpoolt ametlikku rakendusepoodi ja lubama seda seadmes. Nii levitavad petturid pahavara.' },
+    'bulk-read-receipt': { title: 'Lugemiskinnitus masskirjas', detail: () => 'E-kiri saadeti masskirjana ja palub lugemiskinnitust. See näitab saatjale, et aadress on kasutusel. Kõige parem on keelduda.' },
   },
 };

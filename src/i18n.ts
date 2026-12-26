@@ -474,6 +474,9 @@ const en = {
     'freemail-subdomain': { title: 'Invented address at a free mail service', detail: (p) => `The sender address is at ${p.domain}. ${p.provider} gives no one an address under such a subdomain, so the address is made up.` },
     'borrowed-logo': { title: 'Logo from an image search', detail: (p) => `An image in the email is loaded from ${p.host}, not from the sender’s own server. Companies do not take their logo from an image search or Wikimedia, imitators do.` },
     'gmail-resent': { title: 'Gmail message resent by another server', detail: (p) => `Gmail first delivered this email to someone else. The server ${p.host}, which does not belong to Google, then sent it on to you. Spammers do this so that the genuine Gmail signature hides them.` },
+    'gmail-forged': { title: 'Gmail address, but not sent by Gmail', detail: (p) => `The sender shows a Gmail address, but the email carries no Gmail signature and came from the server ${p.host}, which does not belong to Google. The address is probably forged.` },
+    'app-sideload': { title: 'App from an unknown source', detail: () => 'The email asks for an app to be installed outside the official app store, and for the device to allow it. Scams spread malware this way.' },
+    'bulk-read-receipt': { title: 'Read receipt in a bulk email', detail: () => 'The email was sent as a bulk email and asks for a read receipt. A receipt tells the sender that the address is in use. It is best to decline.' },
   } satisfies Record<FindingCode, FindingText> as Record<FindingCode, FindingText>,
 };
 
@@ -915,7 +918,10 @@ const de: typeof en = {
     'relayed-other-sender': { title: 'Zuerst von einer anderen Adresse geschrieben', detail: (p) => `Gmail hat vermerkt, dass die E-Mail zuerst von ${p.address} geschrieben wurde, nicht von der angezeigten Absenderadresse. Spammer verschicken über fremde Gmail-Konten und zeigen einen anderen Absender.` },
     'freemail-subdomain': { title: 'Erfundene Adresse bei einem Freemail-Dienst', detail: (p) => `Die Absenderadresse liegt bei ${p.domain}. ${p.provider} vergibt niemandem eine Adresse unter einer solchen Unterdomain, die Adresse ist also erfunden.` },
     'borrowed-logo': { title: 'Logo aus einer Bildersuche', detail: (p) => `Ein Bild in der E-Mail wird von ${p.host} geladen, nicht vom Server des Absenders. Firmen holen ihr Logo nicht aus einer Bildersuche oder von Wikimedia, Nachahmer schon.` },
-    'gmail-resent': { title: 'Gmail-Nachricht von fremdem Server weitergeschickt', detail: (p) => `Gmail hat diese E-Mail zuerst jemand anderem zugestellt. Danach hat der Server ${p.host}, der nicht zu Google gehört, sie an Sie weitergeschickt. Spammer tun das, um sich hinter der echten Gmail-Signatur zu verstecken.` },
+    'gmail-resent': { title: 'Gmail-Nachricht von fremdem Server weitergeschickt', detail: (p) => `Gmail hat diese E-Mail zuerst jemand anderem zugestellt. Danach hat der Server ${p.host}, der nicht zu Google gehört, sie an dich weitergeschickt. Spammer tun das, um sich hinter der echten Gmail-Signatur zu verstecken.` },
+    'gmail-forged': { title: 'Gmail-Adresse, aber nicht von Gmail verschickt', detail: (p) => `Der Absender zeigt eine Gmail-Adresse. Die E-Mail trägt aber keine Gmail-Signatur und kam vom Server ${p.host}, der nicht zu Google gehört. Die Adresse ist wahrscheinlich gefälscht.` },
+    'app-sideload': { title: 'App aus unbekannter Quelle', detail: () => 'Die E-Mail fordert dazu auf, eine App am offiziellen App-Store vorbei zu installieren und das auf dem Gerät zu erlauben. So verbreiten Betrüger Schadsoftware.' },
+    'bulk-read-receipt': { title: 'Lesebestätigung in einer Massenmail', detail: () => 'Die E-Mail wurde als Massenmail verschickt und fordert eine Lesebestätigung an. Eine Bestätigung verrät dem Absender, dass die Adresse genutzt wird. Am besten ablehnen.' },
   },
 };
 

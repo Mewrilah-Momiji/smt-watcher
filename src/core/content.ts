@@ -38,10 +38,15 @@ export interface MailLink {
   redirectHost?: string;
   /** Set when a link to unsubscribe leads to plain file storage. */
   storedUnsubscribe?: true;
+  /** Set for Google's own redirect, which names its target only in code. */
+  googleRedirect?: true;
 }
 
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google'];
 // abre.ai and share.google were added on 2026-12-15: 13 private spam emails, none of 1872 legitimate ones.
+
+/** Google's redirect with a coded target hides where a link leads, like a short link. Added on 2026-12-26: none of 4404 legitimate public emails. */
+const GOOGLE_REDIRECT = /^(?:https?:)?\/\/(?:www\.)?google\.[a-z.]{2,6}\/goto\?(?:[^#]*&)?url=(?!https?(?::|%3a))/i;
 
 /** Free hosting that lets anyone publish a page under a well-known domain. */
 // The hosts after r2.dev carried 60 of 481 phishing emails in the public Nazario corpus of 2025 and none of the owner's emails, measured on 2026-11-04.
@@ -142,6 +147,10 @@ const FILLER_SPACER_PATTERN = /(?:padding|margin)-top\s*:\s*\d{4,}px/i;
 const LIQUIDATION_PATTERN = /insolvenz(?:verfahren|verwertung|verkauf|ware)|verwertungsverfahren|\bstarug\b|betriebsaufl[öo]sung|bestand eines betriebs|aus einem laufenden verfahren|zur ver[äa]u[ßs]erung freigegeben|finanzierungsr[üu]ckl[äa]ufer|l[öo]sen unser (?:depot|lager)/i;
 // Measured on 2026-11-06 on the private test set: 1 of 239 spam emails, none of 1872 legitimate ones.
 const CRYPTO_RECOVERY_PATTERN = /(r[üu]ckgewinnung|wiederherstellung|recover(?:y|ing)?)\b[^.]{0,80}(krypto|crypto|forex|investition|investment)|(krypto|crypto|forex)[^.]{0,80}(r[üu]ckgewinnung|recover)/i;
+// An app from outside the store, with the request to allow it: how banking malware for Android spreads. Warnings against it use
+// the same words, so a word such as "never" shortly before rules it out. Added on 2026-12-26: none of 4404 legitimate public emails.
+const SIDELOAD_PATTERN = /(?:不明なアプリ|提供元不明)[^。\n]{0,30}(?:許可|有効|オン)(?!しない|せず)|(?:erlauben?|zulassen|aktivieren?|installieren) sie[^.!?\n]{0,60}(?:unbekannte[nr]? (?:quellen?|apps?|herkunft))|unbekannte[nr]? (?:quellen?|apps?|herkunft)[“"”']?[^.!?\n]{0,40}(?:zulassen|erlauben|aktivieren)|(?:allow|enable|turn on|activate)[^.!?\n]{0,60}(?:unknown (?:sources?|apps?))/i;
+const SIDELOAD_WARNING = /\b(?:never|not|don['’]t|avoid|nie|niemals|nicht|keine?n?|ohne)\b|しないで|ご注意|危険/i;
 // Sextortion: a Bitcoin wallet together with at least two kinds of threat. Measured on 2026-11-08: 1 of 244 private spam emails,
 // 1 in Nazario 2025, 2 in Untroubled 2026-09, none of 1872 legitimate emails or 5149 Apache list emails.
 const EXTORTION_PAYMENT_PATTERN = /\b(bitcoin|btc)\b/i;
@@ -215,6 +224,7 @@ function linkOf(url: string, visibleText: string | null): MailLink | null {
     visibleText,
     ...(isPagePath(url) ? { page: true as const } : {}),
     ...(redirectHost ? { redirectHost } : {}),
+    ...(GOOGLE_REDIRECT.test(url) ? { googleRedirect: true as const } : {}),
     ...(isStoredUnsubscribe(url, host, visibleText) ? { storedUnsubscribe: true as const } : {}),
   };
 }
@@ -355,7 +365,7 @@ const ING_DOMAIN_PATTERN = /^ing(?:-diba)?\./;
 
 function mentionsBrand(displayName: string, brand: string): boolean {
   // Word boundaries do not exist in Japanese text.
-  if (/^[^\x00-\x7F]+$/.test(brand)) return displayName.includes(brand);
+  if (/^[^\x00-\x7F]+$|[\u3040-\u30ff\u4e00-\u9fff]/.test(brand)) return displayName.toLowerCase().includes(brand);
   return new RegExp(`(^|[^\\p{L}\\p{N}])${lookalikePattern(brand)}($|[^\\p{L}\\p{N}])`, 'iu').test(displayName);
 }
 
@@ -703,6 +713,13 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
       severity: 'warning',
     });
   }
+  const sideload = links.length > 0 ? SIDELOAD_PATTERN.exec(words) : null;
+  if (sideload && !SIDELOAD_WARNING.test(words.slice(Math.max(0, sideload.index - 60), sideload.index + sideload[0].length + 30))) {
+    findings.push({
+      code: 'app-sideload',
+      severity: 'warning',
+    });
+  }
   if (
     EXTORTION_PAYMENT_PATTERN.test(words) &&
     EXTORTION_WALLET_PATTERN.test(words) &&
@@ -773,7 +790,7 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
     });
   }
 
-  const shortener = links.find((link) => matchesHost(link.host, SHORTENERS));
+  const shortener = links.find((link) => matchesHost(link.host, SHORTENERS) || link.googleRedirect);
   if (shortener) {
     findings.push({
       code: 'link-shortener',

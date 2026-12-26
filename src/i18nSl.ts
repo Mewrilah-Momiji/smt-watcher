@@ -439,5 +439,8 @@ export const sl: Messages = {
     'freemail-subdomain': { title: 'Izmišljen naslov pri brezplačni e-poštni storitvi', detail: (p) => `Naslov pošiljatelja je na ${p.domain}. ${p.provider} nikomur ne dodeli naslova pod takšno poddomeno, zato je naslov izmišljen.` },
     'borrowed-logo': { title: 'Logotip iz iskalnika slik', detail: (p) => `Slika v e-sporočilu se naloži z ${p.host}, ne s pošiljateljevega strežnika. Podjetja svojega logotipa ne jemljejo iz iskalnika slik ali z Wikimedie, posnemovalci pa.` },
     'gmail-resent': { title: 'Sporočilo Gmail, ki ga je posredoval tuj strežnik', detail: (p) => `Gmail je to e-sporočilo najprej dostavil nekomu drugemu. Nato ga je strežnik ${p.host}, ki ne pripada Googlu, poslal vam. Pošiljatelji neželene pošte to počnejo, da se skrijejo za pristnim podpisom Gmaila.` },
+    'gmail-forged': { title: 'Naslov Gmail, vendar ni poslano iz Gmaila', detail: (p) => `Pošiljatelj prikazuje naslov Gmail, vendar e-sporočilo nima podpisa Gmaila in je prišlo s strežnika ${p.host}, ki ne pripada Googlu. Naslov je verjetno ponarejen.` },
+    'app-sideload': { title: 'Aplikacija iz neznanega vira', detail: () => 'E-sporočilo poziva k namestitvi aplikacije zunaj uradne trgovine in k dovoljenju za to v napravi. Goljufi tako širijo zlonamerno programsko opremo.' },
+    'bulk-read-receipt': { title: 'Potrdilo o branju v množičnem e-sporočilu', detail: () => 'E-sporočilo je bilo poslano množično in zahteva potrdilo o branju. To pošiljatelju razkrije, da je naslov v uporabi. Najbolje ga je zavrniti.' },
   },
 };

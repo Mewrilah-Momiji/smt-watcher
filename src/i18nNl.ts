@@ -439,5 +439,8 @@ export const nl: Messages = {
     'freemail-subdomain': { title: 'Verzonnen adres bij een gratis maildienst', detail: (p) => `Het afzenderadres is van ${p.domain}. ${p.provider} geeft niemand een adres onder zo’n subdomein, dus het adres is verzonnen.` },
     'borrowed-logo': { title: 'Logo uit een zoekmachine voor afbeeldingen', detail: (p) => `Een afbeelding in de e-mail wordt geladen van ${p.host}, niet van de server van de afzender. Bedrijven halen hun logo niet uit een zoekmachine voor afbeeldingen of van Wikimedia, nabootsers wel.` },
     'gmail-resent': { title: 'Gmail-bericht doorgestuurd door een vreemde server', detail: (p) => `Gmail heeft deze e-mail eerst bij iemand anders bezorgd. Daarna stuurde de server ${p.host}, die niet van Google is, hem naar u door. Spammers doen dit om zich achter de echte Gmail-handtekening te verschuilen.` },
+    'gmail-forged': { title: 'Gmail-adres, maar niet door Gmail verstuurd', detail: (p) => `De afzender toont een Gmail-adres, maar de e-mail heeft geen Gmail-handtekening en kwam van de server ${p.host}, die niet van Google is. Het adres is waarschijnlijk vervalst.` },
+    'app-sideload': { title: 'App uit een onbekende bron', detail: () => 'De e-mail vraagt om een app buiten de officiële appwinkel om te installeren en dat op het apparaat toe te staan. Zo verspreiden oplichters malware.' },
+    'bulk-read-receipt': { title: 'Leesbevestiging in een bulkmail', detail: () => 'De e-mail is als bulkmail verstuurd en vraagt om een leesbevestiging. Die verraadt de afzender dat het adres in gebruik is. Weigeren is het beste.' },
   },
 };

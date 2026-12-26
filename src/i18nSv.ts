@@ -439,5 +439,8 @@ export const sv: Messages = {
     'freemail-subdomain': { title: 'Påhittad adress hos en gratis e-posttjänst', detail: (p) => `Avsändaradressen finns på ${p.domain}. ${p.provider} ger ingen en adress under en sådan underdomän, så adressen är påhittad.` },
     'borrowed-logo': { title: 'Logotyp från en bildsökning', detail: (p) => `En bild i mejlet laddas från ${p.host}, inte från avsändarens egen server. Företag hämtar inte sin logotyp från en bildsökning eller Wikimedia, det gör efterapare.` },
     'gmail-resent': { title: 'Gmail-meddelande vidaresänt av en främmande server', detail: (p) => `Gmail levererade först mejlet till någon annan. Därefter skickade servern ${p.host}, som inte tillhör Google, det vidare till dig. Spammare gör så för att gömma sig bakom den äkta Gmail-signaturen.` },
+    'gmail-forged': { title: 'Gmail-adress, men inte skickat av Gmail', detail: (p) => `Avsändaren visar en Gmail-adress, men mejlet saknar Gmails signatur och kom från servern ${p.host}, som inte tillhör Google. Adressen är troligen förfalskad.` },
+    'app-sideload': { title: 'App från en okänd källa', detail: () => 'Mejlet uppmanar till att installera en app utanför den officiella appbutiken och tillåta det på enheten. Så sprider bedragare skadlig kod.' },
+    'bulk-read-receipt': { title: 'Läskvitto i ett massutskick', detail: () => 'Mejlet skickades som massutskick och ber om ett läskvitto. Det avslöjar för avsändaren att adressen används. Det är bäst att avböja.' },
   },
 };

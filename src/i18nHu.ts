@@ -439,5 +439,8 @@ export const hu: Messages = {
     'freemail-subdomain': { title: 'Kitalált cím egy ingyenes levelezőszolgáltatásnál', detail: (p) => `A feladó címe a(z) ${p.domain} alatt van. A(z) ${p.provider} senkinek sem ad címet ilyen aldomain alatt, így a cím kitalált.` },
     'borrowed-logo': { title: 'Képkeresőből vett logó', detail: (p) => `Az e-mail egyik képe innen töltődik be: ${p.host}, nem a feladó szerveréről. A cégek nem képkeresőből vagy a Wikimediáról veszik a logójukat, az utánzók igen.` },
     'gmail-resent': { title: 'Idegen szerver által továbbküldött Gmail-üzenet', detail: (p) => `A Gmail ezt az e-mailt először valaki másnak kézbesítette. Ezután egy nem a Google-hoz tartozó szerver (${p.host}) küldte tovább Önnek. A spammerek azért teszik ezt, hogy a valódi Gmail-aláírás mögé rejtőzzenek.` },
+    'gmail-forged': { title: 'Gmail-cím, de nem a Gmail küldte', detail: (p) => `A feladó Gmail-címet mutat, de az e-mailen nincs Gmail-aláírás, és egy nem a Google-hoz tartozó szerverről (${p.host}) érkezett. A cím valószínűleg hamis.` },
+    'app-sideload': { title: 'Ismeretlen forrásból származó alkalmazás', detail: () => 'Az e-mail arra kér, hogy egy alkalmazást a hivatalos áruházon kívülről telepítsenek, és ezt az eszközön engedélyezzék. A csalók így terjesztenek kártevőket.' },
+    'bulk-read-receipt': { title: 'Olvasási visszaigazolás tömeges e-mailben', detail: () => 'Az e-mailt tömegesen küldték, és olvasási visszaigazolást kér. Ez elárulja a feladónak, hogy a cím használatban van. A legjobb elutasítani.' },
   },
 };

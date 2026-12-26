@@ -439,5 +439,8 @@ export const it: Messages = {
     'freemail-subdomain': { title: 'Indirizzo inventato presso un servizio di posta gratuito', detail: (p) => `L’indirizzo del mittente è presso ${p.domain}. ${p.provider} non assegna a nessuno indirizzi sotto un sottodominio simile, quindi l’indirizzo è inventato.` },
     'borrowed-logo': { title: 'Logo preso da una ricerca di immagini', detail: (p) => `Un’immagine dell’e-mail viene caricata da ${p.host}, non dal server del mittente. Le aziende non prendono il proprio logo da una ricerca di immagini o da Wikimedia, gli imitatori sì.` },
     'gmail-resent': { title: 'Messaggio Gmail rispedito da un altro server', detail: (p) => `Gmail ha consegnato questa e-mail prima a qualcun altro. Poi il server ${p.host}, che non appartiene a Google, l’ha inviata a Lei. Gli spammer lo fanno per nascondersi dietro la firma autentica di Gmail.` },
+    'gmail-forged': { title: 'Indirizzo Gmail, ma non inviata da Gmail', detail: (p) => `Il mittente mostra un indirizzo Gmail, ma l’e-mail non ha la firma di Gmail ed è arrivata dal server ${p.host}, che non appartiene a Google. L’indirizzo è probabilmente falsificato.` },
+    'app-sideload': { title: 'App da una fonte sconosciuta', detail: () => 'L’e-mail chiede di installare un’app al di fuori dello store ufficiale e di consentirlo sul dispositivo. I truffatori diffondono così software dannoso.' },
+    'bulk-read-receipt': { title: 'Conferma di lettura in un’e-mail di massa', detail: () => 'L’e-mail è stata inviata in massa e chiede una conferma di lettura. Questa rivela al mittente che l’indirizzo è in uso. È meglio rifiutare.' },
   },
 };

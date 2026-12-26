@@ -439,5 +439,8 @@ export const fi: Messages = {
     'freemail-subdomain': { title: 'Keksitty osoite ilmaisessa sähköpostipalvelussa', detail: (p) => `Lähettäjän osoite on verkkotunnuksessa ${p.domain}. ${p.provider} ei anna kenellekään osoitetta tällaisen aliverkkotunnuksen alle, joten osoite on keksitty.` },
     'borrowed-logo': { title: 'Logo kuvahausta', detail: (p) => `Sähköpostin kuva ladataan osoitteesta ${p.host} eikä lähettäjän omalta palvelimelta. Yritykset eivät hae logoaan kuvahausta tai Wikimediasta, jäljittelijät hakevat.` },
     'gmail-resent': { title: 'Vieraan palvelimen edelleen lähettämä Gmail-viesti', detail: (p) => `Gmail toimitti tämän sähköpostin ensin jollekulle toiselle. Sen jälkeen palvelin ${p.host}, joka ei kuulu Googlelle, lähetti sen sinulle. Roskapostittajat tekevät näin piiloutuakseen aidon Gmail-allekirjoituksen taakse.` },
+    'gmail-forged': { title: 'Gmail-osoite, mutta ei Gmailin lähettämä', detail: (p) => `Lähettäjä näyttää Gmail-osoitteen, mutta viestissä ei ole Gmailin allekirjoitusta ja se tuli palvelimelta ${p.host}, joka ei kuulu Googlelle. Osoite on todennäköisesti väärennetty.` },
+    'app-sideload': { title: 'Sovellus tuntemattomasta lähteestä', detail: () => 'Viestissä pyydetään asentamaan sovellus virallisen sovelluskaupan ulkopuolelta ja sallimaan se laitteessa. Näin huijarit levittävät haittaohjelmia.' },
+    'bulk-read-receipt': { title: 'Lukukuittaus joukkoviestissä', detail: () => 'Viesti lähetettiin joukkoviestinä, ja siinä pyydetään lukukuittausta. Kuittaus paljastaa lähettäjälle, että osoite on käytössä. Se kannattaa hylätä.' },
   },
 };

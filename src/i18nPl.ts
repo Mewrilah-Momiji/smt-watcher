@@ -439,5 +439,8 @@ export const pl: Messages = {
     'freemail-subdomain': { title: 'Zmyślony adres w darmowej usłudze poczty', detail: (p) => `Adres nadawcy jest w domenie ${p.domain}. ${p.provider} nie daje nikomu adresów w takiej subdomenie, więc adres jest zmyślony.` },
     'borrowed-logo': { title: 'Logo z wyszukiwarki obrazów', detail: (p) => `Obraz w e-mailu jest wczytywany z ${p.host}, a nie z serwera nadawcy. Firmy nie biorą swojego logo z wyszukiwarki obrazów ani z Wikimedia, a naśladowcy tak.` },
     'gmail-resent': { title: 'Wiadomość z Gmaila przesłana dalej przez obcy serwer', detail: (p) => `Gmail najpierw dostarczył ten e-mail komuś innemu. Następnie serwer ${p.host}, który nie należy do Google, wysłał go do Ciebie. Spamerzy robią to, aby ukryć się za prawdziwym podpisem Gmaila.` },
+    'gmail-forged': { title: 'Adres Gmail, ale nie wysłano z Gmaila', detail: (p) => `Nadawca pokazuje adres Gmail, ale e-mail nie ma podpisu Gmaila i przyszedł z serwera ${p.host}, który nie należy do Google. Adres jest prawdopodobnie sfałszowany.` },
+    'app-sideload': { title: 'Aplikacja z nieznanego źródła', detail: () => 'E-mail zachęca do zainstalowania aplikacji spoza oficjalnego sklepu i zezwolenia na to w urządzeniu. W ten sposób oszuści rozprowadzają złośliwe oprogramowanie.' },
+    'bulk-read-receipt': { title: 'Potwierdzenie przeczytania w masowym e-mailu', detail: () => 'E-mail wysłano masowo i zawiera on prośbę o potwierdzenie przeczytania. Potwierdzenie zdradza nadawcy, że adres jest używany. Najlepiej odmówić.' },
   },
 };

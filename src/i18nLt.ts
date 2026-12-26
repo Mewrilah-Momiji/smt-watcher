@@ -439,5 +439,8 @@ export const lt: Messages = {
     'freemail-subdomain': { title: 'Išgalvotas adresas nemokamoje el. pašto tarnyboje', detail: (p) => `Siuntėjo adresas yra ${p.domain}. ${p.provider} niekam nesuteikia adresų tokiame subdomene, todėl adresas išgalvotas.` },
     'borrowed-logo': { title: 'Logotipas iš vaizdų paieškos', detail: (p) => `Laiško paveikslėlis įkeliamas iš ${p.host}, o ne iš siuntėjo serverio. Įmonės neima savo logotipo iš vaizdų paieškos ar „Wikimedia“, o mėgdžiotojai ima.` },
     'gmail-resent': { title: '„Gmail“ laiškas, persiųstas svetimo serverio', detail: (p) => `„Gmail“ šį laišką pirmiausia pristatė kažkam kitam. Tada serveris ${p.host}, kuris nepriklauso „Google“, išsiuntė jį jums. Šlamšto siuntėjai taip daro, kad pasislėptų už tikro „Gmail“ parašo.` },
+    'gmail-forged': { title: '„Gmail“ adresas, bet siųsta ne iš „Gmail“', detail: (p) => `Siuntėjas rodo „Gmail“ adresą, bet laiškas neturi „Gmail“ parašo ir atėjo iš serverio ${p.host}, kuris nepriklauso „Google“. Adresas tikriausiai suklastotas.` },
+    'app-sideload': { title: 'Programėlė iš nežinomo šaltinio', detail: () => 'Laiške raginama įdiegti programėlę ne iš oficialios parduotuvės ir leisti tai įrenginyje. Taip sukčiai platina kenkėjiškas programas.' },
+    'bulk-read-receipt': { title: 'Perskaitymo patvirtinimas masiniame laiške', detail: () => 'Laiškas išsiųstas masiškai ir prašo perskaitymo patvirtinimo. Jis parodo siuntėjui, kad adresas naudojamas. Geriausia atmesti.' },
   },
 };

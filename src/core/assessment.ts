@@ -68,6 +68,9 @@ const WEIGHTS: Record<FindingCode, number> = {
   // 1872 legitimate emails.
   'borrowed-logo': 2,
   'gmail-resent': 2,
+  'gmail-forged': 2,
+  'app-sideload': 3,
+  'bulk-read-receipt': 2,
   'crypto-recovery': 2,
   // Measured on 2026-11-08: 1 of 244 private spam emails and 3 in the public spam and phishing collections, none of 1872 legitimate emails or 5149 Apache list emails.
   'extortion-threat': 3,
@@ -107,7 +110,7 @@ const WEIGHTS: Record<FindingCode, number> = {
   'message-id-missing': 0,
 };
 
-const PHISHING_CODES = new Set<FindingCode>(['external-brand-action', 'vehicle-catalogue', 'brand-impersonation', 'display-name-spoof', 'credential-request', 'risky-attachment', 'link-ip-host', 'hidden-characters', 'mixed-script-words', 'styled-letters', 'windfall-promise', 'liquidation-offer', 'crypto-recovery', 'gift-shipping-fee', 'extortion-threat', 'brand-domain-unverified']);
+const PHISHING_CODES = new Set<FindingCode>(['external-brand-action', 'vehicle-catalogue', 'brand-impersonation', 'display-name-spoof', 'credential-request', 'risky-attachment', 'link-ip-host', 'hidden-characters', 'mixed-script-words', 'styled-letters', 'windfall-promise', 'app-sideload', 'liquidation-offer', 'crypto-recovery', 'gift-shipping-fee', 'extortion-threat', 'brand-domain-unverified']);
 
 const MANY_SIGNS_SCORE = 3;
 

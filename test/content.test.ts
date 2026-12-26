@@ -532,6 +532,23 @@ describe('patterns found in real spam', () => {
     expect(result(`${shop}<a href="https://shop.example/unsubscribe">Abmelden</a>`).level).toBe('no-signs');
   });
 
+  it('treats a coded Google redirect like a short link', () => {
+    expect(codes({ bodyText: 'https://www.google.com/goto?url=CAESUQHEIkXXCJkccq31' })).toEqual(['link-shortener']);
+    expect(codes({ bodyText: 'https://www.google.com/search?q=goto' })).toEqual([]);
+    expect(codes({ bodyText: 'https://google.example/goto?url=CAES' })).toEqual([]);
+  });
+
+  it('reports a request to allow an app from an unknown source, but not a warning against it', () => {
+    const link = ' https://shop.example/app';
+    expect(codes({ bodyText: `Bitte Installation aus „unbekannten Quellen“ zulassen.${link}` })).toEqual(['app-sideload']);
+    expect(codes({ bodyText: `Allow installs from unknown sources, then open the file.${link}` })).toEqual(['app-sideload']);
+    expect(codes({ bodyText: `Never allow apps from unknown sources.${link}` })).toEqual([]);
+    expect(codes({ bodyText: `Installieren Sie keine Apps aus unbekannten Quellen und lassen Sie dies nicht zu.${link}` })).toEqual([]);
+    expect(codes({ bodyText: `画面の案内に従って「不明なアプリのインストール」を許可し、インストールを完了してください。${link}` })).toContain('app-sideload');
+    expect(codes({ bodyText: `「不明なアプリのインストール」を許可しないでください。${link}` })).not.toContain('app-sideload');
+    expect(codes({}, '711オンラインストア', 'shop.example')).toEqual(['brand-impersonation']);
+  });
+
   it('reports text mostly in another script', () => {
     expect(codes({ bodyText: 'お支払い情報の確認が取れません Apple' })).toEqual(['foreign-script']);
     expect(codes({ bodyText: 'Ein deutscher Text mit einem Wort: 東京' })).toEqual([]);

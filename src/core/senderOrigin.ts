@@ -1,4 +1,5 @@
 import { baseDomain, type Finding } from './findings';
+import type { AuthResult } from './auth';
 import type { Header, ReceivedHop } from './headers';
 
 export interface SenderOrigin {
@@ -46,6 +47,21 @@ export function findResentGmail(hops: ReceivedHop[], from: string | null, return
   if (hops.at(-1)?.by && GOOGLE_HOST.test(hops.at(-1)!.by!)) return [];
   if (origin.reverseName && GOOGLE_HOST.test(origin.reverseName)) return [];
   return [{ code: 'gmail-resent', severity: 'warning', params: { host: origin.reverseName ?? origin.claimedName ?? origin.ip } }];
+}
+
+/**
+ * A Gmail address on an email that another server handed over without any Gmail signature. Google signs every Gmail
+ * email, and the signature stays when a mailbox forwards it. Entries of older servers do not count, as they can be forged.
+ * Added on 2026-12-26 after a fake courier email: 1 of 741 private spam emails, none of 75 Gmail emails among 4404 legitimate
+ * public ones. The 1872 private legitimate emails hold no Gmail sender, so they say nothing here. Keep the weight below 3.
+ */
+export function findForgedGmail(headers: Header[], hops: ReceivedHop[], from: string | null, dkim: AuthResult | null): Finding[] {
+  if (!from || !/@(?:gmail|googlemail)\.com$/i.test(from)) return [];
+  const origin = findSenderOrigin(hops);
+  if (!origin || (origin.reverseName && GOOGLE_HOST.test(origin.reverseName))) return [];
+  if (dkim?.result === 'pass' && !dkim.forgeable && dkim.domain && GOOGLE_HOST.test(dkim.domain)) return [];
+  if (headers.some((header) => /^(?:x-google-)?dkim-signature$/i.test(header.name) && /\bd=(?:gmail|googlemail|[\w.-]*\.?1e100|google)\.(?:com|net)\b/i.test(header.value))) return [];
+  return [{ code: 'gmail-forged', severity: 'warning', params: { host: origin.reverseName ?? origin.claimedName ?? origin.ip } }];
 }
 
 /**

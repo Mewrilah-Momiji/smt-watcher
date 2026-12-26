@@ -439,5 +439,8 @@ export const da: Messages = {
     'freemail-subdomain': { title: 'Opdigtet adresse hos en gratis maildienst', detail: (p) => `Afsenderadressen ligger på ${p.domain}. ${p.provider} giver ingen en adresse under et sådant underdomæne, så adressen er opdigtet.` },
     'borrowed-logo': { title: 'Logo fra en billedsøgning', detail: (p) => `Et billede i e-mailen hentes fra ${p.host}, ikke fra afsenderens egen server. Virksomheder henter ikke deres logo fra en billedsøgning eller Wikimedia, det gør efterlignere.` },
     'gmail-resent': { title: 'Gmail-besked videresendt af en fremmed server', detail: (p) => `Gmail leverede først denne e-mail til en anden. Derefter sendte serveren ${p.host}, som ikke tilhører Google, den videre til dig. Spammere gør det for at gemme sig bag den ægte Gmail-signatur.` },
+    'gmail-forged': { title: 'Gmail-adresse, men ikke sendt af Gmail', detail: (p) => `Afsenderen viser en Gmail-adresse, men e-mailen har ingen Gmail-signatur og kom fra serveren ${p.host}, som ikke tilhører Google. Adressen er sandsynligvis forfalsket.` },
+    'app-sideload': { title: 'App fra en ukendt kilde', detail: () => 'E-mailen opfordrer til at installere en app uden om den officielle appbutik og tillade det på enheden. Sådan spreder svindlere malware.' },
+    'bulk-read-receipt': { title: 'Læsekvittering i en masse-e-mail', detail: () => 'E-mailen er udsendt som masse-e-mail og beder om en læsekvittering. Den afslører for afsenderen, at adressen er i brug. Det er bedst at afvise.' },
   },
 };
