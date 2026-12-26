@@ -114,7 +114,7 @@ $headers = [
     'Reply-To' => $email,
     'MIME-Version' => '1.0',
     'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => 'base64',
+    'Content-Transfer-Encoding' => 'quoted-printable',
 ];
 // A translation error names the language and page, which the form takes from the page. Both are checked, as anyone can send them.
 $subject = 'SMT Watcher contact form';
@@ -126,6 +126,8 @@ if (field('topic') === 'translation') {
     $details = 'Language: ' . $lang . "\nPage: " . $page . "\n";
 }
 $body = 'Name: ' . ($name === '' ? '-' : $name) . "\nE-Mail: " . $email . "\n" . $details . "\n" . $message . "\n";
-$result = $guard->deliver(field('form'), $message, $suspicious, fn(): bool => mail($operator, ($suspicious ? '[Spam?] ' : '') . $subject,
-    chunk_split(base64_encode($body)), $headers, '-f' . $sender));
+// Spam filters take plain text in base64 for an attempt to hide it. The encoding keeps line breaks only as CRLF.
+$encoded = quoted_printable_encode(preg_replace('/\r\n|\r|\n/', "\r\n", $body));
+$result = $guard->deliver(field('form'), $email, $message, $suspicious, fn(): bool => mail($operator, ($suspicious ? '[Spam?] ' : '') . $subject,
+    $encoded, $headers, '-f' . $sender));
 finish($result === 'limit' ? 'busy' : $result);

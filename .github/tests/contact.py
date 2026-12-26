@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import hmac
 import json
+import quopri
 import shutil
 import sqlite3
 import subprocess
@@ -21,7 +22,11 @@ for extension in ("mbstring", "pdo_sqlite"):
 mock = """
 if (function_exists('mail')) exit(2);
 if (!function_exists('mail')) {
-    function mail($to, $subject, ...$args) { echo "MAIL " . $subject . " "; return true; }
+    function mail($to, $subject, $body, $headers, ...$args) {
+        file_put_contents('mail.json', json_encode([$body, $headers]));
+        echo "MAIL " . $subject . " ";
+        return true;
+    }
 }
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_SERVER['REMOTE_ADDR'] = '192.0.2.1';
@@ -79,6 +84,14 @@ with tempfile.TemporaryDirectory() as work:
     assert result == 'MAIL SMT Watcher contact form {"result":"sent"}', result
     assert "MAIL " in submit("Are SEO services relevant to this issue? See https://example.org/report.")
 
+    # The text arrives as it was written, in short lines and not in base64.
+    text = "Grüße = 100 %, Ελληνικά\r\n.\r\nFrom here on: " + "a long line " * 20 + "\nEnd"
+    assert "MAIL " in submit(text)
+    body, headers = json.loads((tmp / "mail.json").read_text(encoding="utf-8"))
+    assert headers["Content-Transfer-Encoding"] == "quoted-printable"
+    assert body.isascii() and "\n" not in body.replace("\r\n", "") and max(map(len, body.split("\r\n"))) <= 76, body
+    assert quopri.decodestring(body.encode()).decode().replace("\r\n", "\n").endswith("\n\n" + text.replace("\r\n", "\n") + "\n"), body
+
     # Bots
     assert submit("Hello there", website="x") == '{"result":"sent"}'
     assert submit("Hello there", form="") == '{"result":"failed"}'
@@ -90,7 +103,12 @@ with tempfile.TemporaryDirectory() as work:
     assert "MAIL [Spam?] " in submit("Casino backlinks and guest posts, see https://a.example https://b.example https://c.example")
     assert "MAIL SMT Watcher translation error (bg) " in submit("Има грешка в текста на страницата", topic="translation", lang="bg")
 
-    # Each form works once, each text arrives once, and one sender gets three messages an hour.
+    # The same text from another address is another visitor.
+    assert "MAIL " in submit("Hello")
+    assert submit("Hello", fresh=False, email="TEST@example.org") == '{"result":"sent"}'
+    assert "MAIL " in submit("Hello", fresh=False, email="other@example.org")
+
+    # Each form works once, each text arrives once per address, and one sender gets three messages an hour.
     number = form()
     assert "MAIL " in submit("The first message", form=number)
     assert submit("Another message", fresh=False, form=number) == '{"result":"expired"}'

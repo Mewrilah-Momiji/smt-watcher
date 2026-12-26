@@ -4,6 +4,12 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.84
+
+- Messages from the contact form are less likely to end up in the operator's spam folder.
+- Two people who send the same short text on the same day both get through. Only a repeat from the same email address is dropped.
+- The privacy policy says that the hash of the text includes the email address.
+
 ## 0.5.83 - 2026-12-26
 
 - The contact form keeps out more spam: each form works once, the browser solves a small puzzle in the background, and there are limits per day. The message stays in the form if sending fails.

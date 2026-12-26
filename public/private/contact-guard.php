@@ -12,8 +12,8 @@ use PDO;
  * This file stands alone, so that sites without this CMS use the same one (MuninKeep, SMT Watcher). Change it only in the
  * repository ravenomaly-cms and copy it. The site takes the fields, checks their format and writes the mail.
  *
- * What it keeps, for up to a day: keyed hashes of used forms, senders and texts. The key for senders and texts is random,
- * new every day and then deleted.
+ * What it keeps, for up to a day: keyed hashes of used forms, of connections, and of texts with their email address.
+ * The key for all but the forms is random, new every day and then deleted.
  */
 final class ContactGuard
 {
@@ -76,9 +76,10 @@ final class ContactGuard
      *
      * @param \Closure(): bool $mail
      */
-    public function deliver(string $form, string $message, bool $suspicious, \Closure $mail): string
+    public function deliver(string $form, string $email, string $message, bool $suspicious, \Closure $mail): string
     {
-        $text = $this->hash('text', preg_replace('/[\s\p{Cf}]+/u', '', mb_strtolower($message)), true);
+        // An email address has no line breaks, so the two cannot run into each other.
+        $text = $this->hash('text', mb_strtolower($email) . "\n" . preg_replace('/[\s\p{Cf}]+/u', '', mb_strtolower($message)), true);
         $form = $this->hash('used', substr($form, 0, 35));
         $sender = $this->sender();
         $all = $suspicious ? 'suspicious' : 'all';
@@ -87,7 +88,8 @@ final class ContactGuard
         $db->exec('BEGIN IMMEDIATE');
         try {
             $this->deleteOld();
-            // The same text again: a second click, or a bot. It has arrived once.
+            // The same text from the same address again: a second click, or a bot. It has arrived once.
+            // From another address it counts: two visitors may both just write "Hello".
             if ($this->seen($text, 86400) > 0) return $this->end('ROLLBACK', 'sent');
             if ($this->seen($form, 86400) > 0) return $this->end('ROLLBACK', 'expired');
             foreach ([[$sender, self::FROM_ONE], [$all, $suspicious ? self::SUSPICIOUS : self::FROM_ALL]] as [$what, [$hour, $day]]) {
