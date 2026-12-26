@@ -7,6 +7,7 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 ## 0.5.84
 
 - Messages from the contact form are less likely to end up in the operator's spam folder.
+- The contact form can send through a mail server with a login. If that server refuses a message, the form says so instead of "sent".
 - Two people who send the same short text on the same day both get through. Only a repeat from the same email address is dropped.
 - The privacy policy says that the hash of the text includes the email address.
 

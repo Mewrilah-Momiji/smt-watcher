@@ -88,6 +88,8 @@ jobs:
           DEPLOY_ENV: ${{ secrets.DEPLOY_ENV }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         # DEPLOY_ENV gives the server and its folders. Its SSH settings are left out, so that remote.mjs uses encrypted FTP.
         run: |
           for name in SITE_ENV DEPLOY_ENV FTP_USER FTP_PASSWORD; do
@@ -95,6 +97,10 @@ jobs:
           done
           umask 077
           printf '%s\n' "$SITE_ENV" | tr -d '\r' > .env.local
+          # Optional mail login of the contact form. Without it, the form uses PHP's mail().
+          for name in SMTP_USER SMTP_PASSWORD; do
+            [ -z "${!name}" ] || printf '%s=%s\n' "$name" "${!name}" >> .env.local
+          done
           settings=$(printf '%s\n' "$DEPLOY_ENV" | tr -d '\r')
           value() { sed -n "s/^$1=//p" <<< "$settings" | head -n 1; }
           host=$(value FTP_HOST)

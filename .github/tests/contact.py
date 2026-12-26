@@ -1,25 +1,30 @@
 """Run with python .github/tests/contact.py and PHP CLI with mbstring and SQLite."""
 from pathlib import Path
+import base64
 import hashlib
 import hmac
 import json
+import os
 import quopri
 import shutil
+import socketserver
 import sqlite3
+import ssl
 import subprocess
 import tempfile
+import threading
 import time
 
 root = Path(__file__).resolve().parents[2]
 # Without checkdnsrr, the check needs no network and skips the sender's domain.
 php = [shutil.which("php") or "php", "-d", "disable_functions=mail,checkdnsrr"]
 modules = subprocess.check_output(php + ["-m"], text=True)
-for extension in ("mbstring", "pdo_sqlite"):
+for extension in ("mbstring", "openssl", "pdo_sqlite"):
     if extension not in modules:
         php += ["-d", "extension_dir=" + str(Path(php[0]).parent / "ext"), "-d", "extension=" + extension]
 
 # Every request runs in a separate process because the handler exits after responding.
-mock = """
+mock = """<?php
 if (function_exists('mail')) exit(2);
 if (!function_exists('mail')) {
     function mail($to, $subject, $body, $headers, ...$args) {
@@ -39,10 +44,13 @@ with tempfile.TemporaryDirectory() as work:
     (tmp / "private").mkdir()
     shutil.copy(root / "public/contact.php", tmp)
     shutil.copy(root / "public/private/contact-guard.php", tmp / "private")
+    shutil.copy(root / "public/private/smtp.php", tmp / "private")
     (tmp / "private/contact.php").write_text("<?php return ['email'=>'owner@example.org'];")
+    # In a file, as php -r does not call the exception handler.
+    (tmp / "mock.php").write_text(mock)
 
     def post(**data):
-        return subprocess.check_output(php + ["-r", mock], cwd=work, input=json.dumps(data).encode()).decode()
+        return subprocess.check_output(php + ["mock.php"], cwd=work, input=json.dumps(data).encode()).decode()
 
     assert json.loads(post(want="form"))["bits"] == 15
     db = sqlite3.connect(tmp / "private/contact.sqlite", isolation_level=None)
@@ -116,6 +124,98 @@ with tempfile.TemporaryDirectory() as work:
     assert "MAIL " in submit("The second message", fresh=False)
     assert "MAIL " in submit("The third message", fresh=False)
     assert submit("The fourth message", fresh=False) == '{"result":"busy"}'
+
+    # With a login, the mail goes to the mail server, and its answer decides what the page says.
+    openssl = shutil.which("openssl")
+    if openssl is None:
+        print("No openssl for a test certificate, so the mail login is not tested.")
+    else:
+        cert, cert_key = tmp / "cert.pem", tmp / "key.pem"
+        subprocess.run([openssl, "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost",
+                        "-addext", "subjectAltName=DNS:localhost", "-keyout", cert_key, "-out", cert], check=True, capture_output=True)
+        password = "it's # a \\ secret"
+        login = base64.b64encode(f"\0m0\0{password}".encode()).decode()
+        refused = ""
+        commands, mails = [], []
+
+        class MailServer(socketserver.StreamRequestHandler):
+            def answer(self, text):
+                self.wfile.write(text.encode() + b"\r\n")
+
+            def handle(self):
+                self.answer("220-test\r\n220 ready")
+                while line := self.rfile.readline().decode().rstrip("\r\n"):
+                    commands.append(line)
+                    if refused and line.startswith(refused):
+                        self.answer("550 not wanted")
+                    elif line.startswith("EHLO"):
+                        self.answer("250-localhost\r\n250 AUTH PLAIN")
+                    elif line.startswith("AUTH"):
+                        self.answer("235 ok" if line == f"AUTH PLAIN {login}" else "535 wrong password")
+                    elif line == "DATA":
+                        self.answer("354 go on")
+                        lines = []
+                        while (part := self.rfile.readline()) != b".\r\n":
+                            lines.append(part[1:] if part.startswith(b".") else part)
+                        mails.append(b"".join(lines).decode("ascii"))
+                        self.answer("554 looks like spam" if refused == "mail" else "250 taken")
+                    elif line == "QUIT":
+                        return
+                    else:
+                        self.answer("250 ok")
+
+        class TlsServer(socketserver.ThreadingTCPServer):
+            daemon_threads = True
+
+            def get_request(self):
+                connection, address = super().get_request()
+                return tls.wrap_socket(connection, server_side=True), address
+
+            def handle_error(self, request, client_address):
+                pass
+
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.load_cert_chain(cert, cert_key)
+        trust = ["-d", f"openssl.cafile={cert}"]
+        with TlsServer(("127.0.0.1", 0), MailServer) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            port = server.server_address[1]
+
+            def configure(secret):
+                quoted = secret.replace("\\", "\\\\").replace("'", "\\'")
+                (tmp / "private/contact.php").write_text("<?php return ['email'=>'owner@example.org', 'mail_from'=>'noreply@example.org',"
+                    f"'smtp'=>['host'=>'localhost', 'port'=>{port}, 'user'=>'m0', 'password'=>'{quoted}']];")
+
+            configure(password)
+            assert submit("Without a trusted certificate") == '{"result":"failed"}' and not commands
+            php += trust
+            text = ".\n..two dots\nGrüße"
+            assert submit(text) == '{"result":"sent"}'
+            head, body = mails[-1].split("\r\n\r\n", 1)
+            assert "MAIL FROM:<noreply@example.org>" in commands and "RCPT TO:<owner@example.org>" in commands
+            for line in ("To: owner@example.org", "Subject: SMT Watcher contact form", "From: SMT Watcher <noreply@example.org>", "Reply-To: test@example.org"):
+                assert line in head.split("\r\n"), head
+            assert "\r\nDate: " in "\r\n" + head and "\r\nMessage-ID: <" in head
+            assert quopri.decodestring(body.encode()).decode().replace("\r\n", "\n").endswith("\n\n" + text + "\n"), body
+            # A refused message is not counted, so that the visitor can try again.
+            for refused in ("AUTH", "MAIL", "RCPT", "mail"):
+                assert submit("Please try again") == '{"result":"failed"}', refused
+                assert count() == 0
+            refused = ""
+
+            # The check before a deploy signs in and sends nothing.
+            def check_login(secret):
+                script = "import(process.argv[1]).then((m) => m.checkSmtpLogin(JSON.parse(process.argv[2]))).catch((e) => { console.log(e.message); process.exitCode = 1; })"
+                return subprocess.run(["node", "-e", script, (root / "scripts/smtp.mjs").as_uri(),
+                    json.dumps(dict(host="localhost", port=port, user="m0", password=secret))],
+                    env=os.environ | {"NODE_EXTRA_CA_CERTS": str(cert)}, capture_output=True, text=True)
+
+            before = len(mails)
+            good, bad = check_login(password), check_login("wrong")
+            assert good.returncode == 0, good
+            assert bad.returncode == 1 and "login refused with 535" in bad.stdout and "wrong" not in bad.stdout, bad
+            assert len(mails) == before
+            server.shutdown()
     db.close()
 
 print("Contact form passed with mail disabled.")

@@ -12,8 +12,9 @@ The workflow uploads over encrypted FTP (FTPS) and refuses unencrypted connectio
 | `FTP_PASSWORD` | Password of that FTP user |
 | `DEPLOY_ENV` | `FTP_DIR` and `PRIVATE_DIR` as in `.deploy.env`, and the server as `FTP_HOST` or `SSH_HOST`. Other lines are ignored |
 | `SITE_ENV` | `.env.local` |
+| `SMTP_USER`, `SMTP_PASSWORD` | Optional: login of the contact form's sender mailbox. Without them, the form uses PHP's `mail()` |
 
-The FTP user must see both folders under the paths in `DEPLOY_ENV`. Before every upload, the workflow signs in and checks that the live site and `private/` are there.
+The FTP user must see both folders under the paths in `DEPLOY_ENV`. Before every upload, the workflow signs in and checks that the live site and `private/` are there. If a mail login is set, it signs in there too, without sending a mail.
 
 ## On the phone
 

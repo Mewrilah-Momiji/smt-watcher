@@ -8,6 +8,7 @@ declare(strict_types=1);
 define('PRIVATE_DIR', is_file(__DIR__ . '/private-dir.php') ? require __DIR__ . '/private-dir.php' : __DIR__ . '/private');
 define('ADDRESS_FILE', PRIVATE_DIR . '/contact.php');
 require PRIVATE_DIR . '/contact-guard.php';
+require PRIVATE_DIR . '/smtp.php';
 const MAX_MESSAGE_LENGTH = 5000;
 
 function reply(array $answer): never
@@ -34,11 +35,16 @@ function field(string $name): string
     return is_string($value) ? trim($value) : '';
 }
 
-function configuredAddress(string $key): ?string
+function setting(string $key): mixed
 {
     static $config = null;
     $config ??= is_file(ADDRESS_FILE) ? require ADDRESS_FILE : [];
-    $address = is_array($config) ? ($config[$key] ?? null) : null;
+    return is_array($config) ? ($config[$key] ?? null) : null;
+}
+
+function configuredAddress(string $key): ?string
+{
+    $address = setting($key);
     return is_string($address) && filter_var($address, FILTER_VALIDATE_EMAIL) !== false ? $address : null;
 }
 
@@ -52,6 +58,17 @@ function operatorAddress(): ?string
 function senderAddress(string $operator): string
 {
     return configuredAddress('mail_from') ?? $operator;
+}
+
+/** With a mail login the server's answer decides whether the page says "sent". mail() only knows that the web server took it. */
+function send(string $from, string $to, string $subject, string $body, array $headers): bool
+{
+    $server = setting('smtp');
+    if (!is_array($server)) {
+        return mail($to, $subject, $body, $headers, '-f' . $from);
+    }
+    smtpSend($server, $from, $to, $subject, $body, $headers);
+    return true;
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -128,6 +145,6 @@ if (field('topic') === 'translation') {
 $body = 'Name: ' . ($name === '' ? '-' : $name) . "\nE-Mail: " . $email . "\n" . $details . "\n" . $message . "\n";
 // Spam filters take plain text in base64 for an attempt to hide it. The encoding keeps line breaks only as CRLF.
 $encoded = quoted_printable_encode(preg_replace('/\r\n|\r|\n/', "\r\n", $body));
-$result = $guard->deliver(field('form'), $email, $message, $suspicious, fn(): bool => mail($operator, ($suspicious ? '[Spam?] ' : '') . $subject,
-    $encoded, $headers, '-f' . $sender));
+$result = $guard->deliver(field('form'), $email, $message, $suspicious, fn(): bool => send($sender, $operator, ($suspicious ? '[Spam?] ' : '') . $subject,
+    $encoded, $headers));
 finish($result === 'limit' ? 'busy' : $result);

@@ -38,7 +38,7 @@ See the [privacy policy](https://smtwatcher.com/privacy.html) and the [roadmap](
 
 ## Commands
 
-Before the first build, copy `.env.example` to `.env.local` and enter the operator's name, address and email address. They appear in the imprint, and the contact form sends to the address. Optionally, `MAIL_FROM` sets the sender of the contact form, best a mailbox of the site's own domain such as `noreply@` that forwards replies to the operator, so that the mail matches the domain's SPF and DKIM. For the Thunderbird extension and the seed script, also enter the address of your own copy of the page and an add-on ID of your own: the extension links to that page and sends reports and lookups to its server. Git ignores `.env.local`, and the build stops if a value is missing.
+Before the first build, copy `.env.example` to `.env.local` and enter the operator's name, address and email address. They appear in the imprint, and the contact form sends to the address. Optionally, `MAIL_FROM` sets the sender of the contact form, best a mailbox of the site's own domain such as `noreply@` that forwards replies to the operator, so that the mail matches the domain's SPF and DKIM. With `SMTP_USER` and `SMTP_PASSWORD` of that mailbox, the form sends through the mail server and notices when it refuses a message. For the Thunderbird extension and the seed script, also enter the address of your own copy of the page and an add-on ID of your own: the extension links to that page and sends reports and lookups to its server. Git ignores `.env.local`, and the build stops if a value is missing.
 
 | Command | Purpose |
 |---|---|

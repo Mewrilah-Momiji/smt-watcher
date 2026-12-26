@@ -4,6 +4,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connect, describe, missingSettings, readEnv } from './remote.mjs';
+import { smtpSettings } from './smtp.mjs';
 import { record } from './thunderbird-lib.mjs';
 
 // SMTW_PROFILE=old uploads with .deploy.old.env instead of .deploy.env, and .env.old.local on top of .env.local,
@@ -51,7 +52,7 @@ async function removeOldPackages(remote) {
 
 // private/ holds the database, the keys and the settings and must never be served. Each file must answer 403 or 404;
 // anything else, including a network error, fails the deploy. Bodies are discarded unread.
-const PRIVATE_PATHS = ['private/', 'private/smtw.sqlite', 'private/secret.php', 'private/day-key.php', 'private/config.php', 'private/contact.php', 'private/common.php', 'private/contact-guard.php', 'private/contact.sqlite', 'private/last-cleanup'];
+const PRIVATE_PATHS = ['private/', 'private/smtw.sqlite', 'private/secret.php', 'private/day-key.php', 'private/config.php', 'private/contact.php', 'private/common.php', 'private/contact-guard.php', 'private/smtp.php', 'private/contact.sqlite', 'private/last-cleanup'];
 async function checkPrivateClosed(siteUrl) {
   const open = [];
   for (const path of PRIVATE_PATHS) {
@@ -103,6 +104,14 @@ if (mailFrom && !/^[^\s@]+@[^\s@]+$/.test(mailFrom)) {
   console.error('MAIL_FROM in .env.local is not an e-mail address.');
   process.exit(1);
 }
+// Optional mail login of the contact form. Without it, the form uses PHP's mail().
+let smtp;
+try {
+  smtp = smtpSettings(operatorEnv, config);
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 // The live address, used after the upload to check that private/ stays closed.
 const siteUrl = operatorEnv.VITE_SITE_URL;
 if (!siteUrl || !/^https:\/\/[^/]+\/$/.test(siteUrl)) {
@@ -138,7 +147,8 @@ try {
     await remote.remove(`assets/${file.name}`);
   }
   console.log(`Removed ${stale.length} unused files from assets/`);
-  const contactSettings = `'email' => ${phpString(operatorEmail)}` + (mailFrom ? `, 'mail_from' => ${phpString(mailFrom)}` : '');
+  const contactSettings = `'email' => ${phpString(operatorEmail)}` + (mailFrom ? `, 'mail_from' => ${phpString(mailFrom)}` : '')
+    + (smtp ? `, 'smtp' => ['host' => ${phpString(smtp.host)}, 'user' => ${phpString(smtp.user)}, 'password' => ${phpString(smtp.password)}]` : '');
   await remote.writeFile(`${privateRemote}contact.php`, `<?php return [${contactSettings}];\n`);
   if (withSenderDb) {
     await remote.writeFile(`${privateRemote}config.php`, `<?php return ['enabled' => true];\n`);
