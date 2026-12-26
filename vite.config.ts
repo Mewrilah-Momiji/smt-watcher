@@ -32,12 +32,16 @@ const cspBase = (database: string): string[] => [
   "base-uri 'none'",
 ];
 
-// Only the imprint may send a form, and only to this site. The page that reads emails may not.
-const cspFor = (path: string, database: string): string => [...cspBase(database), `form-action ${path.endsWith('imprint.html') ? "'self'" : "'none'"}`].join('; ');
+// Only the imprint may send its form, and only to this site. The page that reads emails may not.
+const cspFor = (path: string, database: string): string => {
+  const imprint = path.endsWith('imprint.html');
+  return [...cspBase(imprint ? "'self' " : database), `form-action ${imprint ? "'self'" : "'none'"}`].join('; ');
+};
 
 // The same list goes into the header of every response, so that scanners and files without the meta tag see it too.
 // The browser applies both, so a page gets the stricter of the two. frame-ancestors only works as a header.
-const cspHeader = (database: string): string => [...cspBase(database), "form-action 'self'", "frame-ancestors 'none'"].join('; ');
+// It is one header for all pages, so it has to allow what the imprint needs.
+const cspHeader = (): string => [...cspBase("'self' "), "form-action 'self'", "frame-ancestors 'none'"].join('; ');
 const CSP_HEADER_LINE = `Header always set Content-Security-Policy "frame-ancestors 'none'"`;
 
 // security.txt (RFC 9116) points to the contact form. It must expire within a year, so the server builds it on every
@@ -232,7 +236,7 @@ export default defineConfig(({ mode }) => {
         if (mode !== 'thunderbird' && existsSync(htaccess)) {
           const text = readFileSync(htaccess, 'utf8');
           if (!text.includes(CSP_HEADER_LINE)) throw new Error('public/.htaccess lacks the Content-Security-Policy line that the build fills in.');
-          writeFileSync(htaccess, text.replace(CSP_HEADER_LINE, `Header always set Content-Security-Policy "${cspHeader(databaseOrigin)}"`));
+          writeFileSync(htaccess, text.replace(CSP_HEADER_LINE, `Header always set Content-Security-Policy "${cspHeader()}"`));
         }
         // robots.txt comes from public/ without an address, so that copies of the code do not point to this site.
         const robots = resolve('dist/robots.txt');

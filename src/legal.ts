@@ -3,6 +3,7 @@ import { setupControls } from './chrome';
 import { SENDER_DB_ENABLED } from './core/contribution';
 import { applyPageTitle, getLang, t } from './i18n';
 import { LEGAL_NOTICES } from './legalNotices';
+import { solvePuzzle } from './puzzle.js';
 import { fixRootLinks, ROOT, useLanguagePage } from './languagePage';
 
 // The operator's details are settings in .env.local, so that a copy of the code does not carry them. The build checks that they are set.
@@ -12,10 +13,8 @@ const OPERATOR = [NAME, import.meta.env.VITE_OPERATOR_STREET ?? '', import.meta.
 declare const __OPERATOR_EMAIL_CODES__: number[];
 // The shift keeps the minifier from joining the address at build time.
 const EMAIL = __OPERATOR_EMAIL_CODES__.map((code) => String.fromCharCode(code - 1)).join('');
-// Tells the server how long filling in took, which stops simple bots. The time is measured on the page
-// instead of read from the device clock, so a clock that is wrong does not drop real messages.
-const OPENED = performance.now();
 const STATUSES = ['sent', 'invalid', 'busy', 'failed'] as const;
+type Status = (typeof STATUSES)[number];
 
 function el(tag: string, text?: string): HTMLElement {
   const node = document.createElement(tag);
@@ -43,6 +42,47 @@ function formField(label: string, control: HTMLInputElement | HTMLTextAreaElemen
   return wrapper;
 }
 
+async function post(data: URLSearchParams): Promise<Record<string, unknown>> {
+  const response = await fetch('contact.php', { method: 'POST', headers: { Accept: 'application/json' }, body: data, cache: 'no-store' });
+  return response.json();
+}
+
+// A form from the server that works once, with its puzzle solved. It starts as soon as somebody clicks into a field.
+let pass: Promise<{ form: string; answer: string }> | null = null;
+function prepare(): Promise<{ form: string; answer: string }> {
+  pass ??= (async () => {
+    const { form, bits } = await post(new URLSearchParams({ want: 'form' })) as { form: string; bits: number };
+    // The server takes nothing that was filled in within three seconds.
+    const [answer] = await Promise.all([solvePuzzle(form, bits), new Promise((done) => setTimeout(done, 3200))]);
+    return { form, answer: String(answer) };
+  })();
+  pass.catch(() => { pass = null; });
+  return pass;
+}
+
+async function send(form: HTMLFormElement): Promise<Status> {
+  const data = [...new FormData(form)].map(([name, value]) => [name, String(value)]);
+  try {
+    // If the form was open for too long, once more with a new one.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { form: number, answer } = await prepare();
+      pass = null;
+      const { result } = await post(new URLSearchParams([...data, ['form', number], ['answer', answer]]));
+      if (result !== 'expired') return STATUSES.find((value) => value === result) ?? 'failed';
+    }
+  } catch {
+    // No connection, or no answer from the server
+  }
+  return 'failed';
+}
+
+function statusNotice(status: Status): HTMLElement {
+  const notice = el('p', t().legal.contact.status[status]);
+  notice.setAttribute('role', 'status');
+  notice.className = status === 'sent' ? 'contact-sent' : 'contact-error';
+  return notice;
+}
+
 function contactForm(draft: FormData | null): HTMLElement {
   const m = t().legal.contact;
   const form = el('form') as HTMLFormElement;
@@ -52,12 +92,7 @@ function contactForm(draft: FormData | null): HTMLElement {
 
   const params = new URLSearchParams(location.search);
   const status = STATUSES.find((value) => value === params.get('contact'));
-  if (status) {
-    const notice = el('p', m.status[status]);
-    notice.setAttribute('role', 'status');
-    notice.className = status === 'sent' ? 'contact-sent' : 'contact-error';
-    form.append(notice);
-  }
+  if (status) form.append(statusNotice(status));
 
   const name = document.createElement('input');
   name.autocomplete = 'name';
@@ -81,13 +116,6 @@ function contactForm(draft: FormData | null): HTMLElement {
   trapLabel.setAttribute('aria-hidden', 'true');
   trapLabel.append(trap);
 
-  const seconds = document.createElement('input');
-  seconds.type = 'hidden';
-  seconds.name = 'seconds';
-  form.addEventListener('submit', () => {
-    seconds.value = String(Math.floor((performance.now() - OPENED) / 1000));
-  });
-
   // A translation error gets its own subject on the server, with the language and the page it was seen on.
   const topicFields: HTMLElement[] = [];
   if (params.get('topic') === 'translation') {
@@ -102,19 +130,34 @@ function contactForm(draft: FormData | null): HTMLElement {
     }
   }
 
-  const send = el('button', m.send) as HTMLButtonElement;
-  send.type = 'submit';
-  send.className = 'btn';
+  const submit = el('button', m.send) as HTMLButtonElement;
+  submit.type = 'submit';
+  submit.className = 'btn';
+
+  form.addEventListener('focusin', () => void prepare().catch(() => {}));
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    const result = await send(form);
+    submit.disabled = false;
+    // The language may have changed meanwhile, which replaces the form.
+    const current = document.querySelector<HTMLFormElement>('#contact') ?? form;
+    if (result === 'sent') for (const field of [name, email, message]) current.querySelector<HTMLInputElement>(`#${field.id}`)!.value = '';
+    current.querySelector('[role="status"]')?.remove();
+    const notice = statusNotice(result);
+    current.prepend(notice);
+    notice.scrollIntoView({ block: 'nearest' });
+  });
 
   form.append(
     formField(m.name, name, 'name', draft),
     formField(m.email, email, 'email', draft),
     formField(m.message, message, 'message', draft),
     trapLabel,
-    seconds,
     ...topicFields,
     el('p', m.note),
-    send,
+    submit,
   );
   return form;
 }

@@ -2,7 +2,7 @@
   "name": "smt-watcher",
   "private": true,
   "license": "AGPL-3.0-only",
-  "version": "0.5.82",
+  "version": "0.5.83",
   "thunderbirdVersion": "0.5.66",
   "type": "module",
   "scripts": {

@@ -4,6 +4,11 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.83 - 2026-12-27
+
+- The contact form keeps out more spam: each form works once, the browser solves a small puzzle in the background, and there are limits per day. The message stays in the form if sending fails.
+- The privacy policy describes the new checks.
+
 ## 0.5.82 - 2026-12-26
 
 - The German page and the preview image for shared links also say SMT Watcher. The name is no longer translated.

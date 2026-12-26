@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 import { loadEnv } from 'vite';
@@ -172,19 +173,34 @@ test.describe('getting an email into the page', () => {
     await expect(page.locator('#contact')).toHaveAttribute('method', 'post');
   });
 
-  test('sends how many seconds the contact form was open, measured on the page and not by the clock', async ({ page }) => {
-    await page.goto('/imprint.html');
-    await page.waitForTimeout(2100);
-    const seconds = await page.locator('#contact').evaluate((form: HTMLFormElement) => {
-      let sent: FormDataEntryValue | null = null;
-      form.addEventListener('submit', (event) => {
-        sent = new FormData(form).get('seconds');
-        event.preventDefault();
-      });
-      form.dispatchEvent(new Event('submit', { cancelable: true }));
-      return sent;
+  test('sends the contact form in the background with a solved puzzle, and keeps the message if that fails', async ({ page }) => {
+    const form = `${'0'.repeat(24)}.1798200000.${'a'.repeat(64)}`;
+    const results = ['expired', 'busy', 'sent'];
+    const sent: URLSearchParams[] = [];
+    let forms = 0;
+    await page.route('**/contact.php', (route) => {
+      const data = new URLSearchParams(route.request().postData() ?? '');
+      if (data.get('want') === 'form') {
+        forms++;
+        return route.fulfill({ json: { form, bits: 8 } });
+      }
+      sent.push(data);
+      return route.fulfill({ json: { result: results.shift() } });
     });
-    expect(Number(seconds)).toBeGreaterThanOrEqual(2);
+    await page.goto('/imprint.html');
+    expect(forms).toBe(0);
+    await page.getByRole('textbox', { name: 'Your email address' }).fill('test@example.org');
+    await page.getByRole('textbox', { name: 'Your message' }).fill('Hello');
+    await page.getByRole('button', { name: 'Send message' }).click();
+    // The first form had expired, so the page fetched a second one by itself.
+    await expect(page.getByRole('status')).toContainText('Too many messages', { timeout: 10000 });
+    expect(forms).toBe(2);
+    await expect(page.getByRole('textbox', { name: 'Your message' })).toHaveValue('Hello');
+    expect(sent[1].get('message')).toBe('Hello');
+    expect(createHash('sha256').update(`${form}:${sent[1].get('answer')}`).digest()[0]).toBe(0);
+    await page.getByRole('button', { name: 'Send message' }).click();
+    await expect(page.getByRole('status')).toContainText('Thank you', { timeout: 10000 });
+    await expect(page.getByRole('textbox', { name: 'Your message' })).toHaveValue('');
   });
 
   test('keeps a typed contact message through a language change and shows the result', async ({ page }) => {

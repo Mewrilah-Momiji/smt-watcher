@@ -1,21 +1,29 @@
 <?php
 declare(strict_types=1);
 
-// Sends the contact form to the operator. It stores nothing except counts for the current hour against mass mailing,
-// in total and per source, where a source is a hash of the address with the random day key.
+// Sends the contact form to the operator. The spam protection is private/contact-guard.php, which keeps keyed hashes for up
+// to a day. That file is shared with the owner's other sites: src/ContactGuard.php in ravenomaly-cms, change it only there.
 // The operator's address is a setting: npm run deploy writes it from .env.local to private/contact.php.
 // private/ sits next to this file, or outside the web root where private-dir.php names it.
 define('PRIVATE_DIR', is_file(__DIR__ . '/private-dir.php') ? require __DIR__ . '/private-dir.php' : __DIR__ . '/private');
 define('ADDRESS_FILE', PRIVATE_DIR . '/contact.php');
-require PRIVATE_DIR . '/common.php';
-const MAX_MESSAGES_PER_HOUR = 20;
-// One sender cannot use up the hour for everyone else.
-const MAX_MESSAGES_PER_SOURCE_PER_HOUR = 5;
+require PRIVATE_DIR . '/contact-guard.php';
 const MAX_MESSAGE_LENGTH = 5000;
-const MIN_SECONDS_TO_FILL = 3;
 
+function reply(array $answer): never
+{
+    header('Content-Type: application/json');
+    header('Cache-Control: no-store');
+    echo json_encode($answer);
+    exit;
+}
+
+/** The page sends the form in the background and gets JSON. A page from before 0.5.83 that is still open gets the redirect. */
 function finish(string $status): never
 {
+    if (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json') {
+        reply(['result' => $status]);
+    }
     header('Location: imprint.html?contact=' . $status . '#contact', true, 303);
     exit;
 }
@@ -46,31 +54,6 @@ function senderAddress(string $operator): string
     return configuredAddress('mail_from') ?? $operator;
 }
 
-function withinHourlyLimit(): bool
-{
-    return contactWithinLimit(sourceHash(), MAX_MESSAGES_PER_HOUR, MAX_MESSAGES_PER_SOURCE_PER_HOUR);
-}
-
-// Match combinations typical of unsolicited pitches, never a sender or a link alone.
-function isContactSpam(string $message): bool
-{
-    $text = preg_replace('/\p{Cf}/u', '', $message);
-    if ($text === null) return false;
-    $text = preg_replace('/\s+/u', ' ', str_replace('’', "'", $text));
-    $domain = '(?:https?://)?(?:www\.)?smtwatcher\.com\b';
-
-    // Search indexing pitches followed by a submission address.
-    if (preg_match("~\bregister $domain/? (?:in|with|on) (?:google's |the )?search (?:index|engines?)\b~i", $text)
-        && preg_match("~\b(?:submit|add|register) $domain/? (?:here|now) *: *(?:https?://)?[a-z0-9.-]+\.[a-z]{2,}\b~i", $text)) {
-        return true;
-    }
-
-    $addressedToSite = preg_match("~\A(?:hello|hi|dear)[, ]+{$domain}/?(?:[,! ]|$)~i", $text);
-    $keywordPitch = preg_match('~\btarget keywords\b.{0,100}\bproposal\b~i', $text);
-    $salesPitch = preg_match('~\b(?:seo (?:action plan|packages|services|strategies|plan)|online seo consultant|google 1st page|top google rankings)\b~i', $text);
-    return $salesPitch && ($addressedToSite || $keywordPitch);
-}
-
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
     header('Allow: POST');
@@ -87,11 +70,24 @@ if (($fetchSite !== '' && $fetchSite !== 'same-origin') || ($originHost !== null
     finish('failed');
 }
 
-// Bots fill the hidden field or send at once. They get the normal answer, so that they learn nothing.
-// The page measures how long the form was open; without a number the form was not sent from the page.
-$seconds = field('seconds');
-if (field('website') !== '' || preg_match('/^\d{1,9}$/', $seconds) !== 1 || (int) $seconds < MIN_SECONDS_TO_FILL) {
+set_exception_handler(function (Throwable $error): void {
+    error_log('Contact form: ' . $error->getMessage());
+    finish('failed');
+});
+// The site is in 23 languages, two of them in other scripts.
+$guard = new Cms\ContactGuard(PRIVATE_DIR . '/contact.sqlite', ['smtwatcher.com'], scripts: ['Latin', 'Greek', 'Cyrillic']);
+// The page asks for a form as soon as somebody starts to write, and solves its puzzle in the background.
+if (field('want') === 'form') {
+    reply(['form' => $guard->token(), 'bits' => $guard::BITS]);
+}
+
+// Bots fill the hidden field. They get the normal answer, so that they learn nothing.
+if (field('website') !== '') {
     finish('sent');
+}
+$problem = $guard->check(field('form'), field('answer'));
+if ($problem !== null) {
+    finish($problem === 'expired' ? 'expired' : 'failed');
 }
 
 $name = preg_replace('/[\x00-\x1F\x7F]/u', ' ', field('name')) ?? '';
@@ -100,12 +96,12 @@ $message = field('message');
 if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || $message === '' || mb_strlen($message) > MAX_MESSAGE_LENGTH || mb_strlen($name) > 200) {
     finish('invalid');
 }
-if (isContactSpam($message)) {
+$verdict = $guard->judge($name, $email, $message);
+if ($verdict === 'campaign') {
     finish('sent');
 }
-if (!withinHourlyLimit()) {
-    finish('busy');
-}
+// People may quote spam here, so nothing is refused for its words. It arrives with a mark and has a small limit of its own.
+$suspicious = $verdict !== 'fine';
 $operator = operatorAddress();
 if ($operator === null) {
     finish('failed');
@@ -129,6 +125,7 @@ if (field('topic') === 'translation') {
     $subject = 'SMT Watcher translation error (' . $lang . ')';
     $details = 'Language: ' . $lang . "\nPage: " . $page . "\n";
 }
-$body = 'Name: ' . ($name === '' ? '-' : $name) . "\nE-Mail: " . $email . "\nTime to fill in: " . (int) $seconds . " s\n" . $details . "\n" . $message . "\n";
-$sent = mail($operator, $subject, chunk_split(base64_encode($body)), $headers, '-f' . $sender);
-finish($sent ? 'sent' : 'failed');
+$body = 'Name: ' . ($name === '' ? '-' : $name) . "\nE-Mail: " . $email . "\n" . $details . "\n" . $message . "\n";
+$result = $guard->deliver(field('form'), $message, $suspicious, fn(): bool => mail($operator, ($suspicious ? '[Spam?] ' : '') . $subject,
+    chunk_split(base64_encode($body)), $headers, '-f' . $sender));
+finish($result === 'limit' ? 'busy' : $result);

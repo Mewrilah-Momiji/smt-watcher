@@ -175,56 +175,6 @@ function discardOldDayKey(): void
     }
 }
 
-// The contact form counts messages per hour, in total and per source, in this closed folder.
-const CONTACT_RATE_FILE = __DIR__ . '/contact-rate.json';
-
-/**
- * Counts one message and returns false above either limit. The file only ever holds the current hour, and the
- * cron job empties it once the hour is over.
- */
-function contactWithinLimit(string $source, int $total, int $perSource): bool
-{
-    $handle = fopen(CONTACT_RATE_FILE, 'c+');
-    if ($handle === false || !flock($handle, LOCK_EX)) {
-        return false;
-    }
-    $hour = date('Y-m-d H');
-    $counts = json_decode((string) stream_get_contents($handle), true);
-    if (!is_array($counts) || ($counts['hour'] ?? null) !== $hour || !is_array($counts['sources'] ?? null)) {
-        $counts = ['hour' => $hour, 'total' => 0, 'sources' => []];
-    }
-    $allowed = $counts['total'] < $total && ($counts['sources'][$source] ?? 0) < $perSource;
-    if ($allowed) {
-        $counts['total']++;
-        $counts['sources'][$source] = ($counts['sources'][$source] ?? 0) + 1;
-        rewind($handle);
-        ftruncate($handle, 0);
-        fwrite($handle, (string) json_encode($counts));
-    }
-    flock($handle, LOCK_UN);
-    fclose($handle);
-    chmod(CONTACT_RATE_FILE, 0600);
-    return $allowed;
-}
-
-/** Empties the contact counts once their hour is over. */
-function clearOldContactCounts(): void
-{
-    if (!is_file(CONTACT_RATE_FILE)) {
-        return;
-    }
-    $handle = fopen(CONTACT_RATE_FILE, 'c+');
-    if ($handle === false || !flock($handle, LOCK_EX)) {
-        return;
-    }
-    $counts = json_decode((string) stream_get_contents($handle), true);
-    if (!is_array($counts) || ($counts['hour'] ?? null) !== date('Y-m-d H')) {
-        ftruncate($handle, 0);
-    }
-    flock($handle, LOCK_UN);
-    fclose($handle);
-}
-
 /** Takes the write lock right away, so that two reports at the same moment wait in turn instead of failing. */
 function beginWriting(PDO $db): void
 {
