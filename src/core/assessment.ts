@@ -127,10 +127,11 @@ function isSignedOwnAccountNotice(reasons: Finding[]): boolean {
 
 /**
  * An email whose links all lead to public hosting, one of them to an uploaded web page, counts as much as a failed SPF check.
- * So does a link to unsubscribe that leads to file storage.
+ * So does a link to unsubscribe that leads to file storage, and a hidden block of random text.
  */
 function weightOf(finding: Finding): number {
   if (finding.code === 'link-public-host' && (finding.params?.onlyHostedPage === 'yes' || finding.params?.storedUnsubscribe === 'yes')) return 3;
+  if (finding.code === 'hidden-filler-text' && finding.params?.randomText === 'yes') return 3;
   return WEIGHTS[finding.code];
 }
 

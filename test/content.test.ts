@@ -589,6 +589,32 @@ describe('patterns found in real spam', () => {
     expect(codes({ bodyHtml: '<div style="padding-top: 20px;">Hallo</div>' })).toEqual([]);
   });
 
+  it('reports a hidden block of random text', () => {
+    const run = 'aB3dE5gH7j'.repeat(40);
+    const filler = [run, 'someone@example.org', run, run].join('\r\n');
+    expect(codes({ bodyHtml: `<div style="display:none">\r\n\r\n${filler}</div><html><p>Hallo</p></html>` })).toEqual(['hidden-filler-text']);
+    expect(codes({ bodyHtml: `<DIV class='a' STYLE='color:red; font-size: 0px'><div>${run}</div>${run}<br>${run}</DIV>` })).toEqual(['hidden-filler-text']);
+    // Too short, visible, only in an attribute or after the hidden block.
+    expect(codes({ bodyHtml: `<div style="display:none">${run}</div>` })).toEqual([]);
+    expect(codes({ bodyHtml: `<div style="font-size:0.9em">${filler}</div>` })).toEqual([]);
+    expect(codes({ bodyHtml: `<div style="display:none"><img alt="${run} ${run} ${run}"></div>` })).toEqual([]);
+    expect(codes({ bodyHtml: `<div style="display:none"><div>a</div></div><p>${filler}</p>` })).toEqual([]);
+    // Hidden words, as in a second version for phones, and encoded data.
+    expect(codes({ bodyHtml: `<div style="display:none">${'Unser Angebot 2026 '.repeat(100)}</div>` })).toEqual([]);
+    expect(codes({ bodyHtml: `<div style="display:none">${`${run}+/`.repeat(4)}</div>` })).toEqual([]);
+  });
+
+  it('weighs hidden random text more than text far below', () => {
+    expect(assess([{ ...finding('hidden-filler-text'), params: { randomText: 'yes' } }]).level).toBe('many-signs');
+    expect(assess([finding('hidden-filler-text')]).level).toBe('some-signs');
+  });
+
+  it('reads crafted HTML for hidden text in reasonable time', () => {
+    const start = performance.now();
+    for (const part of ['<p ', '<div style="display:none">', '<div style="', '<!--', 'aB3']) codes({ bodyHtml: part.repeat(500_000 / part.length) });
+    expect(performance.now() - start).toBeLessThan(5000);
+  });
+
   it('reports insolvency offers', () => {
     expect(codes({ bodyText: 'Waren aus laufenden Insolvenzverfahren' })).toEqual(['liquidation-offer']);
     expect(codes({ bodyText: 'Die Insolvenz ist ein Thema der Zeitung.' })).toEqual([]);

@@ -142,6 +142,61 @@ const SHIPPING_FEE_PATTERN = /versandkosten|versandgeb[üu]hr|(?:shipping|delive
 // Text pushed far below the message, where no reader scrolls, to feed spam filters harmless words.
 // Measured on 2026-11-07: 2 of 242 private spam emails, none of 1872 legitimate ones.
 const FILLER_SPACER_PATTERN = /(?:padding|margin)-top\s*:\s*\d{4,}px/i;
+// Long runs of random letters and digits in a block that is not shown do the same. Only the text counts, as five legitimate
+// emails hold such runs in their attributes. The runs must be random, as newsletters hide whole versions of their text for phones.
+// Measured on 2026-12-26: 1282 of 2999 Phishing Pot emails and 5 of 741 private spam emails, none of 1872 legitimate, 5149 Apache
+// list or 13045 Princeton emails.
+const HIDING_STYLE = /(?:display\s*:\s*none|visibility\s*:\s*hidden|(?:font-size|max-height|opacity)\s*:\s*0(?:\.0+)?(?![.\d]))/i;
+const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
+/** Encoded data uses these characters too, so a run with +, /, =, _ or - in it does not count. */
+const UNBROKEN_RUN = /[A-Za-z0-9+/=_-]+/g;
+const RANDOM_RUN_LENGTH = 200;
+const HIDDEN_RANDOM_MINIMUM = 1000;
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+/** How many characters of a text belong to long random runs of letters and digits. */
+function randomLength(text: string): number {
+  let length = 0;
+  for (const [run] of text.matchAll(UNBROKEN_RUN)) {
+    if (run.length >= RANDOM_RUN_LENGTH && !/[^A-Za-z0-9]/.test(run) && /[a-z]/.test(run) && /[A-Z]/.test(run) && /\d/.test(run)) length += run.length;
+  }
+  return length;
+}
+
+/** Reads the HTML once from start to end, as a pattern over whole blocks would take minutes on a crafted email. */
+function hidesRandomText(html: string): boolean {
+  let hiddenTag: string | null = null;
+  let depth = 0;
+  let random = 0;
+  let position = 0;
+  while (position < html.length) {
+    const open = html.indexOf('<', position);
+    const textEnd = open < 0 ? html.length : open;
+    if (hiddenTag) {
+      random += randomLength(html.slice(position, textEnd));
+      if (random >= HIDDEN_RANDOM_MINIMUM) return true;
+    }
+    if (open < 0) break;
+    const comment = html.startsWith('<!--', open);
+    const close = html.indexOf(comment ? '-->' : '>', open);
+    if (close < 0) break;
+    position = close + (comment ? 3 : 1);
+    const tag = comment ? null : /^<(\/?)([a-z][a-z0-9:]*)/i.exec(html.slice(open, Math.min(position, open + 40)));
+    if (!tag) continue;
+    const name = tag[2].toLowerCase();
+    if (hiddenTag) {
+      if (name === hiddenTag) depth += tag[1] ? -1 : 1;
+      if (depth === 0) hiddenTag = null;
+    } else if (!tag[1] && !VOID_TAGS.has(name)) {
+      const style = STYLE_ATTRIBUTE.exec(html.slice(open, position));
+      if (style && HIDING_STYLE.test(style[1] ?? style[2])) {
+        hiddenTag = name;
+        depth = 1;
+      }
+    }
+  }
+  return false;
+}
 // Fake lawyers and dealers sell goods from an insolvency or a closed business, against payment in advance.
 // The wording after verwertungsverfahren was added on 2026-12-15: 10 private spam emails, none of 1872 legitimate ones.
 const LIQUIDATION_PATTERN = /insolvenz(?:verfahren|verwertung|verkauf|ware)|verwertungsverfahren|\bstarug\b|betriebsaufl[öo]sung|bestand eines betriebs|aus einem laufenden verfahren|zur ver[äa]u[ßs]erung freigegeben|finanzierungsr[üu]ckl[äa]ufer|l[öo]sen unser (?:depot|lager)/i;
@@ -699,10 +754,12 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
       severity: 'warning',
     });
   }
-  if (FILLER_SPACER_PATTERN.test(content.bodyHtml ?? '')) {
+  const hiddenRandomText = hidesRandomText(content.bodyHtml ?? '');
+  if (hiddenRandomText || FILLER_SPACER_PATTERN.test(content.bodyHtml ?? '')) {
     findings.push({
       code: 'hidden-filler-text',
       severity: 'warning',
+      ...(hiddenRandomText ? { params: { randomText: 'yes' } } : {}),
     });
   }
   if (vehicleCatalogue(words)) {
