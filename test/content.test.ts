@@ -165,6 +165,16 @@ describe('findContentIssues', () => {
     expect(codes({}, 'Office Team', 'firma.example')).toEqual([]);
   });
 
+  it('knows the official Pokémon names, but leaves card shops alone', () => {
+    for (const name of ['Send only.Pokemon Card Game Players', 'Pokémon Center', 'Pokémon Trainer Club', 'ポケモンカードゲーム プレイヤーズクラブ']) {
+      expect(codes({}, name, 'mailer.example')).toContain('brand-impersonation');
+    }
+    for (const [name, own] of [['Pokémon Trainer Club', 'pokemon.com'], ['Pokémon Center', 'em.pokemoncenter.com'], ['The Pokémon Company', 'pokemon.co.jp'],
+      ['ポケモンカードゲーム', 'pokemon-card.com'], ['ポケモンセンターオンライン', 'pokemoncenter-online.com'], ['Pokémon Karten Muster', 'kartenshop.example']]) {
+      expect(codes({}, name, own)).toEqual([]);
+    }
+  });
+
   it('flags a logo loaded from an image search or Wikimedia', () => {
     const image = (src: string, domain = 'mailer.example', context = {}) => codes({ bodyHtml: `<p><img alt="a" src="${src}"></p>` }, 'Team', domain, context);
     const bing = 'https://tse2.mm.bing.net/th/id/OIP.abc?r=0&amp;pid=ImgDetMain';

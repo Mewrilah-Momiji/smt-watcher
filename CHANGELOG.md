@@ -4,6 +4,11 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.86 - unreleased
+
+- Emails that pose as the Pokémon Card Game, Pokémon Center or Pokémon Trainer Club now get a fraud warning.
+- Thunderbird 0.5.69 includes the same check.
+
 ## 0.5.85 - 2026-12-26
 
 - An email with a long block of random letters and digits that you cannot see now shows many signs. Current casino and prize spam uses such blocks to get past spam filters.

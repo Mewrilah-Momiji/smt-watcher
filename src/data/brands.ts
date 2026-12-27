@@ -10,6 +10,8 @@ export interface Brand {
   manyDomains?: boolean;
 }
 
+const POKEMON_DOMAINS = ['pokemon.com', 'pokemon.co.jp', 'pokemon-card.com', 'pokemoncenter.com', 'pokemoncenter-online.com'];
+
 /**
  * Brand names often imitated in phishing. A domain must be the brand's name, as hellweg-angebote.example is not Hellweg.
  * Kept in the page rather than the database, so that the check works offline and in the mail program.
@@ -106,6 +108,15 @@ export const BRANDS: Brand[] = [
   { name: '7-eleven', domains: ['sej.co.jp', 'omni7.jp'] },
   { name: '711オンライン', domains: ['sej.co.jp', 'omni7.jp', '7-eleven.com'] },
   { name: 'セブン-イレブン', domains: ['sej.co.jp', 'omni7.jp', '7-eleven.com'] },
+  // Added on 2026-12-27 after a fake prize email from "Pokemon Card Game Players". Only official names, as "Pokémon" alone is
+  // also in the names of card shops and fan sites. The accent does not matter, see withoutAccents.
+  // None matched any of 28418 collected emails, legitimate or spam.
+  { name: 'pokemon card game', domains: POKEMON_DOMAINS },
+  { name: 'pokemon center', domains: POKEMON_DOMAINS },
+  { name: 'pokemon trainer club', domains: POKEMON_DOMAINS },
+  { name: 'pokemon company', domains: POKEMON_DOMAINS },
+  { name: 'ポケモンカードゲーム', domains: POKEMON_DOMAINS },
+  { name: 'ポケモンセンター', domains: POKEMON_DOMAINS },
   { name: 'santander', domains: [], manyDomains: true },
   { name: 'hypovereinsbank', domains: ['hvb.de', 'unicredit.de'] },
   { name: 'trade republic', domains: ['traderepublic.com'] },
