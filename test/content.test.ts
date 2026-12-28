@@ -83,6 +83,24 @@ describe('dating promotions', () => {
     }
   });
 
+  it('flags flirt buttons that all lead to one unrelated site', () => {
+    const button = '<a href="https://ads.example/a">Chatte jetzt</a>';
+    const flirt = { subject: 'Eine neue Bekanntschaft', bodyText: 'Triff andere Mitglieder.', bodyHtml: button + '<a href="https://ads.example/b"><img src="x"></a>' };
+    const findings = findContentIssues({ ...empty, ...flirt }, context);
+    expect(findings).toContainEqual({ code: 'dating-promotion', severity: 'warning',
+      params: { service: 'Chatte jetzt', sender: 'gmail.com', host: 'ads.example', onlyButtons: 'yes' } });
+    expect(assess(findings)).toMatchObject({ level: 'many-signs', phishingSigns: false });
+    for (const [mail, domain] of [
+      [flirt, 'dating.example'],
+      [{ ...flirt, subject: 'Frage zu deiner Bestellung' }, 'gmail.com'],
+      [{ ...flirt, bodyHtml: button + '<a href="https://other.example/">Seite</a>' }, 'gmail.com'],
+      [{ ...flirt, bodyHtml: '<a href="https://ads.example/a">Fotos ansehen</a>' }, 'gmail.com'],
+    ] as const) {
+      expect(codes(mail, '', domain)).not.toContain('dating-promotion');
+    }
+    expect(findContentIssues({ ...empty, ...flirt }, { ...context, hasReplyHeaders: true }).map(f => f.code)).not.toContain('dating-promotion');
+  });
+
   it('requires matching promotional text and two links on the same unrelated domain', () => {
     for (const change of [
       { bodyText: 'Neue Kontakte gesucht? AnderePlattform kennenlernen.' },

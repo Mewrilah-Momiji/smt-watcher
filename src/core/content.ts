@@ -553,6 +553,22 @@ function datingPromotion(context: MailContext, text: string, links: MailLink[]):
   }
 }
 
+// The second kind of dating spam names no service and offers no way to unsubscribe: photos and buttons such as "Chatte jetzt",
+// all to one unrelated site. Added on 2026-12-28 after a private spam email that was really sent through Gmail.
+const FLIRT_BUTTON = /(?:^|[^\p{L}])(?:chatte jetzt|jetzt (?:chatten|flirten)|flirte (?:jetzt|noch heute)|(?:chat|flirt) now)(?![\p{L}])/iu;
+const FLIRT_TOPIC = /(?:^|[^\p{L}])(?:flirt\p{L}*|singles|dating|bekanntschaft(?:en)?|partnersuche)(?![\p{L}])/iu;
+
+function flirtPromotion(context: MailContext, words: string, links: MailLink[]): Finding | undefined {
+  if (context.isList || context.hasReplyHeaders || !context.fromDomain || !FREEMAIL_DOMAINS.has(context.fromDomain)) return;
+  if (new Set(links.map((link) => baseDomain(link.host))).size !== 1) return;
+  const button = links.find((link) => FLIRT_BUTTON.test(link.visibleText ?? ''));
+  if (!button || baseDomain(button.host) === baseDomain(context.fromDomain)) return;
+  // The button alone could belong to a support chat.
+  if (!FLIRT_TOPIC.test(words)) return;
+  return { code: 'dating-promotion', severity: 'warning',
+    params: { service: button.visibleText!.slice(0, 60), host: button.host, sender: context.fromDomain, onlyButtons: 'yes' } };
+}
+
 function vehicleCatalogue(words: string): boolean {
   const text = words.replace(/\s+/g, ' ');
   return /fahrzeug(?:bestand|verzeichnis|liste|katalog)/i.test(text)
@@ -740,7 +756,7 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
   const words = `${subject}\n${content.bodyText ?? ''}`;
   const action = externalBrandAction(words, links);
   if (action) findings.push(action);
-  const promotion = datingPromotion(context, bodyWithoutLinks, links);
+  const promotion = datingPromotion(context, bodyWithoutLinks, links) ?? flirtPromotion(context, `${subject}\n${bodyWithoutLinks}`, links);
   if (promotion) findings.push(promotion);
   if (WINDFALL_PATTERN.test(words) && LARGE_AMOUNT_PATTERN.test(words) && !GAMBLING_NOTICE.test(words)) {
     findings.push({
