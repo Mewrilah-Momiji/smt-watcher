@@ -42,8 +42,9 @@ export interface MailLink {
   googleRedirect?: true;
 }
 
-const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google'];
+const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google', 'lnk.ua'];
 // abre.ai and share.google were added on 2026-12-15: 13 private spam emails, none of 1872 legitimate ones.
+// lnk.ua was added on 2026-12-30 for a spam email from a forged Gmail address.
 
 /** Google's redirect with a coded target hides where a link leads, like a short link. Added on 2026-12-26: none of 4404 legitimate public emails. */
 const GOOGLE_REDIRECT = /^(?:https?:)?\/\/(?:www\.)?google\.[a-z.]{2,6}\/goto\?(?:[^#]*&)?url=(?!https?(?::|%3a))/i;

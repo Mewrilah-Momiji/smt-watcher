@@ -4,6 +4,11 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.88 - unreleased
+
+- Links through the short link service lnk.ua now count as short links, which hide where they lead.
+- Thunderbird 0.5.71 includes the same check.
+
 ## 0.5.87 - 2026-12-29
 
 - Dating spam from a free email address is also recognised when it only shows buttons such as "Chatte jetzt" and names no service.

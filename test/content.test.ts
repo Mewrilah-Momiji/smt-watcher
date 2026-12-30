@@ -840,6 +840,13 @@ describe('patterns added on 2026-11-29', () => {
   });
 });
 
+describe('patterns added on 2026-12-30', () => {
+  it('counts lnk.ua as a shortener, but not a longer name that ends the same way', () => {
+    expect(codes({ bodyText: 'https://lnk.ua/abc' })).toEqual(['link-shortener']);
+    expect(codes({ bodyText: 'https://blnk.ua/abc' })).toEqual([]);
+  });
+});
+
 describe('patterns added on 2026-12-15', () => {
   it('counts abre.ai and share.google as shorteners, Apps Script and justpaste.it as public hosting', () => {
     expect(codes({ bodyText: 'https://abre.ai/xyz' })).toEqual(['link-shortener']);

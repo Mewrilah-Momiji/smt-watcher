@@ -115,6 +115,8 @@ On 2026-12-27 seven new emails were checked on 0.5.85: six spam emails all showe
 
 On 2026-12-28 a dating spam email really sent through Gmail showed no signs on 0.5.86. Built for 0.5.87: `dating-promotion` also matches a flirt button from a free email address if the text is about flirting and all links lead to one unrelated site. Measured before and after on all 13 collections (28418 emails): no match and no change, so only that one email supports the rule. The measurement says little about false alarms, as only 36 legitimate emails there come from a free address and are neither replies nor list emails. Not built: links with two codes in the path, as affiliate networks use them (`/G22M29W/32576R2G/`). From free addresses they match nothing in the collections. From any sender they match 18 spam and phishing emails, 6 of them at no signs today, and none of 20066 legitimate, Apache list or Princeton emails.
 
+On 2026-12-30 four spam emails were checked on 0.5.87, all at many signs. One from a forged Gmail address reached that level only through the provider's spam verdict, and its only link went to the short link service lnk.ua. Built for 0.5.88: lnk.ua counts as a shortener, which brings that email to many signs without the verdict. Measured before and after on all 13 collections (28418 emails): no match and no change. No email there links to lnk.ua, so this shows no false alarm, but only that one email supports the entry.
+
 ## Next
 
 ### To do on 2026-11-05 after 08:00 (owner's request)
