@@ -393,6 +393,7 @@ export const ro: Messages = {
     'link-text-signed-sender': { title: 'Un link duce în altă parte decât arată', detail: (p) => `Un link arată ${p.shown}, dar duce la ${p.host}. Domeniul expeditorului a semnat acest e-mail, iar urmărirea buletinelor funcționează adesea așa, deci nu contează pentru nivel. Verifică destinația înainte de clic.` },
     'link-ip-host': { title: 'Un link duce la o simplă adresă IP', detail: (p) => `Un link duce la ${p.host} în loc de un nume de domeniu. Expeditorii obișnuiți fac asta rar.` },
     'link-punycode': { title: 'Un link folosește un nume de domeniu deghizat', detail: (p) => `${p.host} conține caractere speciale care pot imita alte litere.` },
+    'link-path-authority': { title: 'Un link imită adresa unei autorități publice', detail: (p) => `Un link se termină cu ${p.shown}, dar duce la ${p.host}. Astfel pare adresa unei autorități publice.` },
     'link-shortener': { title: 'Un link își ascunde destinația', detail: (p) => `Un link folosește scurtătorul ${p.host}, deci destinația reală nu se vede. Este mereu suspect, fiindcă expeditorii cinstiți pot folosi linkul complet.` },
     'link-public-host': { title: 'Un link duce la găzduire publică gratuită', detail: (p) => `Un link folosește ${p.host}, unde oricine poate publica o pagină. Firmele obișnuite își trimit rar clienții acolo.` },
     'brand-impersonation': { title: 'Numele expeditorului folosește o marcă de pe alt domeniu', detail: (p) => `Numele expeditorului menționează „${p.brand}”, dar e-mailul vine de la ${p.domain}.` },

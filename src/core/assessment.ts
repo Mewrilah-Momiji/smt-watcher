@@ -26,6 +26,8 @@ const WEIGHTS: Record<FindingCode, number> = {
   'dkim-failed': 2,
   'spf-softfail': 2,
   'link-punycode': 2,
+  // Measured on 2027-01-01: one new spam email, none of 28418 in the collections, 20066 of them legitimate.
+  'link-path-authority': 2,
   'link-shortener': 1,
   'credential-request': 1,
   'display-name-domain': 1,

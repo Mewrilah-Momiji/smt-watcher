@@ -393,6 +393,7 @@ export const et: Messages = {
     'link-text-signed-sender': { title: 'Link viib mujale, kui näitab', detail: (p) => `Link näitab ${p.shown}, kuid viib aadressile ${p.host}. Saatja domeen allkirjastas selle e-kirja ja uudiskirjade jälgimine toimib sageli nii, seega seda tasemesse ei arvestata. Kontrolli sihtkohta enne klõpsamist.` },
     'link-ip-host': { title: 'Link viib paljale IP-aadressile', detail: (p) => `Link viib domeeninime asemel aadressile ${p.host}. Tavalised saatjad teevad seda harva.` },
     'link-punycode': { title: 'Link kasutab varjatud domeeninime', detail: (p) => `${p.host} sisaldab erimärke, mis võivad jäljendada teisi tähti.` },
+    'link-path-authority': { title: 'Link jäljendab ametiasutuse aadressi', detail: (p) => `Lingi lõpus on ${p.shown}, kuid see viib aadressile ${p.host}. Nii näeb see välja nagu ametiasutuse aadress.` },
     'link-shortener': { title: 'Link varjab oma sihtkohta', detail: (p) => `Link kasutab lühendajat ${p.host}, seega tegelikku sihtkohta pole näha. See on alati kahtlane, sest ausad saatjad saavad kasutada täispikka linki.` },
     'link-public-host': { title: 'Link viib tasuta avalikule majutusele', detail: (p) => `Link kasutab teenust ${p.host}, kus igaüks saab lehe avaldada. Tavalised ettevõtted saadavad kliente sinna harva.` },
     'brand-impersonation': { title: 'Saatja nimi kasutab teise domeeni kaubamärki', detail: (p) => `Saatja nimi mainib „${p.brand}”, kuid e-kiri tuleb domeenist ${p.domain}.` },

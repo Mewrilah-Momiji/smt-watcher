@@ -393,6 +393,7 @@ export const hu: Messages = {
     'link-text-signed-sender': { title: 'Egy link máshová vezet, mint amit mutat', detail: (p) => `Egy link ezt mutatja: ${p.shown}, de ide mutat: ${p.host}. A feladó domainje aláírta ezt az e-mailt, és a hírlevelek követése gyakran így működik, ezért ez nem számít bele a szintbe. Kattintás előtt ellenőrizd a célt.` },
     'link-ip-host': { title: 'Egy link puszta IP-címre mutat', detail: (p) => `Egy link domainnév helyett ide vezet: ${p.host}. A szokásos feladók ritkán tesznek ilyet.` },
     'link-punycode': { title: 'Egy link álcázott domainnevet használ', detail: (p) => `A(z) ${p.host} olyan különleges karaktereket tartalmaz, amelyek más betűket utánozhatnak.` },
+    'link-path-authority': { title: 'Egy link hivatalos szerv címét utánozza', detail: (p) => `Egy link vége ${p.shown}, de ide vezet: ${p.host}. Így egy hivatalos szerv címének tűnik.` },
     'link-shortener': { title: 'Egy link elrejti a célját', detail: (p) => `Egy link a(z) ${p.host} linkrövidítőt használja, így a valódi cél nem látható. Ez mindig gyanús, mert a becsületes feladók használhatják a teljes linket.` },
     'link-public-host': { title: 'Egy link ingyenes nyilvános tárhelyre vezet', detail: (p) => `Egy link a(z) ${p.host} szolgáltatást használja, ahol bárki közzétehet oldalt. A szokásos cégek ritkán küldik oda az ügyfeleiket.` },
     'brand-impersonation': { title: 'A feladó neve egy másik domain márkáját használja', detail: (p) => `A feladó neve ezt a márkát említi: „${p.brand}”, de az e-mail innen érkezett: ${p.domain}.` },

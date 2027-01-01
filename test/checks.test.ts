@@ -139,6 +139,7 @@ describe('baseDomain', () => {
     expect(baseDomain('news.a.co.kr')).toBe('a.co.kr');
     expect(baseDomain('www.a.com.ua')).toBe('a.com.ua');
     expect(baseDomain('e-tax.nta.go.jp')).toBe('nta.go.jp');
+    expect(baseDomain('mail.shop.it.com')).toBe('shop.it.com');
   });
 
   it('follows the Public Suffix List, beyond the endings it used to know', () => {

@@ -393,6 +393,7 @@ export const da: Messages = {
     'link-text-signed-sender': { title: 'Et link fører et andet sted hen, end det viser', detail: (p) => `Et link viser ${p.shown}, men peger på ${p.host}. Afsenderens domæne har signeret denne e-mail, og sporing i nyhedsbreve fungerer ofte sådan, så det tæller ikke med i niveauet. Tjek destinationen, før du klikker.` },
     'link-ip-host': { title: 'Et link peger på en bar IP-adresse', detail: (p) => `Et link fører til ${p.host} i stedet for et domænenavn. Almindelige afsendere gør sjældent dette.` },
     'link-punycode': { title: 'Et link bruger et forklædt domænenavn', detail: (p) => `${p.host} indeholder specialtegn, der kan efterligne andre bogstaver.` },
+    'link-path-authority': { title: 'Et link efterligner en myndigheds adresse', detail: (p) => `Et link ender på ${p.shown}, men fører til ${p.host}. Derfor ligner det en myndigheds adresse.` },
     'link-shortener': { title: 'Et link skjuler sin destination', detail: (p) => `Et link bruger linkforkorteren ${p.host}, så den rigtige destination er ikke synlig. Det er altid mistænkeligt, for ærlige afsendere kan bruge det fulde link.` },
     'link-public-host': { title: 'Et link fører til gratis offentlig hosting', detail: (p) => `Et link bruger ${p.host}, hvor alle kan udgive en side. Almindelige virksomheder sender sjældent kunder dertil.` },
     'brand-impersonation': { title: 'Afsendernavnet bruger et mærke fra et andet domæne', detail: (p) => `Afsendernavnet nævner “${p.brand}”, men e-mailen kommer fra ${p.domain}.` },

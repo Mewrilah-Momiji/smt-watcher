@@ -393,6 +393,7 @@ export const hr: Messages = {
     'link-text-signed-sender': { title: 'Poveznica vodi drugamo nego što prikazuje', detail: (p) => `Poveznica prikazuje ${p.shown}, ali vodi na ${p.host}. Domena pošiljatelja potpisala je ovu e-poruku, a praćenje newslettera često tako radi, pa se to ne ubraja u razinu. Prije klika provjeri odredište.` },
     'link-ip-host': { title: 'Poveznica vodi na golu IP adresu', detail: (p) => `Poveznica vodi na ${p.host} umjesto na naziv domene. Uobičajeni pošiljatelji to rijetko rade.` },
     'link-punycode': { title: 'Poveznica koristi prikriven naziv domene', detail: (p) => `${p.host} sadrži posebne znakove koji mogu oponašati druga slova.` },
+    'link-path-authority': { title: 'Poveznica oponaša adresu državnog tijela', detail: (p) => `Poveznica završava na ${p.shown}, ali vodi na ${p.host}. Tako izgleda kao adresa državnog tijela.` },
     'link-shortener': { title: 'Poveznica skriva svoje odredište', detail: (p) => `Poveznica koristi skraćivač ${p.host}, pa stvarno odredište nije vidljivo. To je uvijek sumnjivo jer pošteni pošiljatelji mogu koristiti punu poveznicu.` },
     'link-public-host': { title: 'Poveznica vodi na besplatno javno udomljavanje', detail: (p) => `Poveznica koristi ${p.host}, gdje svatko može objaviti stranicu. Uobičajene tvrtke rijetko onamo šalju klijente.` },
     'brand-impersonation': { title: 'Ime pošiljatelja koristi marku s druge domene', detail: (p) => `Ime pošiljatelja spominje „${p.brand}”, ali e-poruka dolazi s ${p.domain}.` },

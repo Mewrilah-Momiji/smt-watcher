@@ -393,6 +393,7 @@ export const pl: Messages = {
     'link-text-signed-sender': { title: 'Link prowadzi gdzie indziej, niż pokazuje', detail: (p) => `Link pokazuje ${p.shown}, ale prowadzi do ${p.host}. Domena nadawcy podpisała tę wiadomość, a śledzenie newsletterów często tak działa, więc nie wpływa to na poziom. Sprawdź cel, zanim klikniesz.` },
     'link-ip-host': { title: 'Link prowadzi do samego adresu IP', detail: (p) => `Link prowadzi do ${p.host} zamiast do nazwy domeny. Zwykli nadawcy rzadko tak robią.` },
     'link-punycode': { title: 'Link używa zamaskowanej nazwy domeny', detail: (p) => `${p.host} zawiera znaki specjalne, które mogą udawać inne litery.` },
+    'link-path-authority': { title: 'Link naśladuje adres urzędu', detail: (p) => `Link kończy się na ${p.shown}, ale prowadzi do ${p.host}. Wygląda przez to jak adres urzędu.` },
     'link-shortener': { title: 'Link ukrywa swój cel', detail: (p) => `Link korzysta ze skracacza adresów ${p.host}, więc prawdziwy cel nie jest widoczny. To zawsze podejrzane, bo uczciwi nadawcy mogą użyć pełnego linku.` },
     'link-public-host': { title: 'Link prowadzi do darmowego publicznego hostingu', detail: (p) => `Link korzysta z ${p.host}, gdzie każdy może opublikować stronę. Zwykłe firmy rzadko kierują tam klientów.` },
     'brand-impersonation': { title: 'Nazwa nadawcy używa marki z innej domeny', detail: (p) => `Nazwa nadawcy wymienia „${p.brand}”, ale wiadomość pochodzi z ${p.domain}.` },

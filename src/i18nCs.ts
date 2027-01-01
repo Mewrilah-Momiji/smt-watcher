@@ -393,6 +393,7 @@ export const cs: Messages = {
     'link-text-signed-sender': { title: 'Odkaz vede jinam, než ukazuje', detail: (p) => `Odkaz ukazuje ${p.shown}, ale vede na ${p.host}. Doména odesílatele tento e-mail podepsala a sledování newsletterů často funguje takto, proto se to do úrovně nepočítá. Před kliknutím zkontroluj cíl.` },
     'link-ip-host': { title: 'Odkaz vede na holou IP adresu', detail: (p) => `Odkaz vede na ${p.host} místo na název domény. Běžní odesílatelé to dělají zřídka.` },
     'link-punycode': { title: 'Odkaz používá maskovaný název domény', detail: (p) => `${p.host} obsahuje zvláštní znaky, které mohou napodobovat jiná písmena.` },
+    'link-path-authority': { title: 'Odkaz napodobuje adresu úřadu', detail: (p) => `Odkaz končí na ${p.shown}, ale vede na ${p.host}. Vypadá tak jako adresa úřadu.` },
     'link-shortener': { title: 'Odkaz skrývá svůj cíl', detail: (p) => `Odkaz používá zkracovač ${p.host}, takže skutečný cíl není vidět. Je to vždy podezřelé, protože poctiví odesílatelé mohou použít celý odkaz.` },
     'link-public-host': { title: 'Odkaz vede na bezplatný veřejný hosting', detail: (p) => `Odkaz používá ${p.host}, kde může stránku zveřejnit kdokoli. Běžné firmy tam zákazníky posílají zřídka.` },
     'brand-impersonation': { title: 'Jméno odesílatele používá značku z jiné domény', detail: (p) => `Jméno odesílatele uvádí „${p.brand}“, ale e-mail přichází z ${p.domain}.` },

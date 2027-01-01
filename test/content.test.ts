@@ -840,6 +840,29 @@ describe('patterns added on 2026-11-29', () => {
   });
 });
 
+describe('patterns added on 2027-01-01', () => {
+  it('notices an authority domain that stands in the path of another site', () => {
+    const found = findContentIssues(
+      { ...empty, bodyText: 'https://shop.example/abc.go.jp' },
+      { fromName: '', fromDomain: 'shop.example', fromAddress: null, hasReplyHeaders: false, recipientAddresses: [] },
+    );
+    expect(found).toEqual([{ code: 'link-path-authority', severity: 'warning', params: { shown: 'abc.go.jp', host: 'shop.example' } }]);
+    expect(codes({ bodyHtml: '<a href="https://shop.example/www.irs.gov/">Open</a>' })).toEqual(['link-path-authority']);
+    expect(codes({ bodyText: 'https://shop.example/service.gov.uk?id=1' })).toEqual(['link-path-authority']);
+  });
+
+  it('leaves authorities, archives and ordinary files alone', () => {
+    for (const url of ['https://www.nta.go.jp/', 'https://www.usa.gov/irs.gov', 'https://archive.example/web/2026/https://www.irs.gov/', 'https://scan.example/domain/irs.gov', 'https://shop.example/gov', 'https://shop.example/list.go', 'https://shop.example/?u=irs.gov']) {
+      expect(codes({ bodyText: url }), url).toEqual([]);
+    }
+  });
+
+  it('sees a random name below it.com', () => {
+    expect(codes({}, '', 'mail.mkzxcnsd.it.com')).toEqual(['random-sender-domain']);
+    expect(codes({}, '', 'shop.it.com')).toEqual([]);
+  });
+});
+
 describe('patterns added on 2026-12-30', () => {
   it('counts lnk.ua as a shortener, but not a longer name that ends the same way', () => {
     expect(codes({ bodyText: 'https://lnk.ua/abc' })).toEqual(['link-shortener']);

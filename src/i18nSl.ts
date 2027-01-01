@@ -393,6 +393,7 @@ export const sl: Messages = {
     'link-text-signed-sender': { title: 'Povezava vodi drugam, kot kaže', detail: (p) => `Povezava kaže ${p.shown}, vodi pa na ${p.host}. Domena pošiljatelja je to e-pošto podpisala, sledenje v novicah pa pogosto deluje tako, zato se to ne šteje v stopnjo. Pred klikom preveri cilj.` },
     'link-ip-host': { title: 'Povezava vodi na goli naslov IP', detail: (p) => `Povezava vodi na ${p.host} namesto na ime domene. Običajni pošiljatelji tega redko počnejo.` },
     'link-punycode': { title: 'Povezava uporablja prikrito ime domene', detail: (p) => `${p.host} vsebuje posebne znake, ki lahko posnemajo druge črke.` },
+    'link-path-authority': { title: 'Povezava posnema naslov državnega organa', detail: (p) => `Povezava se konča s ${p.shown}, vendar vodi na ${p.host}. Zato je videti kot naslov državnega organa.` },
     'link-shortener': { title: 'Povezava skriva svoj cilj', detail: (p) => `Povezava uporablja skrajševalnik ${p.host}, zato pravi cilj ni viden. To je vedno sumljivo, saj lahko pošteni pošiljatelji uporabijo celotno povezavo.` },
     'link-public-host': { title: 'Povezava vodi na brezplačno javno gostovanje', detail: (p) => `Povezava uporablja ${p.host}, kjer lahko stran objavi kdor koli. Običajna podjetja tja redko pošiljajo stranke.` },
     'brand-impersonation': { title: 'Ime pošiljatelja uporablja znamko z druge domene', detail: (p) => `Ime pošiljatelja omenja »${p.brand}«, e-pošta pa prihaja z ${p.domain}.` },

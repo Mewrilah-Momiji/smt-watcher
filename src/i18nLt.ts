@@ -393,6 +393,7 @@ export const lt: Messages = {
     'link-text-signed-sender': { title: 'Nuoroda veda kitur, nei rodo', detail: (p) => `Nuoroda rodo ${p.shown}, bet veda į ${p.host}. Siuntėjo domenas pasirašė šį laišką, o naujienlaiškių sekimas dažnai veikia taip, todėl tai neįskaičiuojama į lygį. Prieš spausdamas patikrink paskirtį.` },
     'link-ip-host': { title: 'Nuoroda veda į gryną IP adresą', detail: (p) => `Nuoroda veda į ${p.host}, o ne į domeno vardą. Įprasti siuntėjai taip daro retai.` },
     'link-punycode': { title: 'Nuoroda naudoja užmaskuotą domeno vardą', detail: (p) => `${p.host} turi specialiųjų simbolių, kurie gali imituoti kitas raides.` },
+    'link-path-authority': { title: 'Nuoroda imituoja valdžios institucijos adresą', detail: (p) => `Nuoroda baigiasi ${p.shown}, bet veda į ${p.host}. Todėl ji atrodo kaip valdžios institucijos adresas.` },
     'link-shortener': { title: 'Nuoroda slepia savo paskirtį', detail: (p) => `Nuoroda naudoja trumpintuvą ${p.host}, todėl tikroji paskirtis nematoma. Tai visada įtartina, nes sąžiningi siuntėjai gali naudoti visą nuorodą.` },
     'link-public-host': { title: 'Nuoroda veda į nemokamą viešą talpinimą', detail: (p) => `Nuoroda naudoja ${p.host}, kur kiekvienas gali paskelbti puslapį. Įprastai įmonės retai siunčia klientus ten.` },
     'brand-impersonation': { title: 'Siuntėjo varde naudojamas kito domeno prekės ženklas', detail: (p) => `Siuntėjo varde minimas „${p.brand}“, bet laiškas atkeliavo iš ${p.domain}.` },

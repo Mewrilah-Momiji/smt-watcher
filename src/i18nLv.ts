@@ -393,6 +393,7 @@ export const lv: Messages = {
     'link-text-signed-sender': { title: 'Saite ved citur, nekā rāda', detail: (p) => `Saite rāda ${p.shown}, bet ved uz ${p.host}. Sūtītāja domēns parakstīja šo e-pastu, un jaunumu vēstuļu izsekošana bieži darbojas tā, tāpēc tas netiek ieskaitīts līmenī. Pirms klikšķa pārbaudi mērķi.` },
     'link-ip-host': { title: 'Saite ved uz tīru IP adresi', detail: (p) => `Saite ved uz ${p.host}, nevis uz domēna vārdu. Parasti sūtītāji to dara reti.` },
     'link-punycode': { title: 'Saite izmanto maskētu domēna vārdu', detail: (p) => `${p.host} satur īpašas rakstzīmes, kas var atdarināt citus burtus.` },
+    'link-path-authority': { title: 'Saite atdarina valsts iestādes adresi', detail: (p) => `Saite beidzas ar ${p.shown}, bet ved uz ${p.host}. Tāpēc tā izskatās pēc valsts iestādes adreses.` },
     'link-shortener': { title: 'Saite slēpj savu mērķi', detail: (p) => `Saite izmanto saīsinātāju ${p.host}, tāpēc īstais mērķis nav redzams. Tas vienmēr ir aizdomīgi, jo godīgi sūtītāji var izmantot pilnu saiti.` },
     'link-public-host': { title: 'Saite ved uz bezmaksas publisku mitināšanu', detail: (p) => `Saite izmanto ${p.host}, kur ikviens var publicēt lapu. Parasti uzņēmumi reti sūta klientus uz turieni.` },
     'brand-impersonation': { title: 'Sūtītāja vārdā izmantots cita domēna zīmols', detail: (p) => `Sūtītāja vārdā minēts “${p.brand}”, bet e-pasts nāk no ${p.domain}.` },

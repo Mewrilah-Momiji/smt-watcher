@@ -40,6 +40,8 @@ export interface MailLink {
   storedUnsubscribe?: true;
   /** Set for Google's own redirect, which names its target only in code. */
   googleRedirect?: true;
+  /** A public authority's domain that stands in the path, while the host belongs to someone else. */
+  pathAuthority?: string;
 }
 
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 't.ly', 'rb.gy', 's.id', 'tiny.cc', 'bit.do', 'v.gd', 'abre.ai', 'share.google', 'lnk.ua'];
@@ -271,15 +273,29 @@ function isPagePath(url: string): boolean {
   }
 }
 
+/** Endings that only public authorities can register, such as nta.go.jp, service.gov.uk or irs.gov. */
+const AUTHORITY_DOMAIN = /^(?:[a-z0-9-]+\.)+(?:go\.(?:jp|kr|th|id)|gov(?:\.[a-z]{2})?|gouv\.fr|gob\.[a-z]{2}|gv\.at|admin\.ch|europa\.eu)$/i;
+
+/**
+ * A path that is nothing but an authority's domain, as in "https://name.example/abc.go.jp", makes the address look like
+ * that authority's. Archives and scanners put whole addresses or further folders in front, so they do not match.
+ */
+function pathAuthorityOf(url: string, host: string): string | null {
+  const name = new URL(url.startsWith('//') ? `https:${url}` : url).pathname.slice(1).replace(/\/$/, '').toLowerCase();
+  return AUTHORITY_DOMAIN.test(name) && !AUTHORITY_DOMAIN.test(host) ? name : null;
+}
+
 function linkOf(url: string, visibleText: string | null): MailLink | null {
   const host = hostOf(url);
   if (!host) return null;
   const redirectHost = hiddenPublicHost(url, host);
+  const pathAuthority = pathAuthorityOf(url, host);
   return {
     host,
     visibleText,
     ...(isPagePath(url) ? { page: true as const } : {}),
     ...(redirectHost ? { redirectHost } : {}),
+    ...(pathAuthority ? { pathAuthority } : {}),
     ...(GOOGLE_REDIRECT.test(url) ? { googleRedirect: true as const } : {}),
     ...(isStoredUnsubscribe(url, host, visibleText) ? { storedUnsubscribe: true as const } : {}),
   };
@@ -737,6 +753,15 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
       code: 'role-name-external',
       severity: 'warning',
       params: { domain: fromDomain },
+    });
+  }
+
+  const authorityLink = links.find((link) => link.pathAuthority);
+  if (authorityLink?.pathAuthority) {
+    findings.push({
+      code: 'link-path-authority',
+      severity: 'warning',
+      params: { shown: authorityLink.pathAuthority, host: authorityLink.host },
     });
   }
 

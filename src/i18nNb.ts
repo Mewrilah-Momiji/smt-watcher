@@ -393,6 +393,7 @@ export const nb: Messages = {
     'link-text-signed-sender': { title: 'En lenke fører et annet sted enn den viser', detail: (p) => `En lenke viser ${p.shown}, men peker til ${p.host}. Avsenderens domene signerte denne e-posten, og sporing i nyhetsbrev fungerer ofte slik, så det teller ikke med i nivået. Sjekk målet før du klikker.` },
     'link-ip-host': { title: 'En lenke peker til en ren IP-adresse', detail: (p) => `En lenke fører til ${p.host} i stedet for et domenenavn. Vanlige avsendere gjør sjelden dette.` },
     'link-punycode': { title: 'En lenke bruker et forkledd domenenavn', detail: (p) => `${p.host} inneholder spesialtegn som kan etterligne andre bokstaver.` },
+    'link-path-authority': { title: 'En lenke etterligner adressen til en myndighet', detail: (p) => `En lenke slutter på ${p.shown}, men fører til ${p.host}. Derfor ser den ut som adressen til en myndighet.` },
     'link-shortener': { title: 'En lenke skjuler målet sitt', detail: (p) => `En lenke bruker lenkeforkorteren ${p.host}, så det egentlige målet vises ikke. Det er alltid mistenkelig, fordi ærlige avsendere kan bruke hele lenken.` },
     'link-public-host': { title: 'En lenke fører til gratis offentlig nettlagring', detail: (p) => `En lenke bruker ${p.host}, der hvem som helst kan publisere en side. Vanlige bedrifter sender sjelden kunder dit.` },
     'brand-impersonation': { title: 'Avsendernavnet bruker et merke fra et annet domene', detail: (p) => `Avsendernavnet nevner «${p.brand}», men e-posten kommer fra ${p.domain}.` },

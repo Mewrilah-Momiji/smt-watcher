@@ -117,6 +117,8 @@ On 2026-12-28 a dating spam email really sent through Gmail showed no signs on 0
 
 On 2026-12-30 four spam emails were checked on 0.5.87, all at many signs. One from a forged Gmail address reached that level only through the provider's spam verdict, and its only link went to the short link service lnk.ua. Built for 0.5.88: lnk.ua counts as a shortener, which brings that email to many signs without the verdict. Measured before and after on all 13 collections (28418 emails): no match and no change. No email there links to lnk.ua, so this shows no false alarm, but only that one email supports the entry.
 
+On 2027-01-01 seven new emails were checked on 0.5.88: five of the six spam emails showed many signs and a genuine newsletter none. A Japanese email for a fake protection app only reached some signs. Built for 0.5.89: `it.com` counts as a public suffix, so the random name below it is seen, and `link-path-authority` (weight 2) matches a link whose path is nothing but an authority's domain, such as `name.example/abc.go.jp`. That email now shows many signs, the other six did not change. Measured before and after on all 13 collections (28418 emails): no change, and the new sign matches nothing, so only that one email supports it. 20066 of the emails are legitimate. None of those uses `it.com`, so the measurement says little about false alarms there. The 13 emails with `it.com` are all spam or phishing, 11 of them at many signs before and after, 2 at none.
+
 ## Next
 
 ### To do on 2026-11-05 after 08:00 (owner's request)

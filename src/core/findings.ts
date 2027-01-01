@@ -33,6 +33,7 @@ export type FindingCode =
   | 'link-text-signed-sender'
   | 'link-ip-host'
   | 'link-punycode'
+  | 'link-path-authority'
   | 'link-shortener'
   | 'brand-impersonation'
   | 'credential-request'
@@ -114,8 +115,9 @@ export interface FindingInput {
 }
 
 // The ICANN part of the Public Suffix List. Its private part, such as vercel.app, stays out, so that
-// a free host keeps one base domain for all its pages and the hosting rules can name it.
-const SUFFIXES = new Set(Object.entries(SUFFIXES_BY_TLD).flatMap(([tld, heads]) => heads.split(' ').map((head) => `${head}.${tld}`)));
+// a free host keeps one base domain for all its pages and the hosting rules can name it. it.com is the exception: it
+// sells names like a registry, so two names below it belong to different owners. Added on 2027-01-01.
+const SUFFIXES = new Set([...Object.entries(SUFFIXES_BY_TLD).flatMap(([tld, heads]) => heads.split(' ').map((head) => `${head}.${tld}`)), 'it.com']);
 const WILDCARDS = new Set(WILDCARD_SUFFIXES);
 const EXCEPTIONS = new Set(EXCEPTION_DOMAINS);
 

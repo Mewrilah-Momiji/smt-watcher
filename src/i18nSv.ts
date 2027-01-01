@@ -393,6 +393,7 @@ export const sv: Messages = {
     'link-text-signed-sender': { title: 'En länk leder någon annanstans än den visar', detail: (p) => `En länk visar ${p.shown} men pekar på ${p.host}. Avsändarens domän signerade mejlet, och spårning i nyhetsbrev fungerar ofta så, så det räknas inte in i nivån. Kontrollera målet innan du klickar.` },
     'link-ip-host': { title: 'En länk pekar på en ren IP-adress', detail: (p) => `En länk leder till ${p.host} i stället för ett domännamn. Vanliga avsändare gör sällan så.` },
     'link-punycode': { title: 'En länk använder ett förklätt domännamn', detail: (p) => `${p.host} innehåller specialtecken som kan härma andra bokstäver.` },
+    'link-path-authority': { title: 'En länk härmar en myndighets adress', detail: (p) => `En länk slutar med ${p.shown} men leder till ${p.host}. Därför ser den ut som en myndighets adress.` },
     'link-shortener': { title: 'En länk döljer sitt mål', detail: (p) => `En länk använder länkförkortaren ${p.host}, så det verkliga målet syns inte. Det är alltid misstänkt, eftersom ärliga avsändare kan använda hela länken.` },
     'link-public-host': { title: 'En länk leder till ett gratis offentligt webbhotell', detail: (p) => `En länk använder ${p.host}, där vem som helst kan publicera en sida. Vanliga företag skickar sällan kunder dit.` },
     'brand-impersonation': { title: 'Avsändarnamnet använder ett varumärke från en annan domän', detail: (p) => `Avsändarnamnet nämner ”${p.brand}”, men mejlet kommer från ${p.domain}.` },
