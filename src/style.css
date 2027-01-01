@@ -803,6 +803,15 @@ main {
   text-decoration: none;
 }
 
+.qr-result {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+
+.qr-result [role="status"] {
+  margin-inline-start: 0.75rem;
+}
+
 .sender-lookup {
   margin: 0 0 1.5rem;
   padding: 0.8rem 1rem;

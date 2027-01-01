@@ -69,6 +69,7 @@ export const ro: Messages = {
     'no-signs': { title: 'Nu s-au găsit semne', detail: 'Asta nu înseamnă că totul e în regulă. Multe e-mailuri de spam și fraudă nu au caracteristici tehnice. Rămâi prudent cu linkurile, atașamentele și cererile de date.' },
   },
   fraudWarning: 'Unele caracteristici indică o tentativă de fraudă. Nu da clic pe linkuri, nu deschide atașamente și nu introduce date. În schimb, deschide tu însuți în browser site-ul pe care îl cunoști și verifică acolo dacă mesajul este adevărat.',
+  qr: { scan: 'Verifică local codurile QR', checked: 'Imagini verificate', skipped: 'Imagini omise', found: 'Coduri QR găsite' },
   headersOnly: 'Au putut fi citite doar antetele, deci textul, linkurile și atașamentele nu au fost verificate. Pentru sesizări ai nevoie în continuare de e-mailul original.',
   noHtml: 'Acest e-mail nu avea o versiune formatată, așa că linkurile au fost verificate doar în textul simplu.',
   allFindings: (count) => `Toate constatările (${count})`,

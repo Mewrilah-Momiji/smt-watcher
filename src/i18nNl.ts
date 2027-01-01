@@ -69,6 +69,7 @@ export const nl: Messages = {
     'no-signs': { title: 'Geen tekenen gevonden', detail: 'Dit is geen geruststelling. Veel spam- en fraudemails hebben geen technische kenmerken. Blijf voorzichtig met links, bijlagen en vragen om gegevens.' },
   },
   fraudWarning: 'Sommige kenmerken wijzen op een poging tot fraude. Klik niet op links, open geen bijlagen en vul geen gegevens in. Open in plaats daarvan zelf de website die je kent in je browser en controleer daar of het bericht klopt.',
+  qr: { scan: 'QR-codes lokaal controleren', checked: 'Gecontroleerde afbeeldingen', skipped: 'Overgeslagen afbeeldingen', found: 'Gevonden QR-codes' },
   headersOnly: 'Alleen de headers konden worden gelezen, dus de tekst, links en bijlagen zijn niet gecontroleerd. Voor meldingen heb je nog steeds de originele e-mail nodig.',
   noHtml: 'Er was geen opgemaakte versie van deze e-mail, dus links zijn alleen in de platte tekst gecontroleerd.',
   allFindings: (count) => `Alle ${count} bevindingen`,

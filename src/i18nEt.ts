@@ -69,6 +69,7 @@ export const et: Messages = {
     'no-signs': { title: 'Märke ei leitud', detail: 'See ei tähenda, et kõik on korras. Paljudel rämps- ja petukirjadel tehnilisi tunnuseid pole. Ole endiselt ettevaatlik linkide, manuste ja andmepäringutega.' },
   },
   fraudWarning: 'Mõned tunnused viitavad pettusekatsele. Ära klõpsa linke, ära ava manuseid ja ära sisesta andmeid. Ava hoopis ise brauseris sulle tuntud veebileht ja kontrolli seal, kas sõnum vastab tõele.',
+  qr: { scan: 'Kontrolli QR-koode kohapeal', checked: 'Kontrollitud pildid', skipped: 'Vahele jäetud pildid', found: 'Leitud QR-koodid' },
   headersOnly: 'Lugeda õnnestus ainult päised, seega teksti, linke ja manuseid ei kontrollitud. Teatamiseks on sul endiselt vaja algset e-kirja.',
   noHtml: 'Sellel e-kirjal polnud vormindatud versiooni, seega kontrolliti linke ainult lihttekstis.',
   allFindings: (count) => `Kõik leiud (${count})`,

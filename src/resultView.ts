@@ -241,6 +241,52 @@ export function leaveResult(result: HTMLElement): void {
   document.querySelector<HTMLElement>('#file')?.focus({ preventScroll: true });
 }
 
+const qrScans = new WeakMap<HeaderReport, Promise<void>>();
+
+function qrControl(report: HeaderReport, source: MailSource, refresh: () => void): HTMLElement {
+  const m = t();
+  const panel = el('div');
+  panel.className = 'qr-result';
+  if (report.qr) {
+    const { checked, skipped, codes, hosts } = report.qr;
+    const summary = el('p', `${m.qr.checked} ${checked} · ${m.qr.skipped} ${skipped} · ${m.qr.found} ${codes}`);
+    summary.tabIndex = -1;
+    panel.append(summary);
+    if (hosts.length) {
+      const list = el('ul');
+      for (const host of hosts) list.append(el('li', host));
+      panel.append(list);
+    }
+    return panel;
+  }
+  const button = el('button', m.qr.scan) as HTMLButtonElement;
+  button.type = 'button';
+  button.className = 'btn btn-ghost';
+  const status = el('span');
+  status.setAttribute('role', 'status');
+  panel.append(button, status);
+  const check = async () => {
+    button.disabled = true;
+    status.textContent = m.lookup.searching;
+    // Reuse a pending scan if a language or country change rebuilt the view.
+    const task = qrScans.get(report) ?? import('./core/qr')
+      .then(qr => qr.scanReportQr(report, source.fileName, source.data));
+    qrScans.set(report, task);
+    try {
+      await task;
+      if (panel.isConnected) refresh();
+    } catch {
+      status.textContent = m.fileFailed;
+      button.disabled = false;
+    } finally {
+      qrScans.delete(report);
+    }
+  };
+  button.addEventListener('click', check);
+  if (qrScans.has(report)) void check();
+  return panel;
+}
+
 export function renderResult(result: HTMLElement, report: HeaderReport, source: MailSource, options: { keepView?: boolean; backToList?: () => void } = {}): void {
   const m = t();
   const fields: [string, string | null][] = [
@@ -297,7 +343,7 @@ export function renderResult(result: HTMLElement, report: HeaderReport, source: 
   if (assessment.phishingSigns) {
     verdict.append(el('p', m.fraudWarning));
   }
-  if (!report.bodyText && !report.hasHtml) {
+  if (!report.bodyText && !report.hasHtml && !report.qr) {
     verdict.append(el('p', m.headersOnly));
   }
   if (assessment.level === 'no-signs' && hasUnsubscribeHeader(report.rawHeaders)) {
@@ -334,6 +380,11 @@ export function renderResult(result: HTMLElement, report: HeaderReport, source: 
   const assessmentView = el('div');
   assessmentView.className = 'view';
   assessmentView.append(riskScale(assessment.level), verdict);
+  if (report.qrAvailable) assessmentView.append(qrControl(report, source, () => {
+    if (result.hidden) return;
+    renderResult(result, report, source, { ...options, keepView: true });
+    result.querySelector<HTMLElement>('.view:not([hidden]) .qr-result p')?.focus({ preventScroll: true });
+  }));
   if (ranked.length > 0) assessmentView.append(findingList(ranked.slice(0, VISIBLE_FINDINGS)));
   assessmentView.append(actions);
   if (ranked.length > VISIBLE_FINDINGS) {

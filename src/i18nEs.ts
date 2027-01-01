@@ -69,6 +69,7 @@ export const es: Messages = {
     'no-signs': { title: 'No se han encontrado indicios', detail: 'Esto no es una garantía. Muchos correos de spam y fraude no muestran rasgos técnicos. Ten cuidado con los enlaces, los adjuntos y las peticiones de datos.' },
   },
   fraudWarning: 'Algunos rasgos apuntan a un intento de fraude. No hagas clic en enlaces, no abras adjuntos y no introduzcas ningún dato. En su lugar, abre tú mismo en el navegador la web que conoces y comprueba allí si el mensaje es cierto.',
+  qr: { scan: 'Comprobar códigos QR localmente', checked: 'Imágenes comprobadas', skipped: 'Imágenes omitidas', found: 'Códigos QR encontrados' },
   headersOnly: 'Solo se han podido leer las cabeceras, así que el texto, los enlaces y los adjuntos no se han comprobado. Para denunciar sigues necesitando el correo original.',
   noHtml: 'No había una versión con formato de este correo, así que los enlaces solo se han comprobado en el texto plano.',
   allFindings: (count) => `Los ${count} hallazgos`,

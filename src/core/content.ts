@@ -618,6 +618,89 @@ function vehicleCatalogue(words: string): boolean {
       || (/verschiedener klassen und baujahre/i.test(text) && /zustandsbewertungen/i.test(text)));
 }
 
+function checkHosting(links: MailLink[], findings: Finding[]): void {
+  const fileHost = links.find((link) => isPublicHost(link.host))?.host ?? links.find((link) => link.redirectHost)?.redirectHost;
+  if (fileHost) {
+    // Spam that only links to a web page uploaded to public hosting, measured on 2026-12-18: 635 of 3309 Untroubled emails
+    // from September to November 2026 (552 of them rose to many signs), 53 private spam emails, 125 in Nazario and Phishing Pot,
+    // none of 1872 legitimate, 5149 Apache list or 13045 Princeton emails.
+    const onlyHostedPage = links.every((link) => isPublicHost(link.host)) && links.some((link) => link.page && isPublicHost(link.host));
+    findings.push({
+      code: 'link-public-host',
+      severity: 'note',
+      params: {
+        host: links.find((link) => link.storedUnsubscribe)?.host ?? fileHost,
+        ...(onlyHostedPage ? { onlyHostedPage: 'yes' } : {}),
+        ...(links.some((link) => link.storedUnsubscribe) ? { storedUnsubscribe: 'yes' } : {}),
+      },
+    });
+  }
+}
+
+function checkEndings(links: MailLink[], findings: Finding[], fromDomain: string | null): void {
+  const riskyDomain = [fromDomain, ...links.map((link) => link.host)].find((domain) => domain && RISKY_TLDS.has(domain.toLowerCase().split('.').at(-1) ?? ''));
+  if (riskyDomain) {
+    findings.push({
+      code: 'risky-tld',
+      severity: 'note',
+      params: { domain: riskyDomain },
+    });
+  }
+}
+
+function checkAuthorityPath(links: MailLink[], findings: Finding[]): void {
+  const authorityLink = links.find((link) => link.pathAuthority);
+  if (authorityLink?.pathAuthority) {
+    findings.push({
+      code: 'link-path-authority',
+      severity: 'warning',
+      params: { shown: authorityLink.pathAuthority, host: authorityLink.host },
+    });
+  }
+}
+
+function checkLinkHosts(links: MailLink[], findings: Finding[]): void {
+  // Loopback and private addresses cannot host a page for strangers. Measured on 2026-11-05: 7 links to 127.0.0.1
+  // in Apache developer emails, none of the 23 IP links in public spam and phishing.
+  const ipLink = links.find((link) => /^(\d{1,3}\.){3}\d{1,3}$|^\[/.test(link.host) && !PRIVATE_IP.test(link.host));
+  if (ipLink) {
+    findings.push({
+      code: 'link-ip-host',
+      severity: 'warning',
+      params: { host: ipLink.host },
+    });
+  }
+
+  const punycode = links.find((link) => link.host.split('.').some((label) => label.startsWith('xn--')));
+  if (punycode) {
+    findings.push({
+      code: 'link-punycode',
+      severity: 'note',
+      params: { host: punycode.host },
+    });
+  }
+
+  const shortener = links.find((link) => matchesHost(link.host, SHORTENERS) || link.googleRedirect);
+  if (shortener) {
+    findings.push({
+      code: 'link-shortener',
+      severity: 'warning',
+      params: { host: shortener.host },
+    });
+  }
+}
+
+/** Check QR web addresses in isolation. Never treat a QR payload as message text or HTML. */
+export function qrLinkFindings(urls: URL[]): Finding[] {
+  const links = urls.map(url => linkOf(url.href, null)).filter((link): link is MailLink => link !== null);
+  const findings: Finding[] = [];
+  checkHosting(links, findings);
+  checkEndings(links, findings, null);
+  checkAuthorityPath(links, findings);
+  checkLinkHosts(links, findings);
+  return findings;
+}
+
 export function findContentIssues(content: MailContent, context: MailContext): Finding[] {
   const findings: Finding[] = [];
   const links = extractLinks(content.bodyHtml, content.bodyText);
@@ -736,22 +819,7 @@ export function findContentIssues(content: MailContent, context: MailContext): F
     });
   }
 
-  const fileHost = links.find((link) => isPublicHost(link.host))?.host ?? links.find((link) => link.redirectHost)?.redirectHost;
-  if (fileHost) {
-    // Spam that only links to a web page uploaded to public hosting, measured on 2026-12-18: 635 of 3309 Untroubled emails
-    // from September to November 2026 (552 of them rose to many signs), 53 private spam emails, 125 in Nazario and Phishing Pot,
-    // none of 1872 legitimate, 5149 Apache list or 13045 Princeton emails.
-    const onlyHostedPage = links.every((link) => isPublicHost(link.host)) && links.some((link) => link.page && isPublicHost(link.host));
-    findings.push({
-      code: 'link-public-host',
-      severity: 'note',
-      params: {
-        host: links.find((link) => link.storedUnsubscribe)?.host ?? fileHost,
-        ...(onlyHostedPage ? { onlyHostedPage: 'yes' } : {}),
-        ...(links.some((link) => link.storedUnsubscribe) ? { storedUnsubscribe: 'yes' } : {}),
-      },
-    });
-  }
+  checkHosting(links, findings);
 
   const mixedInText = `${subject}
 ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
@@ -762,14 +830,7 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
     });
   }
 
-  const riskyDomain = [fromDomain, ...links.map((link) => link.host)].find((domain) => domain && RISKY_TLDS.has(domain.toLowerCase().split('.').at(-1) ?? ''));
-  if (riskyDomain) {
-    findings.push({
-      code: 'risky-tld',
-      severity: 'note',
-      params: { domain: riskyDomain },
-    });
-  }
+  checkEndings(links, findings, fromDomain);
 
   // A signed brand or sending platform may well write as its account or security team.
   if (fromDomain && ROLE_NAME_PATTERN.test(fromName) && !signedByBrand && !signedByPlatform && !isRecipientDomain(fromDomain, context.recipientAddresses)) {
@@ -780,14 +841,7 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
     });
   }
 
-  const authorityLink = links.find((link) => link.pathAuthority);
-  if (authorityLink?.pathAuthority) {
-    findings.push({
-      code: 'link-path-authority',
-      severity: 'warning',
-      params: { shown: authorityLink.pathAuthority, host: authorityLink.host },
-    });
-  }
+  checkAuthorityPath(links, findings);
 
   const script = foreignScript(bodyWithoutLinks);
   if (script) {
@@ -893,34 +947,7 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
     });
   }
 
-  // Loopback and private addresses cannot host a page for strangers. Measured on 2026-11-05: 7 links to 127.0.0.1
-  // in Apache developer emails, none of the 23 IP links in public spam and phishing.
-  const ipLink = links.find((link) => /^(\d{1,3}\.){3}\d{1,3}$|^\[/.test(link.host) && !PRIVATE_IP.test(link.host));
-  if (ipLink) {
-    findings.push({
-      code: 'link-ip-host',
-      severity: 'warning',
-      params: { host: ipLink.host },
-    });
-  }
-
-  const punycode = links.find((link) => link.host.split('.').some((label) => label.startsWith('xn--')));
-  if (punycode) {
-    findings.push({
-      code: 'link-punycode',
-      severity: 'note',
-      params: { host: punycode.host },
-    });
-  }
-
-  const shortener = links.find((link) => matchesHost(link.host, SHORTENERS) || link.googleRedirect);
-  if (shortener) {
-    findings.push({
-      code: 'link-shortener',
-      severity: 'warning',
-      params: { host: shortener.host },
-    });
-  }
+  checkLinkHosts(links, findings);
 
   if (fromDomain) {
     const fromBase = baseDomain(fromDomain);

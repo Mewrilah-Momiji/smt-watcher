@@ -188,6 +188,13 @@ export default defineConfig(({ mode }) => {
       },
     },
     {
+      name: 'qr-license',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'licenses/jsqr.txt', source: readFileSync('node_modules/jsqr/LICENSE', 'utf8') });
+      },
+    },
+    {
       name: 'extension-version',
       apply: 'build',
       closeBundle() {

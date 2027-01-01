@@ -69,6 +69,7 @@ export const fr: Messages = {
     'no-signs': { title: 'Aucun signe trouvé', detail: 'Ce n’est pas une garantie. Beaucoup de courriels de spam et de fraude ne présentent aucun signe technique. Reste prudent avec les liens, les pièces jointes et les demandes de données.' },
   },
   fraudWarning: 'Certains signes indiquent une tentative de fraude. Ne clique sur aucun lien, n’ouvre aucune pièce jointe et ne saisis aucune donnée. Ouvre plutôt toi-même le site que tu connais dans ton navigateur et vérifie là si le message est vrai.',
+  qr: { scan: 'Vérifier les codes QR localement', checked: 'Images vérifiées', skipped: 'Images ignorées', found: 'Codes QR détectés' },
   headersOnly: 'Seuls les en-têtes ont pu être lus, le texte, les liens et les pièces jointes n’ont donc pas été vérifiés. Pour un signalement, il te faut toujours le courriel d’origine.',
   noHtml: 'Aucune version mise en forme de ce courriel n’était disponible, les liens n’ont donc été vérifiés que dans le texte brut.',
   allFindings: (count) => `Les ${count} constats`,

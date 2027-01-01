@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 import { loadEnv } from 'vite';
 import { buildMsg } from './msgFixture';
+import { qrEmail, qrImage } from '../test/qrFixture';
 
 /** The country and language fields take a name or a code. An exact one counts at once, so the field may change its name. */
 async function choose(field: Locator, text: string): Promise<void> {
@@ -45,6 +46,29 @@ async function upload(page: Page, name: string, mimeType: string, buffer: Buffer
 }
 
 const openReport = (page: Page) => page.getByRole('button', { name: 'Report this email' }).click();
+
+test('QR scan is opt-in and reveals only hosts without fetching them', async ({ page }) => {
+  const image = qrImage('https://203.0.113.8/pay?token=private');
+  await upload(page, 'code.eml', MIME, qrEmail([image, qrImage('TICKET:123', 'jpeg')]));
+  const panel = page.locator('.qr-result');
+  await expect(panel).not.toContainText('203.0.113.8');
+  await expect(page.locator('.assessment')).not.toHaveClass(/many-signs/);
+  await page.getByRole('button', { name: 'Check QR codes locally' }).click();
+  await expect(panel).toContainText('Images checked 2');
+  await expect(panel).toContainText('QR codes found 2');
+  await expect(panel).toContainText('203.0.113.8');
+  await expect(panel.locator('a')).toHaveCount(0);
+  await expect(page.locator('#result')).not.toContainText('token=private');
+  await expect(page.locator('.assessment')).toHaveClass(/many-signs/);
+});
+
+test('QR scan keeps a ticket neutral in an Outlook attachment', async ({ page }) => {
+  await upload(page, 'ticket.msg', 'application/vnd.ms-outlook', buildMsg(qrImage('TICKET:123')));
+  const assessment = await page.locator('.assessment').getAttribute('class');
+  await page.getByRole('button', { name: 'Check QR codes locally' }).click();
+  await expect(page.locator('.qr-result')).toContainText('QR codes found 1');
+  await expect(page.locator('.assessment')).toHaveClass(assessment!);
+});
 
 const cleanEmail = (subject: string, extraHeader = ''): Buffer =>
   Buffer.from(`From: Shop <news@shop.example>\r\nTo: me@example.org\r\nSubject: ${subject}\r\nDate: Mon, 02 Nov 2026 10:00:00 +0100\r\nMessage-ID: <1@shop.example>\r\nAuthentication-Results: mx.example.org; spf=pass smtp.mailfrom=shop.example; dkim=pass header.d=shop.example; dmarc=pass header.from=shop.example\r\n${extraHeader}\r\nHello.\r\n`);

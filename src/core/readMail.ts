@@ -1,4 +1,6 @@
 import PostalMime from 'postal-mime';
+import { hasInlineImage, isMailImage } from './mailImages';
+import type { ImageDecoder } from './qr';
 import { buildReport, parseHeaders, type HeaderReport } from './headers';
 import { htmlToText } from './phones';
 
@@ -13,13 +15,14 @@ export class MailReadError extends Error {
 /** Emails without stored headers (such as drafts) cannot be analyzed. */
 export class MissingHeadersError extends MailReadError {}
 
-export async function readMail(fileName: string, data: ArrayBuffer): Promise<HeaderReport> {
+export async function readMail(fileName: string, data: ArrayBuffer, scanWith?: ImageDecoder): Promise<HeaderReport> {
   const extension = fileName.toLowerCase().split('.').at(-1);
-  if (extension === 'msg') return (await import('./readMsg')).readMsg(data);
-  if (extension === 'eml') return readEml(data);
+  if (extension !== 'msg' && extension !== 'eml' && extension !== 'txt') throw new MailReadError('wrong-type');
   // Phones cannot save .eml files, but the copied source saved as text is the same email.
-  if (extension === 'txt') return readEml(textAsEml(data));
-  throw new MailReadError('wrong-type');
+  const bytes = extension === 'txt' ? textAsEml(data) : data;
+  const report = extension === 'msg' ? (await import('./readMsg')).readMsg(bytes) : await readEml(bytes);
+  if (scanWith && report.qrAvailable) await (await import('./qr')).scanReportQr(report, fileName, bytes, scanWith);
+  return report;
 }
 
 /** Removes what text editors add to a saved source: a byte order mark, or UTF-16 from Windows editors. */
@@ -66,10 +69,12 @@ async function readEml(data: ArrayBuffer): Promise<HeaderReport> {
   }
   // postal-mime decodes encoded subjects such as =?UTF-8?...?=
   const parsed = await PostalMime.parse(data);
-  return buildReport(raw, {
+  const report = buildReport(raw, {
     subject: parsed.subject ?? null,
     bodyText: parsed.text ?? (parsed.html ? htmlToText(parsed.html) : null),
     bodyHtml: parsed.html ?? null,
     attachmentNames: parsed.attachments.flatMap((attachment) => attachment.filename ?? []),
   });
+  if (hasInlineImage(parsed.html) || parsed.attachments.some(a => isMailImage(a.mimeType, a.filename))) report.qrAvailable = true;
+  return report;
 }

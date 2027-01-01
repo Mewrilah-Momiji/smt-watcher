@@ -10,6 +10,7 @@ const root = resolve(import.meta.dirname, '..');
 const { values } = parseArgs({ options: {
   base: { type: 'string', default: 'HEAD' },
   collections: { type: 'string' },
+  qr: { type: 'boolean' },
   'extra-legitimate': { type: 'string', multiple: true },
   'extra-abuse': { type: 'string', multiple: true },
 } });
@@ -57,7 +58,7 @@ async function bundle(dir, revision) {
 function runWorker(core, files) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./mail-worker.mjs', import.meta.url), {
-      workerData: { core, files }, stdout: true, stderr: true,
+      workerData: { core, files, qr: values.qr }, stdout: true, stderr: true,
     });
     // A parser may log details of a damaged message. Never forward worker output.
     worker.stdout.resume();
@@ -88,7 +89,17 @@ async function main() {
     const rows = (await Promise.all(batches.map(batch => runWorker(core, batch)))).flat();
     const read = readGroups(rows);
     for (const [name, legitimate] of sets) {
-      const report = summarize(rows.filter(row => row.name === name), legitimate, read);
+      const selected = rows.filter(row => row.name === name);
+      const report = summarize(selected, legitimate, read);
+      if (values.qr) {
+        const qr = { mails: 0, checked: 0, skipped: 0, codes: 0, hosts: 0, small: 0, limit: 0, invalid: 0 };
+        for (const row of selected) {
+          if (!row.qr) continue;
+          qr.mails++;
+          for (const key of Object.keys(row.qr)) qr[key] += row.qr[key];
+        }
+        report.qr = qr;
+      }
       console.log(JSON.stringify({ name, legitimate, ...report }));
       if (report.errors || report.regressions) process.exitCode = 1;
     }

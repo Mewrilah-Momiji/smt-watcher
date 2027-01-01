@@ -69,6 +69,7 @@ export const cs: Messages = {
     'no-signs': { title: 'Nebyly nalezeny žádné znaky', detail: 'Neznamená to, že je vše v pořádku. Mnoho spamových a podvodných e-mailů nemá žádné technické znaky. Buď dál opatrný u odkazů, příloh a žádostí o údaje.' },
   },
   fraudWarning: 'Některé znaky ukazují na pokus o podvod. Neklikej na odkazy, neotvírej přílohy a nezadávej žádné údaje. Místo toho si sám otevři v prohlížeči stránku, kterou znáš, a ověř si tam, zda zpráva odpovídá pravdě.',
+  qr: { scan: 'Zkontrolovat QR kódy místně', checked: 'Zkontrolované obrázky', skipped: 'Přeskočené obrázky', found: 'Nalezené QR kódy' },
   headersOnly: 'Podařilo se přečíst jen hlavičky, takže text, odkazy a přílohy nebyly zkontrolovány. K hlášení stále potřebuješ původní e-mail.',
   noHtml: 'Tento e-mail neměl formátovanou verzi, odkazy byly proto zkontrolovány jen v prostém textu.',
   allFindings: (count) => `Všechna zjištění (${count})`,

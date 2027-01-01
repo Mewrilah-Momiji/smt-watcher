@@ -34,7 +34,7 @@ function storedRtf(html: string): Buffer {
  * Builds a .msg file, as real emails must stay out of the repository. It has no plain text body,
  * like many emails from Outlook, so its text can only come from the compressed RTF.
  */
-export function buildMsg(): Buffer {
+export function buildMsg(image?: Buffer): Buffer {
   const streams: [string, Buffer][] = [
     ['__substg1.0_0037001F', utf16('Offer in a msg file')],
     ['__substg1.0_007D001F', utf16(HEADERS)],
@@ -46,5 +46,17 @@ export function buildMsg(): Buffer {
     // The burner reads a Buffer's whole shared memory, so each stream gets its own copy.
     ...streams.map(([name, data]) => ({ name, type: TypeEnum.DOCUMENT, length: data.length, binaryProvider: () => new Uint8Array(data) })),
   ];
+  if (image) {
+    const index = entries.length;
+    entries[0].children!.push(index);
+    entries.push({ name: '__attach_version1.0_#00000000', type: TypeEnum.DIRECTORY, length: 0, children: [index + 1, index + 2, index + 3] });
+    for (const [name, data] of [
+      ['__substg1.0_3707001F', utf16('code.png')],
+      ['__substg1.0_37010102', image],
+      ['__properties_version1.0', Buffer.alloc(8)],
+    ] as const) {
+      entries.push({ name, type: TypeEnum.DOCUMENT, length: data.length, binaryProvider: () => new Uint8Array(data) });
+    }
+  }
   return Buffer.from(burn(entries));
 }

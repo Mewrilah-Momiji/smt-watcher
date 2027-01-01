@@ -36,3 +36,17 @@ The unchanged 0.5.90 core at `7f150ca` produced zero read errors and zero change
 Compared with `763e9aa`, the shared core processed the same 28,418 files plus 5,511 archive files in three optional sets. Of the archive files, 1,872 were labeled legitimate. The combined 33,929 files had 30,701 distinct byte sequences. The archive sets contributed 2,288 additional byte sequences.
 
 No read errors, new warnings, changes to finding codes or severities, assessment level changes or phishing flag changes occurred in any set. No additional abuse samples were detected in these collections. The new positive examples are synthetic tests in `test/actionTargets.test.ts`. They cover lookalikes, nested destinations, public hosting and recipient-specific account links.
+
+## Optional QR checks · milestone 0.5.93
+
+Pass `--qr` to exercise the optional scan on eligible messages in both revisions that support it. For the first comparison use `--base b1be536`, which predates QR scanning. The normal scan loads no QR decoder until requested. Website and Thunderbird use local browser bitmaps. The Node comparison uses pngjs and jpeg-js for rasterization and the same jsQR decoder and link checks as the browser. The browser tests use generated EML and MSG files and reject external requests.
+
+The scan considers PNG and JPEG attachments and inline base64 image sources. It looks for one code per image. It checks up to 64 image headers and attempts to decode up to 12 images per email. Each needs at least 32 pixels on both sides, at most 2 MiB of compressed data and at most two million pixels. The combined budget is six million pixels. Remote images, other formats and QR codes inside documents are outside this scan.
+
+Only complete HTTP or HTTPS addresses enter the link checks. Hosts are displayed locally as text. Raw QR data, query parameters and full addresses are excluded from the scan result. The comparison records aggregate counts only. Tickets, payment instructions and ordinary text do not trigger link checks. A failed or partial scan cannot establish that an image is safe.
+
+With synthetic PNGs and a warm decoder, the median of five local Node scans was 10 ms for one 165 × 165 image, 51 ms for twelve such images and 69 ms for a 1056 × 1056 image. A separate single-image run at the larger size increased resident process memory by about 5 MiB from immediately before to immediately after scanning. These numbers include reparsing and exclude fixture creation. Memory deltas do not measure peak allocations. Browser and mail client performance may differ.
+
+The comparison against `b1be536` took 195 seconds with eight workers. The 28,418 standard files included 309 eligible messages, 344 checked images and nine detected codes. Including the same 5,511 archive files as above raised coverage to 33,929 files, 537 eligible messages, 609 checked images and 12 detected codes. The 362 skipped image candidates were too small (170), over budget (46) or invalid or undecodable (146). Archive counts include duplicates.
+
+All messages parsed successfully. Findings were unchanged across 21,938 files labeled legitimate, including archive copies. Three abuse samples gained additional findings. No message changed assessment level or phishing flag. This tests the supported images in these collections and does not establish a general QR detection rate.

@@ -69,6 +69,7 @@ export const sv: Messages = {
     'no-signs': { title: 'Inga tecken hittades', detail: 'Det här är ingen garanti. Många skräp- och bedrägerimejl saknar tekniska kännetecken. Var fortsatt försiktig med länkar, bilagor och förfrågningar om uppgifter.' },
   },
   fraudWarning: 'Vissa kännetecken tyder på ett bedrägeriförsök. Klicka inte på länkar, öppna inte bilagor och ange inga uppgifter. Öppna i stället själv webbplatsen du känner till i din webbläsare och kontrollera där om meddelandet stämmer.',
+  qr: { scan: 'Kontrollera QR-koder lokalt', checked: 'Kontrollerade bilder', skipped: 'Överhoppade bilder', found: 'Hittade QR-koder' },
   headersOnly: 'Bara rubrikerna kunde läsas, så texten, länkarna och bilagorna har inte kontrollerats. För anmälningar behöver du fortfarande originalmejlet.',
   noHtml: 'Det fanns ingen formaterad version av mejlet, så länkarna kontrollerades bara i den rena texten.',
   allFindings: (count) => `Alla ${count} fynd`,

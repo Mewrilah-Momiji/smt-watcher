@@ -69,6 +69,7 @@ export const hu: Messages = {
     'no-signs': { title: 'Nem található jel', detail: 'Ez nem jelenti azt, hogy minden rendben van. Sok kéretlen és csaló e-mail nem mutat műszaki jeleket. Továbbra is légy óvatos a linkekkel, mellékletekkel és adatkérésekkel.' },
   },
   fraudWarning: 'Egyes jelek csalási kísérletre utalnak. Ne kattints linkekre, ne nyiss meg mellékleteket, és ne adj meg semmilyen adatot. Inkább magad nyisd meg a böngészőben az általad ismert oldalt, és ott ellenőrizd, igaz-e az üzenet.',
+  qr: { scan: 'QR-kódok helyi ellenőrzése', checked: 'Ellenőrzött képek', skipped: 'Kihagyott képek', found: 'Talált QR-kódok' },
   headersOnly: 'Csak a fejléceket sikerült beolvasni, így a szöveg, a linkek és a mellékletek nincsenek ellenőrizve. A bejelentéshez továbbra is az eredeti e-mailre van szükséged.',
   noHtml: 'Ennek az e-mailnek nem volt formázott változata, ezért a linkeket csak az egyszerű szövegben ellenőriztük.',
   allFindings: (count) => `Mind a ${count} megállapítás`,

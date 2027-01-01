@@ -69,6 +69,7 @@ export const fi: Messages = {
     'no-signs': { title: 'Merkkejä ei löytynyt', detail: 'Tämä ei ole takuu. Monissa roskaposteissa ja huijausviesteissä ei ole teknisiä merkkejä. Ole edelleen varovainen linkkien, liitteiden ja tietopyyntöjen kanssa.' },
   },
   fraudWarning: 'Jotkin piirteet viittaavat huijausyritykseen. Älä napsauta linkkejä, älä avaa liitteitä äläkä anna mitään tietoja. Avaa sen sijaan itse tuntemasi sivusto selaimessa ja tarkista siellä, pitääkö viesti paikkansa.',
+  qr: { scan: 'Tarkista QR-koodit paikallisesti', checked: 'Tarkistetut kuvat', skipped: 'Ohitetut kuvat', found: 'Löydetyt QR-koodit' },
   headersOnly: 'Vain otsakkeet voitiin lukea, joten tekstiä, linkkejä ja liitteitä ei ole tarkistettu. Ilmoituksia varten tarvitset edelleen alkuperäisen sähköpostin.',
   noHtml: 'Tästä sähköpostista ei ollut muotoiltua versiota, joten linkit tarkistettiin vain pelkästä tekstistä.',
   allFindings: (count) => `Kaikki havainnot (${count})`,

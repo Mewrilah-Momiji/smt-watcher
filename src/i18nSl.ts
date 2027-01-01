@@ -69,6 +69,7 @@ export const sl: Messages = {
     'no-signs': { title: 'Ni bilo najdenih znakov', detail: 'To ni zagotovilo. Veliko neželenih in goljufivih sporočil nima tehničnih značilnosti. Bodi še naprej previden pri povezavah, prilogah in zahtevah po podatkih.' },
   },
   fraudWarning: 'Nekatere značilnosti kažejo na poskus goljufije. Ne klikaj povezav, ne odpiraj prilog in ne vnašaj podatkov. Namesto tega sam v brskalniku odpri stran, ki jo poznaš, in tam preveri, ali sporočilo drži.',
+  qr: { scan: 'Lokalno preveri kode QR', checked: 'Preverjene slike', skipped: 'Preskočene slike', found: 'Najdene kode QR' },
   headersOnly: 'Prebrati je bilo mogoče samo glave, zato besedilo, povezave in priloge niso bili preverjeni. Za prijavo še vedno potrebuješ izvirno e-pošto.',
   noHtml: 'Ta e-pošta ni imela oblikovane različice, zato so bile povezave preverjene samo v navadnem besedilu.',
   allFindings: (count) => `Vse ugotovitve (${count})`,

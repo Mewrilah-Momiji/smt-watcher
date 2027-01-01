@@ -53,6 +53,8 @@ export interface ReceivedHop {
 }
 
 export interface HeaderReport {
+  qrAvailable?: boolean;
+  qr?: import('./qr').QrResult;
   from: string | null;
   to: string | null;
   subject: string | null;

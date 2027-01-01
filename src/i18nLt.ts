@@ -69,6 +69,7 @@ export const lt: Messages = {
     'no-signs': { title: 'Požymių nerasta', detail: 'Tai nereiškia, kad viskas gerai. Daug šlamšto ir sukčiavimo laiškų neturi techninių požymių. Ir toliau būk atsargus su nuorodomis, priedais ir duomenų prašymais.' },
   },
   fraudWarning: 'Kai kurie požymiai rodo sukčiavimo bandymą. Nespausk nuorodų, neatidaryk priedų ir neįvesk jokių duomenų. Verčiau pats atsidaryk naršyklėje tau žinomą svetainę ir ten patikrink, ar žinutė tikra.',
+  qr: { scan: 'Tikrinti QR kodus vietoje', checked: 'Patikrinti vaizdai', skipped: 'Praleisti vaizdai', found: 'Rasti QR kodai' },
   headersOnly: 'Pavyko perskaityti tik antraštes, todėl tekstas, nuorodos ir priedai nepatikrinti. Pranešimui vis tiek reikia originalaus laiško.',
   noHtml: 'Šis laiškas neturėjo formatuotos versijos, todėl nuorodos patikrintos tik paprastame tekste.',
   allFindings: (count) => `Visi radiniai (${count})`,

@@ -69,6 +69,7 @@ export const pt: Messages = {
     'no-signs': { title: 'Nenhum sinal encontrado', detail: 'Isto não é uma garantia. Muitos e-mails de spam e fraude não têm características técnicas. Tem cuidado com ligações, anexos e pedidos de dados.' },
   },
   fraudWarning: 'Algumas características apontam para uma tentativa de fraude. Não cliques em ligações, não abras anexos e não introduzas dados. Em vez disso, abre tu mesmo no navegador o site que conheces e verifica lá se a mensagem é verdadeira.',
+  qr: { scan: 'Verificar códigos QR localmente', checked: 'Imagens verificadas', skipped: 'Imagens ignoradas', found: 'Códigos QR encontrados' },
   headersOnly: 'Só foi possível ler os cabeçalhos, por isso o texto, as ligações e os anexos não foram verificados. Para denunciar continuas a precisar do e-mail original.',
   noHtml: 'Não havia uma versão formatada deste e-mail, por isso as ligações só foram verificadas no texto simples.',
   allFindings: (count) => `Todas as ${count} constatações`,

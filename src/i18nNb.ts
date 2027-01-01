@@ -69,6 +69,7 @@ export const nb: Messages = {
     'no-signs': { title: 'Ingen tegn funnet', detail: 'Dette er ingen garanti. Mange søppel- og svindelposter har ingen tekniske kjennetegn. Vær fortsatt forsiktig med lenker, vedlegg og forespørsler om opplysninger.' },
   },
   fraudWarning: 'Noen kjennetegn tyder på et svindelforsøk. Ikke klikk på lenker, ikke åpne vedlegg og ikke oppgi opplysninger. Åpne heller selv nettstedet du kjenner i nettleseren din, og sjekk der om meldingen stemmer.',
+  qr: { scan: 'Sjekk QR-koder lokalt', checked: 'Kontrollerte bilder', skipped: 'Bilder som ble hoppet over', found: 'QR-koder funnet' },
   headersOnly: 'Bare hodene kunne leses, så teksten, lenkene og vedleggene er ikke sjekket. For å melde trenger du fortsatt den opprinnelige e-posten.',
   noHtml: 'Det fantes ingen formatert versjon av denne e-posten, så lenkene ble bare sjekket i ren tekst.',
   allFindings: (count) => `Alle ${count} funn`,

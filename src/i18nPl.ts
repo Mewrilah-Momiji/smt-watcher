@@ -69,6 +69,7 @@ export const pl: Messages = {
     'no-signs': { title: 'Nie znaleziono oznak', detail: 'To nie jest zielone światło. Wiele wiadomości ze spamem i oszustwami nie ma cech technicznych. Zachowaj ostrożność wobec linków, załączników i próśb o dane.' },
   },
   fraudWarning: 'Niektóre cechy wskazują na próbę oszustwa. Nie klikaj linków, nie otwieraj załączników i nie podawaj żadnych danych. Zamiast tego sam otwórz w przeglądarce znaną ci stronę i tam sprawdź, czy wiadomość jest prawdziwa.',
+  qr: { scan: 'Sprawdź kody QR lokalnie', checked: 'Sprawdzone obrazy', skipped: 'Pominięte obrazy', found: 'Znalezione kody QR' },
   headersOnly: 'Udało się odczytać tylko nagłówki, więc treść, linki i załączniki nie zostały sprawdzone. Do zgłoszeń nadal potrzebujesz oryginalnej wiadomości.',
   noHtml: 'Ta wiadomość nie miała wersji sformatowanej, więc linki sprawdzono tylko w zwykłym tekście.',
   allFindings: (count) => `Wszystkie ustalenia (${count})`,

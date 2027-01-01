@@ -69,6 +69,7 @@ export const hr: Messages = {
     'no-signs': { title: 'Nisu pronađeni znakovi', detail: 'To ne znači da je sve u redu. Mnoge spam i prijevarne e-poruke nemaju tehničkih obilježja. Budi i dalje oprezan s poveznicama, privicima i zahtjevima za podacima.' },
   },
   fraudWarning: 'Neka obilježja upućuju na pokušaj prijevare. Ne klikaj poveznice, ne otvaraj privitke i ne unosi nikakve podatke. Umjesto toga sam u pregledniku otvori stranicu koju poznaješ i ondje provjeri je li poruka istinita.',
+  qr: { scan: 'Provjeri QR kodove lokalno', checked: 'Provjerene slike', skipped: 'Preskočene slike', found: 'Pronađeni QR kodovi' },
   headersOnly: 'Moguće je bilo pročitati samo zaglavlja, pa tekst, poveznice i privici nisu provjereni. Za prijavu ti i dalje treba izvorna e-poruka.',
   noHtml: 'Ova e-poruka nije imala oblikovanu verziju, pa su poveznice provjerene samo u običnom tekstu.',
   allFindings: (count) => `Svi nalazi (${count})`,

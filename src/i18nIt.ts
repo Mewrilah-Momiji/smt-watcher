@@ -69,6 +69,7 @@ export const it: Messages = {
     'no-signs': { title: 'Nessun segnale trovato', detail: 'Non è un via libera. Molte e-mail di spam e di frode non mostrano segnali tecnici. Resta prudente con link, allegati e richieste di dati.' },
   },
   fraudWarning: 'Alcuni segnali indicano un tentativo di frode. Non cliccare sui link, non aprire gli allegati e non inserire alcun dato. Apri invece tu stesso nel browser il sito che conosci e verifica lì se il messaggio è vero.',
+  qr: { scan: 'Verifica i codici QR in locale', checked: 'Immagini verificate', skipped: 'Immagini ignorate', found: 'Codici QR trovati' },
   headersOnly: 'È stato possibile leggere solo le intestazioni, quindi testo, link e allegati non sono stati verificati. Per le segnalazioni serve comunque l’e-mail originale.',
   noHtml: 'Non era disponibile una versione formattata di questa e-mail, quindi i link sono stati verificati solo nel testo semplice.',
   allFindings: (count) => `Tutti i ${count} rilievi`,

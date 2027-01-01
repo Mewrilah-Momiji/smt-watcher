@@ -69,6 +69,7 @@ export const lv: Messages = {
     'no-signs': { title: 'Pazīmes netika atrastas', detail: 'Tas nenozīmē, ka viss ir kārtībā. Daudziem surogātpasta un krāpniecības e-pastiem nav tehnisku pazīmju. Esi joprojām piesardzīgs ar saitēm, pielikumiem un datu pieprasījumiem.' },
   },
   fraudWarning: 'Dažas pazīmes norāda uz krāpšanas mēģinājumu. Neklikšķini uz saitēm, neatver pielikumus un neievadi nekādus datus. Tā vietā pats atver pārlūkā sev zināmu vietni un pārbaudi tur, vai ziņa ir patiesa.',
+  qr: { scan: 'Pārbaudīt QR kodus lokāli', checked: 'Pārbaudītie attēli', skipped: 'Izlaistie attēli', found: 'Atrastie QR kodi' },
   headersOnly: 'Izdevās nolasīt tikai galvenes, tāpēc teksts, saites un pielikumi nav pārbaudīti. Ziņošanai joprojām vajag oriģinālo e-pastu.',
   noHtml: 'Šim e-pastam nebija formatētas versijas, tāpēc saites pārbaudītas tikai vienkāršajā tekstā.',
   allFindings: (count) => `Visi konstatējumi (${count})`,

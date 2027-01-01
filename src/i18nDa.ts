@@ -69,6 +69,7 @@ export const da: Messages = {
     'no-signs': { title: 'Ingen tegn fundet', detail: 'Dette er ikke en blåstempling. Mange spam- og svindelmails har ingen tekniske kendetegn. Vær stadig forsigtig med links, vedhæftede filer og ønsker om oplysninger.' },
   },
   fraudWarning: 'Nogle kendetegn tyder på et svindelforsøg. Klik ikke på links, åbn ikke vedhæftede filer, og indtast ingen oplysninger. Åbn i stedet selv den hjemmeside, du kender, i din browser, og tjek der, om beskeden passer.',
+  qr: { scan: 'Kontrollér QR-koder lokalt', checked: 'Kontrollerede billeder', skipped: 'Oversprungne billeder', found: 'Fundne QR-koder' },
   headersOnly: 'Kun headerne kunne læses, så teksten, links og vedhæftede filer er ikke tjekket. Til anmeldelser skal du stadig bruge den originale e-mail.',
   noHtml: 'Der var ingen formateret udgave af denne e-mail, så links blev kun tjekket i den rene tekst.',
   allFindings: (count) => `Alle ${count} fund`,
