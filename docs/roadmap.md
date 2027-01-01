@@ -1,5 +1,7 @@
 # Roadmap
 
+See the [implementation roadmap after 0.5.90](implementation-roadmap.md) for priorities, acceptance criteria and the handoff between Codex and Claude.
+
 Goal: a universal tool that analyzes a suspicious email locally in the browser, explains the signs it finds and prepares a report to the right body for the chosen country. Germany comes first.
 
 Name: SMT Watcher (Simple Mail Transfer Watcher), slogan "Spammers' beloved foe". The name is the same in every language and never translated (owner, 2026-12-25). The German slogan is "Der Lieblingsfeind der Spammer". The local folder is still called `Applikation`.
