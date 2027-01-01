@@ -8,6 +8,17 @@ import { findingText, getLang, guideTitlePart, LANGS, setLang, t } from '../src/
 afterEach(() => setLang('en'));
 
 describe('findingText', () => {
+  it('distinguishes the button host from a possible embedded destination in every language', () => {
+    const params = { brand: 'DHL', action: 'Zur Zahlung', via: 'go.dhl.de', host: 'pay.example' };
+    for (const lang of LANGS) {
+      setLang(lang);
+      const { detail } = findingText({ code: 'external-brand-action', severity: 'warning', params });
+      expect(detail, lang).toContain(params.via);
+      expect(detail, lang).toContain(params.host);
+      expect(detail, lang).not.toContain('undefined');
+    }
+  });
+
   it.each([
     ['callbackBrand', 'ExampleBrand'],
     ['rejectedPaymentHost', 'payment.example'],

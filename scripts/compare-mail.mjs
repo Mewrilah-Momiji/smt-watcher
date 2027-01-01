@@ -10,6 +10,8 @@ const root = resolve(import.meta.dirname, '..');
 const { values } = parseArgs({ options: {
   base: { type: 'string', default: 'HEAD' },
   collections: { type: 'string' },
+  'extra-legitimate': { type: 'string', multiple: true },
+  'extra-abuse': { type: 'string', multiple: true },
 } });
 const sets = [
   ['LegitimeMails', true, join(root, 'LegitimeMails')],
@@ -23,6 +25,13 @@ if (values.collections !== undefined) {
   ];
   for (const name of external) {
     sets.push([name, name.startsWith('apache-') || name === 'princeton', resolve(values.collections, name, 'mails')]);
+  }
+}
+// Keep optional local archives separate from the standard collections and their totals.
+for (const kind of ['extra-legitimate', 'extra-abuse']) {
+  for (const [index, folder] of (values[kind] ?? []).entries()) {
+    if (!folder.trim()) throw new Error('Empty archive path');
+    sets.push([kind + '-' + (index + 1), kind === 'extra-legitimate', resolve(folder)]);
   }
 }
 

@@ -4,6 +4,8 @@ Run on the PC with Node 26, Git, tar and the project dependencies installed. Use
 
 Run both private collections with `npm run compare:mail -- --base origin/dev`. The default baseline is `HEAD`. Use a commit hash to repeat an earlier comparison. Add `--collections <root>` to include the eleven external collections listed in `scripts/compare-mail.mjs`, each under `<root>/<collection>/mails`. Apache and Princeton are treated as legitimate. The other external collections are abuse samples. Keep the selection the same when comparing results.
 
+Optional local sets can be supplied with repeated `--extra-legitimate <folder>` or `--extra-abuse <folder>` arguments. Each folder is scanned recursively and assigned a numbered label. Report archives separately because they may duplicate standard collections.
+
 The script loads the analysis core and data from Git into a temporary directory, builds them alongside the working copy and uses the same installed dependencies for both. It measures changes to the core and data. Dependency upgrades and differences in the website or Thunderbird interface need separate checks.
 
 ## Reading the results
@@ -28,3 +30,9 @@ Use `npm test -- test/mailComparison.test.ts` for the synthetic checks without p
 ## Initial control run
 
 The unchanged 0.5.90 core at `7f150ca` produced zero read errors and zero changes on 28,418 files in 13 collections, including 20,066 labeled legitimate. Across all selected collections the historical split selected 8,798 files. Grouping excluded 131 of them, leaving 8,667. In the private spam collection this reduced the subset from 221 files to 162 files in 149 groups. These counts describe the local inputs at the time of the run. They are not fixed thresholds or estimates of real-world accuracy.
+
+## Domain and action links · milestone 0.5.92
+
+Compared with `763e9aa`, the shared core processed the same 28,418 files plus 5,511 archive files in three optional sets. Of the archive files, 1,872 were labeled legitimate. The combined 33,929 files had 30,701 distinct byte sequences. The archive sets contributed 2,288 additional byte sequences.
+
+No read errors, new warnings, changes to finding codes or severities, assessment level changes or phishing flag changes occurred in any set. No additional abuse samples were detected in these collections. The new positive examples are synthetic tests in `test/actionTargets.test.ts`. They cover lookalikes, nested destinations, public hosting and recipient-specific account links.

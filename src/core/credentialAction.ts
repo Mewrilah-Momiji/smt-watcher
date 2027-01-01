@@ -1,4 +1,5 @@
 import { htmlActions, httpUrl, normalizeActionText } from './htmlActions';
+import { embeddedTargets } from './actionTargets';
 import type { MailContent } from './content';
 import { baseDomain } from './findings';
 
@@ -20,7 +21,7 @@ const PHONE = /(?<!\w)(?:\+\d{1,3}[ .-]+)?\(?\d{2,4}\)?[ .-]+\d{2,4}[ .-]+\d{3,4
 /** Checks the actual button for a personalized account link or an off-domain payment action. */
 export function externalAccountActions(content: MailContent, fromDomain: string, recipients: string[]): Record<string, string> {
   const html = content.bodyHtml ?? '';
-  const personalized = recipients.length > 0 && /email(?:=|&#0*61;|&#x0*3d;)/i.test(html);
+  const personalized = recipients.length > 0 && /email(?:=|&#0*61;|&#x0*3d;|%(?:25)?3d)/i.test(html);
   const rejectedPayment = /\b(?:rechazad|denegad|fallid)/i.test(html)
     && REJECTED_PAYMENT.test(normalizeActionText((content.subject ?? '') + ' ' + html.replace(/<[^<>]*>/g, ' ')));
   const params: Record<string, string> = {};
@@ -34,12 +35,17 @@ export function externalAccountActions(content: MailContent, fromDomain: string,
     if (!accountButton && !paymentButton) continue;
     const url = httpUrl(href);
     if (!url) continue;
-    const host = url.hostname.replace(/\.$/, '');
-    const domain = baseDomain(host);
-    if (mailDomains.has(domain)) continue;
-    if (paymentButton && !DELIVERY_DOMAINS.has(domain)) params.rejectedPaymentHost ??= host;
-    if (accountButton) {
-      for (const [key, value] of url.searchParams) {
+    if (paymentButton) {
+      const host = url.hostname.replace(/\.$/, '');
+      const domain = baseDomain(host);
+      if (!mailDomains.has(domain) && !DELIVERY_DOMAINS.has(domain)) params.rejectedPaymentHost ??= host;
+    }
+    if (!accountButton) continue;
+    // The address and the foreign host must belong to the same URL.
+    for (const target of [url, ...embeddedTargets(url)]) {
+      const host = target.hostname.replace(/\.$/, '');
+      if (mailDomains.has(baseDomain(host))) continue;
+      for (const [key, value] of target.searchParams) {
         if (key.toLowerCase() === 'email' && addresses.has(value.trim().toLowerCase())) params.recipientActionHost ??= host;
       }
     }

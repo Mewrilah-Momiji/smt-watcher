@@ -1,4 +1,5 @@
 import { BRANDS, SENDING_PLATFORMS, type Brand } from '../data/brands';
+import { embeddedTargets, imitatesDomain } from './actionTargets';
 import type { AuthSummary } from './auth';
 import { externalAccountActions, unexpectedChargeCallback } from './credentialAction';
 import { attributeOf, htmlActions, httpUrl, normalizeActionText } from './htmlActions';
@@ -322,9 +323,18 @@ function isPublicHost(host: string): boolean {
  */
 function hiddenPublicHost(url: string, host: string): string | null {
   if (!url.includes('?')) return null;
-  for (const value of new URL(url.startsWith('//') ? `https:${url}` : url).searchParams.values()) {
+  const parsed = new URL(url.startsWith('//') ? `https:${url}` : url);
+  for (const value of parsed.searchParams.values()) {
     const target = /^(?:https?:)?\/\//i.test(value) ? hostOf(value) : null;
     if (target && isPublicHost(target) && baseDomain(target) !== baseDomain(host)) return target;
+  }
+  // For deeper redirects require a hosted HTML page. A shared document or an
+  // image inside a tracking link is too common to count as a new signal.
+  if (/%(?:25)?2f|\/\//i.test(parsed.search)) {
+    for (const target of embeddedTargets(parsed)) {
+      const name = target.hostname.replace(/\.$/, '');
+      if (/\.html?$/i.test(target.pathname) && isPublicHost(name) && baseDomain(name) !== baseDomain(host)) return name;
+    }
   }
   return null;
 }
@@ -515,8 +525,7 @@ function foreignScript(text: string): 'cyrillic' | 'other' | null {
 // Shops can mention DHL delivery, an order total and their own checkout in the same email.
 // Require a specific delivery charge or payment confirmation for generic checkout labels.
 function dhlPaymentRequest(text: string): boolean {
-  return /\bdhl\b/i.test(text)
-    && /sendungsverfolgung|zustellung|nachzahlung|zollgebühr/i.test(text)
+  return /sendungsverfolgung|zustellung|nachzahlung|zollgebühr/i.test(text)
     && /(?:zahlung|gebühr).{0,45}\b\d{1,5}(?:[.,]\d{2})?\s*(?:€|eur\b)/i.test(text)
     && /nachzahlung|(?:zoll|zustell|liefer|lager)gebühr|erneute zustellung|bestätigen sie (?:bitte )?(?:die |ihre )?zahlung|zahlung.{0,30}(?:bestätigen|für die zustellung)/i.test(text);
 }
@@ -526,29 +535,39 @@ function externalBrandAction(words: string, html: string | null): Finding | unde
   if (!html) return;
   const text = normalizeActionText(words);
   const rules = [
-    { brand: 'BahnBonus', domains: ['bahn.de', 'bahnbonus.de', 'deutschebahn.com'],
-      applies: /\bbahn[ -]?bonus\b/i.test(text) && /verf[äa]ll|ablauf|(?:laufen|läuft).{0,30}ab\b/i.test(text),
+    { brand: 'BahnBonus', domains: ['bahn.de', 'bahnbonus.de', 'deutschebahn.com'], mention: /\bbahn[ -]?bonus\b/i,
+      request: /verf[äa]ll|ablauf|(?:laufen|läuft).{0,30}ab\b/i.test(text),
       label: /^(?:jetzt )?(?:meine )?(?:(?:bahnbonus[- ]?)?punkte (?:jetzt )?(?:einlösen|sichern)|prämien? (?:jetzt )?(?:auswählen|einlösen))$/i },
-    { brand: 'DHL', domains: ['dhl.de', 'dhl.com', 'deutschepost.de'],
-      applies: dhlPaymentRequest(text),
+    { brand: 'DHL', domains: ['dhl.de', 'dhl.com', 'deutschepost.de'], mention: /\bdhl\b/i,
+      request: dhlPaymentRequest(text),
       label: /^(?:weiter zur bestätigung|(?:jetzt )?(?:bezahlen|zahlen)|(?:weiter )?zur zahlung|(?:nach)?zahlung (?:jetzt )?(?:bestätigen|abschließen)|(?:zoll)?gebühr bezahlen)$/i },
-    { brand: 'N26', domains: ['n26.com', 'n26.de'],
-      applies: /\bn\s?26\b/i.test(text) && /identität.{0,40}(?:prüfen|bestätigen|verifizieren)|(?:prüfen|bestätigen|verifizieren).{0,40}identität/i.test(text),
+    { brand: 'N26', domains: ['n26.com', 'n26.de'], mention: /\bn\s?26\b/i,
+      request: /identität.{0,40}(?:prüfen|bestätigen|verifizieren)|(?:prüfen|bestätigen|verifizieren).{0,40}identität/i.test(text),
       label: /^(?:zum kundenportal|(?:jetzt )?(?:meine )?identität (?:jetzt )?(?:bestätigen|überprüfen|verifizieren)|jetzt bestätigen)$/i },
     // The sender's name in this email says only "Aktualisierung", so the brand list cannot catch it.
-    { brand: 'Easybank', domains: ['easybank.at', 'easybank.de', 'bawag.at', 'bawaggroup.com'],
-      applies: /\beasy[ -]?bank\b/i.test(text) && /\b2fa\b|zwei[- ]faktor/i.test(text),
+    { brand: 'Easybank', domains: ['easybank.at', 'easybank.de', 'bawag.at', 'bawaggroup.com'], mention: /\beasy[ -]?bank\b/i,
+      request: /\b2fa\b|zwei[- ]faktor/i.test(text),
       label: /^(?:jetzt )?(?:2fa|zwei[- ]faktor[- ]authentifizierung) (?:jetzt )?(?:aktivieren|einrichten)$/i },
   ];
-  const applicable = rules.filter(rule => rule.applies);
+  const applicable = rules.filter(rule => rule.mention.test(text)
+    && (rule.request || rule.mention.test(text.replace(/https?:\/\/\S+/gi, ' '))));
   if (!applicable.length) return;
   for (const { label, href } of htmlActions(html)) {
     const rule = applicable.find(entry => entry.label.test(label));
     if (!rule) continue;
-    const host = httpUrl(href)?.hostname.replace(/\.$/, '');
-    if (host && !matchesHost(host, rule.domains)) {
-      return { code: 'external-brand-action', severity: 'warning', params: { brand: rule.brand, action: label, host } };
-    }
+    const url = httpUrl(href);
+    if (!url) continue;
+    const outer = url.hostname.replace(/\.$/, '');
+    // Without an explicit request require a lookalike, not just another domain.
+    const suspect = (host: string) => !matchesHost(host, rule.domains)
+      && (rule.request || imitatesDomain(host, rule.domains));
+    // An official URL inside an untrusted link must never clear the outer host.
+    const embedded = [...embeddedTargets(url)].map(target => target.hostname.replace(/\.$/, '')).find(suspect);
+    const host = embedded ?? (suspect(outer) ? outer : undefined);
+    if (!host) continue;
+    const params: Record<string, string> = { brand: rule.brand, action: label, host };
+    if (host !== outer) params.via = outer;
+    return { code: 'external-brand-action', severity: 'warning', params };
   }
 }
 

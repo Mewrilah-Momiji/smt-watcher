@@ -4,6 +4,11 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## Unreleased
+
+- Checks DHL, BahnBonus, N26 and Easybank action links for lookalike domains and destinations embedded in redirect parameters. The result shows both the button domain and the possible destination when they differ.
+- Checks nested links to hosted HTML pages and personalized account confirmation links. These checks work offline without opening the links.
+
 ## 0.5.90 - 2027-01-01
 
 - Checks more ways of asking readers to redeem BahnBonus points, pay a DHL fee, verify an N26 identity or activate Easybank two-factor authentication. The check still requires a matching request and a button outside the known brand domains.
