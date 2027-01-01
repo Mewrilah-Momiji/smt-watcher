@@ -11,6 +11,7 @@
     "build:thunderbird": "tsc --noEmit && vite build --mode thunderbird",
     "preview": "vite preview",
     "test": "vitest run",
+    "compare:mail": "node scripts/compare-mail.mjs",
     "test:browser": "npm run build && playwright test",
     "deploy": "tsc --noEmit && node scripts/thunderbird-release.mjs && vite build && node scripts/deploy.mjs",
     "check:thunderbird": "npm run build:thunderbird && node scripts/thunderbird-check.mjs",

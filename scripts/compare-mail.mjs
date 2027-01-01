@@ -1,0 +1,94 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { Worker } from 'node:worker_threads';
+import { readGroups, summarize } from '../test/mailComparison.ts';
+
+const root = resolve(import.meta.dirname, '..');
+const { values } = parseArgs({ options: {
+  base: { type: 'string', default: 'HEAD' },
+  collections: { type: 'string' },
+} });
+const sets = [
+  ['LegitimeMails', true, join(root, 'LegitimeMails')],
+  ['SpamMails', false, join(root, 'SpamMails')],
+];
+if (values.collections !== undefined) {
+  const external = [
+    'apache-2026-10', 'princeton', 'nazario-2023', 'nazario-2024', 'nazario-2025',
+    'phishing-pot', 'phishing-pot-2026-11', 'phishing-pot-2026-12',
+    'untroubled-2026-09', 'untroubled-2026-10', 'untroubled-2026-11',
+  ];
+  for (const name of external) {
+    sets.push([name, name.startsWith('apache-') || name === 'princeton', resolve(values.collections, name, 'mails')]);
+  }
+}
+
+// Bundle only the two local analysis cores. Both use the same installed dependencies.
+async function bundle(dir, revision) {
+  execFileSync('git', ['archive', '--output=' + join(dir, 'base.tar'), '--format=tar', revision, 'src/core', 'src/data'], { cwd: root });
+  execFileSync('tar', ['-xf', 'base.tar'], { cwd: dir });
+  const entry = join(dir, 'index.ts');
+  writeFileSync(entry, `
+    export { readMail as readBase } from './src/core/readMail';
+    export { assess as assessBase } from './src/core/assessment';
+    export { readMail as readCandidate } from '../src/core/readMail';
+    export { assess as assessCandidate } from '../src/core/assessment';
+  `);
+  const { build } = await import('vite');
+  await build({
+    root, configFile: false, envFile: false, publicDir: false, logLevel: 'error',
+    build: { ssr: entry, outDir: join(dir, 'out'), rolldownOptions: { output: { entryFileNames: 'core.mjs' } } },
+  });
+  return join(dir, 'out', 'core.mjs');
+}
+
+function runWorker(core, files) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('./mail-worker.mjs', import.meta.url), {
+      workerData: { core, files }, stdout: true, stderr: true,
+    });
+    // A parser may log details of a damaged message. Never forward worker output.
+    worker.stdout.resume();
+    worker.stderr.resume();
+    let rows;
+    worker.on('message', data => { rows = data; });
+    worker.on('error', () => reject(new Error('Worker failed')));
+    worker.on('exit', code => code === 0 && rows?.length === files.length ? resolve(rows) : reject(new Error('Incomplete batch')));
+  });
+}
+
+async function main() {
+  const revision = execFileSync('git', ['rev-parse', '--verify', '--end-of-options', values.base + '^{commit}'],
+    { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const files = [];
+  for (const [name, , folder] of sets) {
+    const entries = readdirSync(folder, { recursive: true, withFileTypes: true })
+      .filter(file => file.isFile() && /\.(eml|msg|txt)$/i.test(file.name));
+    if (!entries.length) throw new Error('Empty collection');
+    for (const file of entries) files.push({ name, path: join(file.parentPath, file.name) });
+  }
+  const dir = mkdtempSync(join(root, '.mail-comparison-'));
+  try {
+    const core = await bundle(dir, revision);
+    console.log(JSON.stringify({ revision, candidate: 'working tree', files: files.length, sets: sets.length }));
+    const count = Math.min(8, availableParallelism(), files.length);
+    const batches = Array.from({ length: count }, (_, i) => files.filter((_, n) => n % count === i));
+    const rows = (await Promise.all(batches.map(batch => runWorker(core, batch)))).flat();
+    const read = readGroups(rows);
+    for (const [name, legitimate] of sets) {
+      const report = summarize(rows.filter(row => row.name === name), legitimate, read);
+      console.log(JSON.stringify({ name, legitimate, ...report }));
+      if (report.errors || report.regressions) process.exitCode = 1;
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+main().catch(() => {
+  console.error('Comparison incomplete. Check the trusted Git revision, Git, tar, dependencies and selected mail folders.');
+  process.exitCode = 2;
+});

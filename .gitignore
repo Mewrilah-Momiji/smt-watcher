@@ -1,4 +1,5 @@
 node_modules/
+.mail-comparison-*/
 dist/
 *.local
 
