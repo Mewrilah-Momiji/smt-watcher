@@ -4,13 +4,18 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
-## 0.5.89 - unreleased
+## 0.5.90 - 2027-01-01
+
+- Checks more ways of asking readers to redeem BahnBonus points, pay a DHL fee, verify an N26 identity or activate Easybank two-factor authentication. The check still requires a matching request and a button outside the known brand domains.
+- Reads button labels across formatting, punctuation and arrows. For buttons without text, it also checks image descriptions and accessible labels without loading images.
+- Thunderbird 0.5.72 includes the checks from both 0.5.89 and 0.5.90.
+
+## 0.5.89 - 2027-01-01
 
 - A link that ends in a public authority's domain, such as `name.example/abc.go.jp`, but leads to another site is now pointed out.
 - Random sender names below `it.com` are recognised, as each name there belongs to its own owner.
-- Thunderbird 0.5.72 includes the same checks.
 
-## 0.5.88 - unreleased
+## 0.5.88 - 2026-12-30
 
 - Links through the short link service lnk.ua now count as short links, which hide where they lead.
 - Thunderbird 0.5.71 includes the same check.
