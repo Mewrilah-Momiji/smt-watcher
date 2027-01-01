@@ -1,6 +1,7 @@
 import { BRANDS, SENDING_PLATFORMS, type Brand } from '../data/brands';
 import type { AuthSummary } from './auth';
 import { externalAccountActions, unexpectedChargeCallback } from './credentialAction';
+import { attributeOf, htmlActions, httpUrl, normalizeActionText } from './htmlActions';
 import { baseDomain, type Finding } from './findings';
 import { FREEMAIL_DOMAINS } from './sharedLists';
 
@@ -324,20 +325,12 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** The href of an a tag's attributes, quoted or not, as browsers read it: the first one wins. */
-function hrefOf(attributes: string): string | null {
-  for (const match of attributes.matchAll(/([^\s"'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
-    if (match[1].toLowerCase() === 'href') return match[2] ?? match[3] ?? match[4] ?? '';
-  }
-  return null;
-}
-
 export function extractLinks(html: string | null, text: string | null): MailLink[] {
   const links: MailLink[] = [];
   if (html) {
     // Quoted values may hold ">", and only an attribute named exactly href counts, not data-href in front of it.
     for (const match of html.matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a\s*>/gi)) {
-      const href = hrefOf(match[1])?.trim().replace(/&amp;/gi, '&');
+      const href = attributeOf(match[1], 'href')?.trim().replace(/&amp;/gi, '&');
       if (!href || !/^(https?:)?\/\//i.test(href)) continue;
       const link = linkOf(href, stripTags(match[2]));
       if (link) links.push(link);
@@ -503,31 +496,43 @@ function foreignScript(text: string): 'cyrillic' | 'other' | null {
   return (foreign - cyrillic) / letters < FOREIGN_SCRIPT_SHARE ? 'cyrillic' : 'other';
 }
 
+// Shops can mention DHL delivery, an order total and their own checkout in the same email.
+// Require a specific delivery charge or payment confirmation for generic checkout labels.
+function dhlPaymentRequest(text: string): boolean {
+  return /\bdhl\b/i.test(text)
+    && /sendungsverfolgung|zustellung|nachzahlung|zollgebühr/i.test(text)
+    && /(?:zahlung|gebühr).{0,45}\b\d{1,5}(?:[.,]\d{2})?\s*(?:€|eur\b)/i.test(text)
+    && /nachzahlung|(?:zoll|zustell|liefer|lager)gebühr|erneute zustellung|bestätigen sie (?:bitte )?(?:die |ihre )?zahlung|zahlung.{0,30}(?:bestätigen|für die zustellung)/i.test(text);
+}
+
 // Match the action itself. Legal links in the footer neither trigger nor excuse it.
-function externalBrandAction(words: string, links: MailLink[]): Finding | undefined {
-  const text = words.replace(/\s+/g, ' ');
+function externalBrandAction(words: string, html: string | null): Finding | undefined {
+  if (!html) return;
+  const text = normalizeActionText(words);
   const rules = [
     { brand: 'BahnBonus', domains: ['bahn.de', 'bahnbonus.de', 'deutschebahn.com'],
-      applies: /\bbahn[ -]?bonus\b/i.test(text) && /verfall|ablauf|laufen.{0,30}ab\b/i.test(text),
-      label: /^(?:jetzt )?(?:meine )?punkte (?:jetzt )?einlösen$/i },
+      applies: /\bbahn[ -]?bonus\b/i.test(text) && /verf[äa]ll|ablauf|(?:laufen|läuft).{0,30}ab\b/i.test(text),
+      label: /^(?:jetzt )?(?:meine )?(?:(?:bahnbonus[- ]?)?punkte (?:jetzt )?(?:einlösen|sichern)|prämien? (?:jetzt )?(?:auswählen|einlösen))$/i },
     { brand: 'DHL', domains: ['dhl.de', 'dhl.com', 'deutschepost.de'],
-      applies: /\bdhl\b/i.test(text) && /sendungsverfolgung|zustellung|nachzahlung|zollgebühr/i.test(text)
-        && /(?:zahlung|gebühr).{0,45}\b\d{1,5}(?:[.,]\d{2})?\s*(?:€|eur\b)/i.test(text),
-      label: /^(?:weiter zur bestätigung|(?:jetzt )?(?:bezahlen|zahlen)|zahlung bestätigen)$/i },
+      applies: dhlPaymentRequest(text),
+      label: /^(?:weiter zur bestätigung|(?:jetzt )?(?:bezahlen|zahlen)|(?:weiter )?zur zahlung|(?:nach)?zahlung (?:jetzt )?(?:bestätigen|abschließen)|(?:zoll)?gebühr bezahlen)$/i },
     { brand: 'N26', domains: ['n26.com', 'n26.de'],
-      applies: /\bn\s?26\b/i.test(text) && /identität.{0,40}(?:prüfen|bestätigen)|(?:prüfen|bestätigen).{0,40}identität/i.test(text),
-      label: /^(?:zum kundenportal|identität (?:bestätigen|überprüfen)|jetzt bestätigen)$/i },
+      applies: /\bn\s?26\b/i.test(text) && /identität.{0,40}(?:prüfen|bestätigen|verifizieren)|(?:prüfen|bestätigen|verifizieren).{0,40}identität/i.test(text),
+      label: /^(?:zum kundenportal|(?:jetzt )?(?:meine )?identität (?:jetzt )?(?:bestätigen|überprüfen|verifizieren)|jetzt bestätigen)$/i },
     // The sender's name in this email says only "Aktualisierung", so the brand list cannot catch it.
-    { brand: 'Easybank', domains: ['easybank.at', 'easybank.de', 'bawag.at'],
-      applies: /\beasy[ -]?bank\b/i.test(text) && /\b2fa\b|zwei-faktor/i.test(text),
-      label: /^(?:2fa jetzt aktivieren|(?:jetzt )?2fa aktivieren)$/i },
+    { brand: 'Easybank', domains: ['easybank.at', 'easybank.de', 'bawag.at', 'bawaggroup.com'],
+      applies: /\beasy[ -]?bank\b/i.test(text) && /\b2fa\b|zwei[- ]faktor/i.test(text),
+      label: /^(?:jetzt )?(?:2fa|zwei[- ]faktor[- ]authentifizierung) (?:jetzt )?(?:aktivieren|einrichten)$/i },
   ];
-  for (const rule of rules) {
-    if (!rule.applies) continue;
-    const link = links.find(({ visibleText, host }) => visibleText && rule.label.test(visibleText)
-      && !matchesHost(host.replace(/\.$/, ''), rule.domains));
-    if (link) return { code: 'external-brand-action', severity: 'warning',
-      params: { brand: rule.brand, action: link.visibleText!, host: link.host } };
+  const applicable = rules.filter(rule => rule.applies);
+  if (!applicable.length) return;
+  for (const { label, href } of htmlActions(html)) {
+    const rule = applicable.find(entry => entry.label.test(label));
+    if (!rule) continue;
+    const host = httpUrl(href)?.hostname.replace(/\.$/, '');
+    if (host && !matchesHost(host, rule.domains)) {
+      return { code: 'external-brand-action', severity: 'warning', params: { brand: rule.brand, action: label, host } };
+    }
   }
 }
 
@@ -755,7 +760,7 @@ ${bodyWithoutLinks}`.match(MIXED_SCRIPT_WORD)?.length ?? 0;
   }
 
   const words = `${subject}\n${content.bodyText ?? ''}`;
-  const action = externalBrandAction(words, links);
+  const action = externalBrandAction(words, content.bodyHtml);
   if (action) findings.push(action);
   const promotion = datingPromotion(context, bodyWithoutLinks, links) ?? flirtPromotion(context, `${subject}\n${bodyWithoutLinks}`, links);
   if (promotion) findings.push(promotion);

@@ -4,6 +4,12 @@ Changes that people using SMT Watcher notice. The version is set in `package.jso
 
 Each uploaded version raises the last number by one, whatever it changes. The Thunderbird extension has its own version, `thunderbirdVersion` in `package.json`, and is only released when `npm run check:thunderbird` reports that its build changed. `1.0.0` follows once the levels are measured on other people's emails.
 
+## 0.5.89 - unreleased
+
+- Checks more ways of asking readers to redeem BahnBonus points, pay a DHL fee, verify an N26 identity or activate Easybank two-factor authentication. The check still requires a matching request and a button outside the known brand domains.
+- Reads button labels across formatting, punctuation and arrows. For buttons without text, it also checks image descriptions and accessible labels without loading images.
+- Thunderbird 0.5.72 includes the same checks.
+
 ## 0.5.88 - unreleased
 
 - Links through the short link service lnk.ua now count as short links, which hide where they lead.

@@ -3,6 +3,7 @@ import { assess } from '../src/core/assessment';
 import { extractLinks, findContentIssues, type MailContent, type MailContext } from '../src/core/content';
 import { forReader, type Finding, type FindingCode } from '../src/core/findings';
 import { buildReport } from '../src/core/headers';
+import { readMail } from '../src/core/readMail';
 
 const empty: MailContent = { subject: null, bodyText: null, bodyHtml: null, attachmentNames: [] };
 
@@ -37,9 +38,69 @@ describe('fraud involving branded actions and offers', () => {
     expect(check(own, host).map(f => f.code)).not.toContain('external-brand-action');
   });
 
-  it('does not treat a shop checkout with a DHL shipping option as a delivery scam', () => {
-    expect(codes({ bodyText: 'Versand per DHL. Zahlung 25,00 EUR.',
-      bodyHtml: '<a href="https://shop.example/">Jetzt bezahlen</a>' })).not.toContain('external-brand-action');
+  it.each([
+    'Punkte einlösen',
+    'Punkte einlösen →',
+    'Punkte einlösen!',
+    '<img src="cid:test" alt="Punkte einlösen">',
+    'Prämie auswählen',
+    '» <b>Punkte</b>&nbsp;ein<span>l&ouml;sen</span> &rarr;',
+    'Pun&#x200B;kte<br>einl&#246;sen &#8594;',
+    '<img data-alt="Kontakt" alt="Jetzt Pr&auml;mie ausw&auml;hlen!" src="cid:test">',
+  ])('checks the actual BahnBonus button in an EML with %s', async (button) => {
+    const source = [
+      'From: Kundenservice <service@info.example>', 'To: reader@inbox.example',
+      'Message-ID: <001@info.example>', 'Subject: BahnBonus-Punkte verfallen bald',
+      'MIME-Version: 1.0', 'Content-Type: text/html; charset=utf-8', 'Content-Transfer-Encoding: 8bit', '',
+      `<a href="https://mail.example/">${button}</a><a href="https://www.bahn.de/">Impressum</a>`,
+    ].join('\r\n');
+    const report = await readMail('sample.eml', new TextEncoder().encode(source).buffer);
+    expect(report.findings).toContainEqual(expect.objectContaining({
+      code: 'external-brand-action', params: expect.objectContaining({ brand: 'BahnBonus', host: 'mail.example' }),
+    }));
+    expect(assess(report.findings)).toMatchObject({ level: 'many-signs', phishingSigns: true });
+  });
+
+  it.each([
+    ['DHL Zustellung: Nachzahlung 2,99 &euro;', 'Zur Zahlung &raquo;', 'my.dhl.de'],
+    ['N26: Bitte verifizieren Sie Ihre Identität.', 'Meine Identität jetzt verifizieren!', 'app.n26.com'],
+    ['Easybank: Zwei-Faktor-Authentifizierung', '« 2FA einrichten »', 'login.easybank.at'],
+  ])('keeps brand context and destination checks for %s', (bodyText, button, own) => {
+    const html = (host: string) => `<a href="//${host}/">${button}</a>`;
+    expect(codes({ bodyText, bodyHtml: html(own + '.example') })).toContain('external-brand-action');
+    expect(codes({ bodyText, bodyHtml: html(own) })).not.toContain('external-brand-action');
+    expect(codes({ bodyText: 'Unsere Angebote', bodyHtml: html('shop.example') })).not.toContain('external-brand-action');
+  });
+
+  it('uses the accessible name of an otherwise unlabelled action', () => {
+    expect(codes({ subject: 'Ihr BahnBonus-Guthaben verfällt',
+      bodyHtml: '<a href="https://other.example" aria-label="Punkte sichern →"><img src="cid:x"></a>',
+    })).toContain('external-brand-action');
+  });
+
+  it.each([
+    '<a href="https://other.example" aria-label="Punkte einlösen">Kontakt</a>',
+    '<a href="https://other.example"><img alt="Punkte einlösen">Impressum</a>',
+    '<a href="https://other.example">So kannst du Punkte einlösen!</a>',
+    '<a href="https://other.example">Jetzt klicken</a>',
+    '<a href="https://other.example"><img data-alt="Punkte einlösen"></a>',
+    '<a title=" href=https://other.example " href="https://bahn.de">Punkte einlösen!</a>',
+    '<a href="https://bahn.de" href="https://other.example">Punkte einlösen!</a>',
+    '<!-- <a href="https://other.example">Punkte einlösen</a> -->',
+    '<a href="mailto:test@example.org">Punkte einlösen</a>',
+  ])('avoids a brand warning for %s', bodyHtml => {
+    expect(codes({ subject: 'BahnBonus-Punkte verfallen', bodyHtml })).not.toContain('external-brand-action');
+  });
+
+  it.each(['Jetzt bezahlen', 'Zur Zahlung →', 'Zahlung abschließen!'])('does not treat a DHL shipping option and %s as a delivery scam', button => {
+    expect(codes({ bodyText: 'Zustellung per DHL. Ausstehende Zahlung 25,00 EUR.',
+      bodyHtml: `<a href="https://shop.example/">${button}</a>` })).not.toContain('external-brand-action');
+  });
+
+  it('recognises a redelivery request with an image button', () => {
+    expect(codes({ bodyText: 'DHL Sendungsverfolgung. Bitte bestätigen Sie die Zahlung (2,99 €) für die erneute Zustellung.',
+      bodyHtml: '<a href="https://other.example/"><img alt="Weiter zur Best&auml;tigung →"></a>' }))
+      .toContain('external-brand-action');
   });
 
   it('recognizes EUR after a large promised donation but not a small donation', () => {
@@ -702,6 +763,9 @@ describe('assess', () => {
 describe('buildReport', () => {
   it.each([
     ['Validate Account', 'forms.third-party.org', 'email=OWNER%40example.net', true],
+    ['Verify your account →', 'forms.third-party.org', 'email=owner%40example.net', true],
+    ['<img alt="Confirm your email!">', 'forms.third-party.org', 'email=owner%40example.net', true],
+    ['<img alt="Confirm your email!">', 'forms.third-party.org', 'email=other%40example.net', false],
     ['Unsubscribe', 'forms.third-party.org', 'email=owner%40example.net', false],
     ['Validate Account', 'forms.third-party.org', 'email=other%40example.net', false],
     ['Validate Account', 'portal.registrar.org', 'email=owner%40example.net', false],

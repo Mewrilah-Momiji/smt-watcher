@@ -117,6 +117,10 @@ On 2026-12-28 a dating spam email really sent through Gmail showed no signs on 0
 
 On 2026-12-30 four spam emails were checked on 0.5.87, all at many signs. One from a forged Gmail address reached that level only through the provider's spam verdict, and its only link went to the short link service lnk.ua. Built for 0.5.88: lnk.ua counts as a shortener, which brings that email to many signs without the verdict. Measured before and after on all 13 collections (28418 emails): no match and no change. No email there links to lnk.ua, so this shows no false alarm, but only that one email supports the entry.
 
+On 2027-01-01 the 0.5.89 candidate was compared with 0.5.88 (31ba270). All 28418 files in the 13 collections were read. Findings, levels and fraud warnings were unchanged for every file, including the 1872 private legitimate, 5149 Apache and 13045 Princeton emails. A separate check including backups and older exports covered 33929 files (30701 distinct file hashes) with the same result. No archived message triggered the branded action rule in either version. This checks for regressions but cannot measure the gain on new phishing campaigns.
+
+Five synthetic BahnBonus emails differed only in the button. The plain label worked before. A trailing arrow, an exclamation mark, an image with alt text and an alternative reward selection label now also trigger the fraud warning. All five passed in Chrome without loading remote content. Negative cases include genuine brand subdomains, unrelated footer links and shop payment buttons next to a DHL delivery option.
+
 ## Next
 
 ### To do on 2026-11-05 after 08:00 (owner's request)
