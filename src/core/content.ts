@@ -1,7 +1,7 @@
 import { BRANDS, SENDING_PLATFORMS, type Brand } from '../data/brands';
 import { embeddedTargets, imitatesDomain } from './actionTargets';
 import type { AuthSummary } from './auth';
-import { externalAccountActions, unexpectedChargeCallback } from './credentialAction';
+import { DELIVERY_DOMAINS, externalAccountActions, unexpectedChargeCallback } from './credentialAction';
 import { attributeOf, htmlActions, httpUrl, normalizeActionText } from './htmlActions';
 import { baseDomain, type Finding } from './findings';
 import { FREEMAIL_DOMAINS } from './sharedLists';
@@ -314,6 +314,15 @@ function isStoredUnsubscribe(url: string, host: string, visibleText: string | nu
 
 function isPublicHost(host: string): boolean {
   return matchesHost(host, PUBLIC_FILE_HOSTS) || BUCKET_HOST_PATTERN.test(host) || IPFS_HOST_PATTERN.test(host);
+}
+
+/** Multiple unrelated senders can use the same delivery, storage or short-link service. */
+export function isSharedDestination(host: string): boolean {
+  const domain = baseDomain(host);
+  return isPublicHost(host) || matchesHost(host, SHORTENERS) || DELIVERY_DOMAINS.has(domain)
+    || SENDING_PLATFORMS.includes(domain) || FREEMAIL_DOMAINS.has(domain)
+    || matchesHost(host, ['google.com', 'googleapis.com', 'amazonaws.com', 'cloudfront.net', 'azure.com',
+      'microsoft.com', 'office.com', 'facebook.com', 'instagram.com', 'linkedin.com', 'youtube.com', 'x.com', 'twitter.com']);
 }
 
 /**

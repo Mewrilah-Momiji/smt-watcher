@@ -1,6 +1,6 @@
 import './style.css';
 import './site.css';
-import { renderBatch, type BatchEntry } from './batchView';
+import { renderBatch, type Batch, type BatchEntry } from './batchView';
 import { setupControls } from './chrome';
 import type { HeaderReport } from './core/headers';
 import { MailReadError, readMail, readPastedText, textAsEml } from './core/readMail';
@@ -21,7 +21,7 @@ const pastedButton = document.querySelector<HTMLButtonElement>('#pasted-check')!
 const MAX_BATCH = 200;
 
 let shown: { report: HeaderReport; source: MailSource; backToList?: () => void } | null = null;
-let batch: { entries: BatchEntry[]; skipped: number } | null = null;
+let batch: Batch | null = null;
 // A newer file or text replaces a check that is still reading.
 let currentRun = 0;
 
@@ -57,7 +57,7 @@ function show(report: HeaderReport, source: MailSource): void {
 
 function showBatch(): void {
   shown = null;
-  renderBatch(result, batch!.entries, batch!.skipped, MAX_BATCH, (entry) => {
+  renderBatch(result, batch!, MAX_BATCH, (entry) => {
     if (!('report' in entry)) return;
     // Its own history entry, so that going back returns to the list.
     history.pushState(null, '', location.href);

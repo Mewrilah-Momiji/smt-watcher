@@ -92,6 +92,13 @@ export const fr: Messages = {
   blocklistsTitle: 'Vérifier le serveur d’envoi sur des listes de blocage',
   blocklistsNote: (ip) => `Le serveur d’envoi a l’adresse IP ${ip}. Pour la vérifier sur une liste de blocage publique, copie l’adresse et saisis-la sur l’une de ces pages. Cette page n’y envoie rien d’elle-même. Une inscription est un signe de plus, car les serveurs peuvent être partagés ou piratés, et l’absence d’inscription n’est pas une garantie.`,
   newsletterNote: 'Ce courriel contient les informations de désinscription d’une lettre d’information. Si tu connais l’expéditeur et ne souhaites plus la recevoir, la désinscription peut suffire. Le spam peut aussi imiter cela : si tu ne connais pas l’expéditeur, ne clique pas sur son lien de désinscription.',
+  campaign: {
+    title: 'Campagnes possibles',
+    note: 'Des textes similaires et une destination ou un contact en commun suggèrent un lien. Chaque e-mail garde sa propre évaluation.',
+    group: 'Groupe', all: 'Tous les e-mails', visible: 'Affichés',
+    destination: 'Même domaine de destination', mailbox: 'Même adresse de réponse',
+    phone: 'Même numéro de téléphone', wallet: 'Même adresse de portefeuille',
+  },
   batch: {
     reading: (done, total) => `Lecture du courriel ${done} sur ${total}…`,
     title: (count) => `${count} courriels vérifiés`,

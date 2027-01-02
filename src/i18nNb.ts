@@ -92,6 +92,13 @@ export const nb: Messages = {
   blocklistsTitle: 'Sjekk den sendende serveren på sperrelister',
   blocklistsNote: (ip) => `Den sendende serveren har IP-adressen ${ip}. For å sjekke den på en offentlig sperreliste kopierer du adressen og skriver den inn på en av disse sidene. Denne siden sender ingenting dit selv. En oppføring er enda et tegn, fordi servere kan være delte eller kapret, og ingen oppføring er ingen garanti.`,
   newsletterNote: 'Denne e-posten har avmeldingsopplysninger for et nyhetsbrev. Kjenner du avsenderen og ikke vil ha det lenger, kan det holde å melde deg av. Søppelpost kan også etterligne dette: kjenner du ikke avsenderen, ikke klikk på avmeldingslenken.',
+  campaign: {
+    title: 'Mulige kampanjer',
+    note: 'Lik tekst og felles mål eller kontakt tyder på en sammenheng. Hver e-post beholder sin egen vurdering.',
+    group: 'Gruppe', all: 'Alle e-poster', visible: 'Viser',
+    destination: 'Samme måldomene', mailbox: 'Samme svaradresse',
+    phone: 'Samme telefonnummer', wallet: 'Samme lommebokadresse',
+  },
   batch: {
     reading: (done, total) => `Leser e-post ${done} av ${total}…`,
     title: (count) => `${count} e-poster sjekket`,

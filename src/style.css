@@ -964,6 +964,52 @@ ul.checks small {
   color: var(--muted);
 }
 
+.campaigns {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.campaigns h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.campaigns p {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.campaign-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.campaign-filters button {
+  text-align: start;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.campaign-filters small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.campaign-filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+
 ul.batch-list {
   margin: 1.25rem 0 0;
   padding: 0;

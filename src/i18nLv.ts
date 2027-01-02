@@ -92,6 +92,13 @@ export const lv: Messages = {
   blocklistsTitle: 'Pārbaudīt sūtītāja serveri bloķēšanas sarakstos',
   blocklistsNote: (ip) => `Sūtītāja servera IP adrese ir ${ip}. Lai to pārbaudītu publiskā bloķēšanas sarakstā, nokopē adresi un ievadi to kādā no šīm lapām. Šī lapa pati tur neko nesūta. Ieraksts sarakstā ir vēl viena pazīme, jo serveri var būt koplietoti vai uzlauzti, un ieraksta trūkums nenozīmē, ka viss ir kārtībā.`,
   newsletterNote: 'Šajā e-pastā ir jaunumu vēstules atrakstīšanās dati. Ja zini sūtītāju un vairs negribi to saņemt, var pietikt ar atrakstīšanos. Arī surogātpasts to var atdarināt: ja sūtītāju nepazīsti, neklikšķini uz atrakstīšanās saites.',
+  campaign: {
+    title: 'Iespējamās kampaņas',
+    note: 'Līdzīgs teksts un kopīgs mērķis vai kontaktinformācija norāda uz saistību. Katras vēstules vērtējums paliek nemainīgs.',
+    group: 'Grupa', all: 'Visas vēstules', visible: 'Parādītas',
+    destination: 'Tas pats mērķa domēns', mailbox: 'Tā pati atbildes adrese',
+    phone: 'Tas pats tālruņa numurs', wallet: 'Tā pati maka adrese',
+  },
   batch: {
     reading: (done, total) => `Lasa e-pastu ${done} no ${total}…`,
     title: (count) => `Pārbaudītie e-pasti: ${count}`,

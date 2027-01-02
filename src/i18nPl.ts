@@ -92,6 +92,13 @@ export const pl: Messages = {
   blocklistsTitle: 'Sprawdź serwer nadawczy na listach blokad',
   blocklistsNote: (ip) => `Serwer nadawczy ma adres IP ${ip}. Aby sprawdzić go na publicznej liście blokad, skopiuj adres i wpisz go na jednej z tych stron. Ta strona sama niczego tam nie wysyła. Wpis na liście to kolejna oznaka, bo serwery mogą być współdzielone lub przejęte, a brak wpisu nie jest zielonym światłem.`,
   newsletterNote: 'Ta wiadomość zawiera dane do wypisania się z newslettera. Jeśli znasz nadawcę i nie chcesz już go otrzymywać, wypisanie się może wystarczyć. Spam też może to naśladować: jeśli nie znasz nadawcy, nie klikaj jego linku do wypisania.',
+  campaign: {
+    title: 'Możliwe kampanie',
+    note: 'Podobna treść i wspólny cel lub kontakt sugerują związek. Każda wiadomość zachowuje swoją ocenę.',
+    group: 'Grupa', all: 'Wszystkie wiadomości', visible: 'Wyświetlono',
+    destination: 'Ta sama domena docelowa', mailbox: 'Ten sam adres do odpowiedzi',
+    phone: 'Ten sam numer telefonu', wallet: 'Ten sam adres portfela',
+  },
   batch: {
     reading: (done, total) => `Odczytywanie wiadomości ${done} z ${total}…`,
     title: (count) => `Sprawdzone wiadomości: ${count}`,

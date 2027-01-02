@@ -92,6 +92,13 @@ export const pt: Messages = {
   blocklistsTitle: 'Verificar o servidor de envio em listas de bloqueio',
   blocklistsNote: (ip) => `O servidor de envio tem o endereço IP ${ip}. Para o verificar numa lista de bloqueio pública, copia o endereço e introdu-lo numa destas páginas. Esta página não envia nada para lá por si. Estar numa lista é mais um sinal, porque os servidores podem ser partilhados ou comprometidos, e não estar não é uma garantia.`,
   newsletterNote: 'Este e-mail contém os dados para cancelar a subscrição de uma newsletter. Se conheces o remetente e já não a queres receber, cancelar pode bastar. O spam também pode imitar isto: se não conheces o remetente, não cliques na ligação de cancelamento.',
+  campaign: {
+    title: 'Possíveis campanhas',
+    note: 'Textos semelhantes com um destino ou contacto em comum sugerem uma ligação. Cada e-mail mantém a sua avaliação.',
+    group: 'Grupo', all: 'Todos os e-mails', visible: 'A mostrar',
+    destination: 'Mesmo domínio de destino', mailbox: 'Mesmo endereço de resposta',
+    phone: 'Mesmo número de telefone', wallet: 'Mesmo endereço de carteira',
+  },
   batch: {
     reading: (done, total) => `A ler o e-mail ${done} de ${total}…`,
     title: (count) => `${count} e-mails verificados`,

@@ -92,6 +92,13 @@ export const et: Messages = {
   blocklistsTitle: 'Kontrolli saatvat serverit blokeerimisloenditest',
   blocklistsNote: (ip) => `Saatva serveri IP-aadress on ${ip}. Kui soovid seda avalikust blokeerimisloendist kontrollida, kopeeri aadress ja sisesta see mõnel neist lehtedest. See leht ise sinna midagi ei saada. Loendis olemine on veel üks märk, sest serverid võivad olla jagatud või häkitud, ja loendist puudumine ei tähenda, et kõik on korras.`,
   newsletterNote: 'See e-kiri sisaldab uudiskirjast loobumise andmeid. Kui tunned saatjat ega soovi seda enam saada, võib loobumisest piisata. Rämpspost võib ka seda jäljendada: kui sa saatjat ei tunne, ära klõpsa loobumislinki.',
+  campaign: {
+    title: 'Võimalikud kampaaniad',
+    note: 'Sarnane tekst ja ühine sihtkoht või kontakt viitavad seosele. Iga kiri säilitab oma hinnangu.',
+    group: 'Rühm', all: 'Kõik kirjad', visible: 'Kuvatud',
+    destination: 'Sama sihtdomeen', mailbox: 'Sama vastuseaadress',
+    phone: 'Sama telefoninumber', wallet: 'Sama rahakoti aadress',
+  },
   batch: {
     reading: (done, total) => `Loen e-kirja ${done}/${total}…`,
     title: (count) => `Kontrollitud e-kirju: ${count}`,

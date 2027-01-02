@@ -92,6 +92,13 @@ export const fi: Messages = {
   blocklistsTitle: 'Tarkista lähettävä palvelin estolistoilta',
   blocklistsNote: (ip) => `Lähettävän palvelimen IP-osoite on ${ip}. Jos haluat tarkistaa sen julkiselta estolistalta, kopioi osoite ja syötä se jollekin näistä sivuista. Tämä sivu ei lähetä sinne mitään itse. Listalla oleminen on yksi merkki lisää, koska palvelimet voivat olla jaettuja tai kaapattuja, eikä listalta puuttuminen ole takuu.`,
   newsletterNote: 'Tässä sähköpostissa on uutiskirjeen tilauksen peruutustiedot. Jos tunnet lähettäjän etkä halua viestejä enää, peruutus voi riittää. Roskaposti voi myös jäljitellä tätä: jos et tunne lähettäjää, älä napsauta peruutuslinkkiä.',
+  campaign: {
+    title: 'Mahdolliset kampanjat',
+    note: 'Samankaltainen teksti ja yhteinen kohde tai yhteystieto viittaavat yhteyteen. Jokainen viesti säilyttää oman arvionsa.',
+    group: 'Ryhmä', all: 'Kaikki viestit', visible: 'Näytetään',
+    destination: 'Sama kohdeverkkotunnus', mailbox: 'Sama vastausosoite',
+    phone: 'Sama puhelinnumero', wallet: 'Sama lompakko-osoite',
+  },
   batch: {
     reading: (done, total) => `Luetaan sähköpostia ${done}/${total}…`,
     title: (count) => `Tarkistettuja sähköposteja: ${count}`,

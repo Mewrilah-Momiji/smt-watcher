@@ -23,7 +23,7 @@ Each selected folder must contain at least one .eml, .msg or .txt file. Each mes
 | Code | Meaning |
 | --- | --- |
 | 0 | All selected files were analyzed with no regression under the checks below. Existing misclassifications can remain. |
-| 1 | At least one read or analysis failed, a legitimate message gained a warning code, higher level, phishing flag or new pattern label, or an abuse sample lost a level or phishing flag. A file counts at most once towards regressions. |
+| 1 | At least one read or analysis failed, a legitimate message gained a warning code, higher level, phishing flag or new pattern label, or an abuse sample lost a level or phishing flag. With `--campaigns`, any grouped legitimate file also fails the run. Review the separate group counts alongside the per-file regressions. |
 | 2 | Setup failed, a selected collection was missing or empty, or a worker failed. Discard incomplete results. |
 
 Use `npm test -- test/mailComparison.test.ts` for the synthetic checks without private data. For a control run compare an unchanged core against its own revision. All change counters should be zero. Review coverage and counts before relying on any comparison.
@@ -72,3 +72,31 @@ Both with and without the optional QR scan, all 33,929 files parsed. None of the
 | Crypto recovery | 1 | 1 |
 
 These are labels on existing findings. The collections do not provide verified ground truth for each subtype. Vehicle offers, dating spam, delivery charges, loyalty points and app installation were covered by synthetic cases only. The comparison uses counts and pattern identifiers and exports no evidence text.
+
+## Local campaign grouping · milestone 0.6.0
+
+The website groups only the current selection of up to 200 files. It keeps the original risk order and exports only visible rows when a filter is active. The grouping adds no finding, score or report field. It creates no history of senders or contacts across batches.
+
+Candidates need an existing specific pattern or both the highest assessment level and a phishing flag. List headers, automatic responses and replies are excluded. The first 8,192 characters of the body supply up to 160 normalized words. Distinct sequences of three words must overlap by at least two thirds of their union for every pair in a group. At least eight such sequences and two different message identities are required. The identity is the trimmed Message-ID, falling back to the stored headers.
+
+One shared contact or destination is also required. The check prefers a Bitcoin address in an extortion message, then a reply mailbox, then an international phone number in contact context, then the domain of a flagged action or a single external link domain. Common hosting, newsletter and short-link services are excluded as domain evidence. Contact previews are masked. Similarities are clues and do not establish that the messages have the same author.
+
+Run `npm run compare:mail -- --base 1a68d3c --campaigns --collections <root>` with the same optional archive folders as before. Repeat with `--qr`. The workers send only hashes for text comparisons, identities and contacts, and suppress previews. The command prints aggregate counts. It checks the following selections separately.
+
+- `standard` checks all standard collections together, excluding optional archives.
+- `all` compares the entire selected inventory, including archives, across sources.
+- `legitimateOnly` checks whether legitimate mail alone produces any groups.
+- `batches` uses successive blocks of 200 in input order to reproduce the website limit. A possible campaign can appear in several blocks or be split across them.
+
+The first three selections are offline stress tests. `legitimate` counts grouped files labeled legitimate, `mixed` counts groups containing both classes, and `byMatch` counts groups by the shared signal. An archive copy cannot establish a group by itself but can be a member of an existing group. Counts therefore include copies. Individual campaign membership has no independently verified ground truth in these collections.
+
+The initial run grouped four files using a numeric domain suffix. Registrable-domain extraction can truncate IPv4 addresses to the last two components, so numeric endings were excluded from domain matching. This removed one group. The final runs with and without QR scanning agreed on every count below.
+
+| Selection | Files | Possible groups | Grouped files | Legitimate files grouped |
+| --- | ---: | ---: | ---: | ---: |
+| Standard collections | 28,418 | 38 | 126 | 0 |
+| All collections and archives together | 33,929 | 45 | 282 | 0 |
+| Legitimate only | 21,938 | 0 | 0 | 0 |
+| Blocks of up to 200 | 33,929 | 66 | 239 | 0 |
+
+Across all files together, 24 groups shared a reply mailbox, 15 a destination domain, four a Bitcoin address and two a phone number. No group mixed legitimate and abuse samples. Both runs against `1a68d3c` had zero read errors and no changes to findings, assessment levels, phishing flags or pattern labels.

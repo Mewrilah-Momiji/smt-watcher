@@ -92,6 +92,13 @@ export const lt: Messages = {
   blocklistsTitle: 'Tikrinti siuntėjo serverį blokavimo sąrašuose',
   blocklistsNote: (ip) => `Siuntėjo serverio IP adresas yra ${ip}. Norėdamas jį patikrinti viešame blokavimo sąraše, nukopijuok adresą ir įvesk jį viename iš šių puslapių. Šis puslapis pats ten nieko nesiunčia. Įrašas sąraše yra dar vienas požymis, nes serveriai gali būti bendri ar įsilaužti, o įrašo nebuvimas nereiškia, kad viskas gerai.`,
   newsletterNote: 'Šiame laiške yra naujienlaiškio atsisakymo duomenų. Jei pažįsti siuntėją ir nebenori jo laiškų, gali pakakti atsisakyti. Šlamštas gali tai ir imituoti: jei siuntėjo nepažįsti, nespausk atsisakymo nuorodos.',
+  campaign: {
+    title: 'Galimos kampanijos',
+    note: 'Panašus tekstas ir bendras tikslas arba kontaktas rodo galimą ryšį. Kiekvienas laiškas išlaiko savo įvertinimą.',
+    group: 'Grupė', all: 'Visi laiškai', visible: 'Rodoma',
+    destination: 'Tas pats paskirties domenas', mailbox: 'Tas pats atsakymo adresas',
+    phone: 'Tas pats telefono numeris', wallet: 'Tas pats piniginės adresas',
+  },
   batch: {
     reading: (done, total) => `Skaitomas laiškas ${done} iš ${total}…`,
     title: (count) => `Patikrinti laiškai: ${count}`,

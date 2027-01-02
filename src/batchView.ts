@@ -1,4 +1,5 @@
 import { assess, type AssessmentLevel } from './core/assessment';
+import { campaignSignal, findCampaigns } from './core/campaigns';
 import { forReader } from './core/findings';
 import type { HeaderReport } from './core/headers';
 import { buildCsv } from './core/csv';
@@ -42,8 +43,15 @@ function saveCsv(entries: BatchEntry[]): void {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
+export interface Batch {
+  entries: BatchEntry[];
+  skipped: number;
+  selected?: BatchEntry;
+}
+
 /** Lists the checked emails, those with the most signs first. Nothing here leaves the browser. */
-export function renderBatch(result: HTMLElement, entries: BatchEntry[], skipped: number, limit: number, open: (entry: BatchEntry) => void): void {
+export function renderBatch(result: HTMLElement, batch: Batch, limit: number, open: (entry: BatchEntry) => void): void {
+  const { entries, skipped } = batch;
   const m = t();
   const view = el('div');
   view.className = 'view';
@@ -55,6 +63,11 @@ export function renderBatch(result: HTMLElement, entries: BatchEntry[], skipped:
   const list = el('ul');
   list.className = 'batch-list';
   const sorted = [...entries].sort((a, b) => levelOf(a) - levelOf(b));
+  const groups = findCampaigns(entries.map(entry => 'report' in entry ? campaignSignal(entry.report) : undefined));
+  const membership = new Map<BatchEntry, number>();
+  groups.forEach((group, i) => group.members.forEach(index => membership.set(entries[index], i)));
+  const rows = new Map<BatchEntry, HTMLElement>();
+  let visible = sorted;
   for (const entry of sorted) {
     const item = el('li');
     const mail = el('div');
@@ -66,6 +79,8 @@ export function renderBatch(result: HTMLElement, entries: BatchEntry[], skipped:
       const name = entry.report.subject || m.batch.noSubject;
       mail.append(el('strong', name), el('small', entry.report.from ?? entry.fileName));
       if (pattern) mail.append(el('small', `${m.patternTitle} · ${m.patterns[pattern.kind]}`));
+      const group = membership.get(entry);
+      if (group !== undefined) mail.append(el('small', `${m.campaign.group} ${group + 1}`));
       const button = el('button', m.batch.open) as HTMLButtonElement;
       button.type = 'button';
       button.className = 'btn btn-ghost';
@@ -76,7 +91,44 @@ export function renderBatch(result: HTMLElement, entries: BatchEntry[], skipped:
       mail.append(el('strong', entry.fileName), el('small', entry.failure()));
       item.append(mail);
     }
+    rows.set(entry, item);
     list.append(item);
+  }
+
+  if (groups.length) {
+    const section = el('section');
+    section.className = 'campaigns';
+    const heading = el('h2', `${m.campaign.title} (${groups.length})`);
+    heading.id = 'campaign-title';
+    section.setAttribute('aria-labelledby', heading.id);
+    const filters = el('div');
+    filters.className = 'campaign-filters';
+    const status = el('p');
+    status.setAttribute('role', 'status');
+    const buttons = new Map<number, HTMLButtonElement>();
+    const select = (index: number) => {
+      batch.selected = groups[index] ? entries[groups[index].members[0]] : undefined;
+      visible = index === -1 ? sorted : sorted.filter(entry => membership.get(entry) === index);
+      list.replaceChildren(...visible.map(entry => rows.get(entry)!));
+      for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === index));
+      status.textContent = `${m.campaign.visible} ${visible.length} / ${entries.length}`;
+    };
+    const filter = (index: number, label: string, detail?: string) => {
+      const button = el('button', label) as HTMLButtonElement;
+      button.type = 'button';
+      if (detail) button.append(el('small', detail));
+      button.addEventListener('click', () => select(index));
+      buttons.set(index, button);
+      filters.append(button);
+    };
+    filter(-1, m.campaign.all);
+    groups.forEach((group, index) => {
+      filter(index, `${m.campaign.group} ${index + 1} (${group.members.length})`,
+        `${m.campaign[group.match]} · ${group.preview}`);
+    });
+    select(batch.selected ? membership.get(batch.selected) ?? -1 : -1);
+    section.append(heading, el('p', m.campaign.note), filters, status);
+    view.append(section);
   }
 
   const another = el('button', m.anotherButton) as HTMLButtonElement;
@@ -88,7 +140,7 @@ export function renderBatch(result: HTMLElement, entries: BatchEntry[], skipped:
   const csv = el('button', m.batch.saveCsv) as HTMLButtonElement;
   csv.type = 'button';
   csv.className = 'btn btn-ghost';
-  csv.addEventListener('click', () => saveCsv(sorted));
+  csv.addEventListener('click', () => saveCsv(visible));
   actions.append(csv, another);
   view.append(list, actions, el('p', m.batch.saveCsvNote));
 

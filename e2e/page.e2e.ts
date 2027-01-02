@@ -105,6 +105,65 @@ test.describe('possible fraud patterns', () => {
   });
 });
 
+test.describe('local campaigns', () => {
+  const parcel = (id: string, host = 'pickup.example', extra = '') => ({
+    name: 'parcel-' + id + '.eml', mimeType: MIME,
+    buffer: Buffer.from([
+      'From: Service <service@sender.example>', 'To: user@recipient.example',
+      'Subject: DHL ' + id, 'Message-ID: <parcel-' + id + '@sender.example>',
+      'MIME-Version: 1.0', 'Content-Type: text/html; charset=utf-8', 'Content-Transfer-Encoding: 8bit', '',
+      '<p>Ihre DHL Sendung wartet auf die Zustellung. Zur erneuten Zustellung ist eine Nachzahlung von 2,99 EUR erforderlich. Bitte bestätigen Sie die Zahlung heute über den folgenden Link.</p>',
+      `<a href="https://${host}/pay?reference=${id}">Zur Zahlung</a>`, extra,
+    ].join('\r\n')),
+  });
+
+  test('shows evidence, filters the CSV and restores the group after opening a mail', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    await page.locator('#file').setInputFiles([
+      parcel('A'), parcel('B'), { name: 'plain.eml', mimeType: MIME, buffer: cleanEmail('Plain') },
+      { name: 'unreadable.txt', mimeType: 'text/plain', buffer: Buffer.from('x') },
+    ]);
+    const region = page.getByRole('region', { name: 'Possible campaigns (1)' });
+    const rows = page.locator('.batch-list li');
+    await expect(rows).toHaveCount(4);
+    const group = region.getByRole('button', { name: /Group 1.*Same destination domain.*pickup.example/ });
+    await group.focus();
+    await page.keyboard.press('Enter');
+    await expect(group).toHaveAttribute('aria-pressed', 'true');
+    await expect(region.getByRole('status')).toContainText('2 / 4');
+    await expect(rows).toHaveCount(2);
+    expect(await region.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    const [download] = await Promise.all([
+      page.waitForEvent('download'), page.getByRole('button', { name: 'Save list as CSV' }).click(),
+    ]);
+    const csv = readFileSync(await download.path(), 'utf8');
+    expect(csv).toContain('parcel-A.eml');
+    expect(csv).toContain('parcel-B.eml');
+    expect(csv).not.toMatch(/plain\.eml|unreadable\.txt|pickup\.example/);
+    await page.getByRole('button', { name: 'View DHL A' }).click();
+    await expect(page.locator('.fraud-pattern')).toContainText('Fake delivery fee');
+    await page.getByRole('button', { name: 'Back to the list' }).click();
+    await expect(group).toHaveAttribute('aria-pressed', 'true');
+    await expect(rows).toHaveCount(2);
+    await choose(page.getByRole('combobox', { name: 'Language' }), 'de');
+    await expect(page.getByRole('button', { name: /Gruppe 1.*Gleiche Zieldomain/ })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Alle E-Mails', exact: true }).click();
+    await expect(rows).toHaveCount(4);
+  });
+
+  test('masks phone numbers and never carries matches into the next batch', async ({ page }) => {
+    await page.goto('/');
+    const input = page.locator('#file');
+    await input.setInputFiles([parcel('A', 'one.example', 'Call +1 202 555 0142'), parcel('B', 'two.example', 'Call +1 202 555 0142')]);
+    await expect(page.locator('.campaigns')).toContainText('Same phone number · …0142');
+    await expect(page.locator('.campaigns')).not.toContainText('202 555');
+    await input.setInputFiles([parcel('C', 'mail.sendgrid.net'), parcel('D', 'mail.sendgrid.net')]);
+    await expect(page.locator('.batch-list')).toContainText('DHL C');
+    await expect(page.locator('.campaigns')).toHaveCount(0);
+  });
+});
+
 test.describe('several emails and newsletters', () => {
   test('notes that unsubscribing may be enough only for a newsletter without signs', async ({ page }) => {
     await upload(page, 'news.eml', MIME, cleanEmail('News', 'List-Unsubscribe: <https://shop.example/u>\r\n'));

@@ -92,6 +92,13 @@ export const da: Messages = {
   blocklistsTitle: 'Tjek den afsendende server på spærrelister',
   blocklistsNote: (ip) => `Den afsendende server har IP-adressen ${ip}. For at tjekke den på en offentlig spærreliste kopierer du adressen og indtaster den på en af disse sider. Denne side sender intet dertil af sig selv. En optagelse er endnu et tegn, for servere kan være delte eller hackede, og ingen optagelse er ikke en blåstempling.`,
   newsletterNote: 'Denne e-mail har afmeldingsoplysningerne fra et nyhedsbrev. Kender du afsenderen og vil ikke længere have det, er det måske nok at afmelde sig. Spam kan også efterligne dette: kender du ikke afsenderen, så klik ikke på afmeldingslinket.',
+  campaign: {
+    title: 'Mulige kampagner',
+    note: 'Lignende tekst og en fælles destination eller kontakt tyder på en sammenhæng. Hver mail beholder sin egen vurdering.',
+    group: 'Gruppe', all: 'Alle mails', visible: 'Viser',
+    destination: 'Samme destinationsdomæne', mailbox: 'Samme svaradresse',
+    phone: 'Samme telefonnummer', wallet: 'Samme walletadresse',
+  },
   batch: {
     reading: (done, total) => `Læser e-mail ${done} af ${total}…`,
     title: (count) => `${count} e-mails tjekket`,

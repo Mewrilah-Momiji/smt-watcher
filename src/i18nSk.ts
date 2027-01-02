@@ -92,6 +92,13 @@ export const sk: Messages = {
   blocklistsTitle: 'Skontrolovať odosielajúci server na blokovacích zoznamoch',
   blocklistsNote: (ip) => `Odosielajúci server má IP adresu ${ip}. Ak ju chceš skontrolovať na verejnom blokovacom zozname, skopíruj adresu a zadaj ju na niektorej z týchto stránok. Táto stránka tam sama nič neodosiela. Záznam na zozname je ďalší znak, pretože servery môžu byť zdieľané alebo napadnuté, a žiadny záznam neznamená, že je všetko v poriadku.`,
   newsletterNote: 'Tento e-mail obsahuje údaje na odhlásenie z newslettera. Ak odosielateľa poznáš a už ho nechceš dostávať, môže stačiť sa odhlásiť. Spam to však vie napodobniť: ak odosielateľa nepoznáš, na odkaz na odhlásenie neklikaj.',
+  campaign: {
+    title: 'Možné kampane',
+    note: 'Podobné texty a spoločný cieľ alebo kontakt naznačujú súvislosť. Každý e-mail si zachová vlastné hodnotenie.',
+    group: 'Skupina', all: 'Všetky e-maily', visible: 'Zobrazené',
+    destination: 'Rovnaká cieľová doména', mailbox: 'Rovnaká adresa pre odpoveď',
+    phone: 'Rovnaké telefónne číslo', wallet: 'Rovnaká adresa peňaženky',
+  },
   batch: {
     reading: (done, total) => `Čítam e-mail ${done} z ${total}…`,
     title: (count) => `Skontrolované e-maily: ${count}`,

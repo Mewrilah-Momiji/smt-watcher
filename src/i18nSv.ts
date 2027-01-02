@@ -92,6 +92,13 @@ export const sv: Messages = {
   blocklistsTitle: 'Kontrollera den sändande servern på spärrlistor',
   blocklistsNote: (ip) => `Den sändande servern har IP-adressen ${ip}. För att kontrollera den på en offentlig spärrlista kopierar du adressen och anger den på någon av de här sidorna. Den här sidan skickar inget dit själv. En listning är ytterligare ett tecken, eftersom servrar kan vara delade eller kapade, och ingen listning är ingen garanti.`,
   newsletterNote: 'Mejlet innehåller avregistreringsuppgifter för ett nyhetsbrev. Om du känner avsändaren och inte vill ha det längre kan det räcka att avregistrera dig. Skräppost kan också härma detta: känner du inte avsändaren, klicka inte på avregistreringslänken.',
+  campaign: {
+    title: 'Möjliga kampanjer',
+    note: 'Liknande texter och ett gemensamt mål eller en gemensam kontakt tyder på ett samband. Varje mejl behåller sin egen bedömning.',
+    group: 'Grupp', all: 'Alla mejl', visible: 'Visar',
+    destination: 'Samma måldomän', mailbox: 'Samma svarsadress',
+    phone: 'Samma telefonnummer', wallet: 'Samma plånboksadress',
+  },
   batch: {
     reading: (done, total) => `Läser mejl ${done} av ${total}…`,
     title: (count) => `${count} mejl kontrollerade`,

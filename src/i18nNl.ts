@@ -92,6 +92,13 @@ export const nl: Messages = {
   blocklistsTitle: 'Verzendende server op blokkeerlijsten controleren',
   blocklistsNote: (ip) => `De verzendende server heeft het IP-adres ${ip}. Om het op een openbare blokkeerlijst te controleren, kopieer je het adres en vul je het in op een van deze pagina’s. Deze pagina stuurt daar zelf niets naartoe. Een vermelding is een extra teken, want servers kunnen gedeeld of gehackt zijn, en geen vermelding is geen geruststelling.`,
   newsletterNote: 'Deze e-mail bevat de afmeldgegevens van een nieuwsbrief. Ken je de afzender en wil je hem niet meer ontvangen, dan is afmelden misschien genoeg. Spam kan dit ook nadoen: ken je de afzender niet, klik dan niet op de afmeldlink.',
+  campaign: {
+    title: 'Mogelijke campagnes',
+    note: 'Vergelijkbare tekst en een gedeelde bestemming of contactpersoon wijzen op een verband. Elke e-mail behoudt de eigen beoordeling.',
+    group: 'Groep', all: 'Alle e-mails', visible: 'Getoond',
+    destination: 'Zelfde doeldomein', mailbox: 'Zelfde antwoordadres',
+    phone: 'Zelfde telefoonnummer', wallet: 'Zelfde walletadres',
+  },
   batch: {
     reading: (done, total) => `E-mail ${done} van ${total} wordt gelezen…`,
     title: (count) => `${count} e-mails gecontroleerd`,

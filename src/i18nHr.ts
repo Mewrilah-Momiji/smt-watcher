@@ -92,6 +92,13 @@ export const hr: Messages = {
   blocklistsTitle: 'Provjeri poslužitelj pošiljatelja na popisima blokiranih',
   blocklistsNote: (ip) => `Poslužitelj pošiljatelja ima IP adresu ${ip}. Ako je želiš provjeriti na javnom popisu blokiranih, kopiraj adresu i upiši je na jednoj od ovih stranica. Ova stranica sama onamo ništa ne šalje. Upis na popisu dodatni je znak jer poslužitelji mogu biti dijeljeni ili hakirani, a izostanak upisa ne znači da je sve u redu.`,
   newsletterNote: 'Ova e-poruka sadrži podatke za odjavu s newslettera. Ako poznaješ pošiljatelja i više ga ne želiš primati, odjava može biti dovoljna. Spam to može i oponašati: ako ne poznaješ pošiljatelja, ne klikaj poveznicu za odjavu.',
+  campaign: {
+    title: 'Moguće kampanje',
+    note: 'Sličan tekst i zajedničko odredište ili kontakt upućuju na povezanost. Svaka poruka zadržava svoju ocjenu.',
+    group: 'Grupa', all: 'Sve poruke', visible: 'Prikazano',
+    destination: 'Ista odredišna domena', mailbox: 'Ista adresa za odgovor',
+    phone: 'Isti telefonski broj', wallet: 'Ista adresa novčanika',
+  },
   batch: {
     reading: (done, total) => `Čitam e-poruku ${done} od ${total}…`,
     title: (count) => `Provjerene e-poruke: ${count}`,

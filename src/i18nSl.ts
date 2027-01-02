@@ -92,6 +92,13 @@ export const sl: Messages = {
   blocklistsTitle: 'Preveri pošiljajoči strežnik na seznamih blokiranih',
   blocklistsNote: (ip) => `Pošiljajoči strežnik ima naslov IP ${ip}. Če ga želiš preveriti na javnem seznamu blokiranih, kopiraj naslov in ga vnesi na eni od teh strani. Ta stran tja sama ne pošlje ničesar. Vpis na seznamu je dodaten znak, saj so strežniki lahko deljeni ali vdrti, odsotnost vpisa pa ni zagotovilo.`,
   newsletterNote: 'Ta e-pošta vsebuje podatke za odjavo od novic. Če pošiljatelja poznaš in je ne želiš več prejemati, lahko zadostuje odjava. Neželena pošta lahko to tudi posnema: če pošiljatelja ne poznaš, ne klikaj povezave za odjavo.',
+  campaign: {
+    title: 'Možne kampanje',
+    note: 'Podobna besedila in skupni cilj ali stik nakazujejo povezavo. Vsako sporočilo ohrani svojo oceno.',
+    group: 'Skupina', all: 'Vsa sporočila', visible: 'Prikazano',
+    destination: 'Ista ciljna domena', mailbox: 'Isti naslov za odgovor',
+    phone: 'Ista telefonska številka', wallet: 'Isti naslov denarnice',
+  },
   batch: {
     reading: (done, total) => `Berem e-pošto ${done} od ${total} …`,
     title: (count) => `Preverjena sporočila: ${count}`,

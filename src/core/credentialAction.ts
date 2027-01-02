@@ -6,7 +6,7 @@ import { baseDomain } from './findings';
 const PERSONALIZED_ACCOUNT_ACTION = /^(?:upgrade|validate|verify|confirm)\s+(?:your\s+)?(?:e-?mail(?:\s+address)?|account)$/i;
 const REJECTED_PAYMENT = /\b(?:cobro|pago)\b.{0,45}\b(?:rechazad[oa]|denegad[oa]|fallid[oa])\b/i;
 const PAYMENT_ACTION = /^(?:concluir|completar|finalizar|reintentar|actualizar|continuar|pagar)(?: (?:el )?pago| ahora| con el pago)?$/i;
-const DELIVERY_DOMAINS = new Set([
+export const DELIVERY_DOMAINS = new Set([
   'exct.net', 'exacttarget.com', 'sendgrid.net', 'cordial.io', 'mailchimp.com', 'list-manage.com',
   'campaign-archive.com', 'cmail19.com', 'responsys.net', 'constantcontact.com', 'rs6.net',
   'mailgun.org', 'mandrillapp.com', 'sailthru.com', 'cmail20.com', 'emltrk.com',

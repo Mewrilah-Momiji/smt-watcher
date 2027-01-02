@@ -127,6 +127,13 @@ const en = {
   blocklistsTitle: 'Check the sending server on blocklists',
   blocklistsNote: (ip: string) => `The sending server has the IP address ${ip}. To check it on a public blocklist, copy the address and enter it on one of these pages. This page sends nothing there by itself. A listing is one more sign, as servers can be shared or hacked, and no listing is no all-clear.`,
   newsletterNote: 'This email carries the unsubscribe details of a newsletter. If you know the sender and no longer want it, unsubscribing may be enough. Spam can imitate this too, so if you do not know the sender, do not click its unsubscribe link.',
+  campaign: {
+    title: 'Possible campaigns',
+    note: 'Similar wording and a shared destination or contact suggest a connection. Each email keeps its own assessment.',
+    group: 'Group', all: 'All emails', visible: 'Showing',
+    destination: 'Same destination domain', mailbox: 'Same reply address',
+    phone: 'Same phone number', wallet: 'Same wallet address',
+  },
   batch: {
     reading: (done: number, total: number) => `Reading email ${done} of ${total}…`,
     title: (count: number) => `${count} emails checked`,
@@ -584,6 +591,13 @@ const de: typeof en = {
   blocklistsTitle: 'Sendenden Server auf Sperrlisten prüfen',
   blocklistsNote: (ip) => `Der sendende Server hat die IP-Adresse ${ip}. Um sie auf einer öffentlichen Sperrliste zu prüfen, kopiere die Adresse und gib sie auf einer dieser Seiten ein. Diese Seite sendet dorthin von sich aus nichts. Ein Eintrag ist ein weiteres Anzeichen, denn Server können geteilt oder gehackt sein, und kein Eintrag ist keine Entwarnung.`,
   newsletterNote: 'Diese E-Mail trägt die Abmeldeangaben eines Newsletters. Kennst du den Absender und möchtest sie nicht mehr bekommen, reicht vielleicht die Abmeldung. Auch Spam kann das nachahmen. Kennst du den Absender nicht, klicke den Abmeldelink nicht an.',
+  campaign: {
+    title: 'Mögliche Kampagnen',
+    note: 'Ähnliche Texte und ein gemeinsames Ziel oder ein gemeinsamer Kontakt deuten auf einen Zusammenhang hin. Jede Mail behält ihre eigene Bewertung.',
+    group: 'Gruppe', all: 'Alle E-Mails', visible: 'Angezeigt',
+    destination: 'Gleiche Zieldomain', mailbox: 'Gleiche Antwortadresse',
+    phone: 'Gleiche Telefonnummer', wallet: 'Gleiche Wallet-Adresse',
+  },
   batch: {
     reading: (done, total) => `E-Mail ${done} von ${total} wird gelesen…`,
     title: (count) => `${count} E-Mails geprüft`,

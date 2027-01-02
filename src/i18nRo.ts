@@ -92,6 +92,13 @@ export const ro: Messages = {
   blocklistsTitle: 'Verifică serverul expeditor în listele de blocare',
   blocklistsNote: (ip) => `Serverul expeditor are adresa IP ${ip}. Pentru a o verifica într-o listă publică de blocare, copiază adresa și introdu-o pe una dintre aceste pagini. Această pagină nu trimite nimic acolo de la sine. O înscriere este încă un semn, fiindcă serverele pot fi partajate sau compromise, iar lipsa ei nu înseamnă că totul e în regulă.`,
   newsletterNote: 'Acest e-mail conține datele de dezabonare de la un buletin informativ. Dacă îl cunoști pe expeditor și nu mai vrei să-l primești, poate fi suficient să te dezabonezi. Și spamul poate imita asta: dacă nu cunoști expeditorul, nu da clic pe linkul de dezabonare.',
+  campaign: {
+    title: 'Campanii posibile',
+    note: 'Textele similare și o destinație sau un contact comun sugerează o legătură. Fiecare mesaj își păstrează propria evaluare.',
+    group: 'Grup', all: 'Toate mesajele', visible: 'Afișate',
+    destination: 'Același domeniu de destinație', mailbox: 'Aceeași adresă de răspuns',
+    phone: 'Același număr de telefon', wallet: 'Aceeași adresă de portofel',
+  },
   batch: {
     reading: (done, total) => `Se citește e-mailul ${done} din ${total}…`,
     title: (count) => `E-mailuri verificate: ${count}`,

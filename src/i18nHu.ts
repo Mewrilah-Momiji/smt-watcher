@@ -92,6 +92,13 @@ export const hu: Messages = {
   blocklistsTitle: 'A küldő szerver ellenőrzése tiltólistákon',
   blocklistsNote: (ip) => `A küldő szerver IP-címe ${ip}. Ha egy nyilvános tiltólistán szeretnéd ellenőrizni, másold ki a címet, és add meg ezen oldalak egyikén. Ez az oldal magától nem küld oda semmit. A listán szereplés újabb jel, mert a szerverek lehetnek megosztottak vagy feltörtek, a hiánya pedig nem jelenti azt, hogy minden rendben van.`,
   newsletterNote: 'Ez az e-mail egy hírlevél leiratkozási adatait tartalmazza. Ha ismered a feladót, és nem kéred tovább, elég lehet leiratkozni. A kéretlen levél ezt is utánozhatja: ha nem ismered a feladót, ne kattints a leiratkozási linkre.',
+  campaign: {
+    title: 'Lehetséges kampányok',
+    note: 'A hasonló szöveg és a közös cél vagy elérhetőség kapcsolatra utal. Minden levél megtartja a saját értékelését.',
+    group: 'Csoport', all: 'Összes levél', visible: 'Megjelenítve',
+    destination: 'Azonos céltartomány', mailbox: 'Azonos válaszcím',
+    phone: 'Azonos telefonszám', wallet: 'Azonos tárcacím',
+  },
   batch: {
     reading: (done, total) => `${done}/${total}. e-mail beolvasása…`,
     title: (count) => `Ellenőrzött e-mailek: ${count}`,
