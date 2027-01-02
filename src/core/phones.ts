@@ -1,4 +1,5 @@
 import { isSupportedCountry, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/max';
+import { breakLines, removeElements, replaceTags } from './htmlScan';
 
 /** "Another country" and unknown codes have no national format. */
 function asCountry(country: string | undefined): CountryCode | undefined {
@@ -21,10 +22,7 @@ const DATE_PATTERN = /^(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d
 
 /** Reduces HTML to plain text for searching. The result is never rendered as HTML. */
 export function htmlToText(html: string): string {
-  return html
-    .replace(/<(style|script|head)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-    .replace(/<(br|\/p|\/div|\/tr|\/li)\b[^>]*>/gi, '\n')
-    .replace(/<[^>]*>/g, ' ')
+  return replaceTags(breakLines(removeElements(html, ['style', 'script', 'head'], ' ')))
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
     .replace(/&#43;|&plus;/gi, '+');

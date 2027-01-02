@@ -2,6 +2,7 @@ import { BRANDS, SENDING_PLATFORMS, type Brand } from '../data/brands';
 import { embeddedTargets, imitatesDomain } from './actionTargets';
 import type { AuthSummary } from './auth';
 import { DELIVERY_DOMAINS, externalAccountActions, unexpectedChargeCallback } from './credentialAction';
+import { anchors, countHiddenSplits, imageSources, replaceTags } from './htmlScan';
 import { attributeOf, htmlActions, httpUrl, normalizeActionText } from './htmlActions';
 import { baseDomain, type Finding } from './findings';
 import { FREEMAIL_DOMAINS } from './sharedLists';
@@ -90,11 +91,10 @@ const HIDDEN_IN_BODY = new RegExp(`\\p{L}[${HIDDEN}]+\\p{L}`, 'gu');
 /** Unlike a sender's name, a subject can hold soft hyphens for a good reason, such as a quoted job title. */
 const HIDDEN_IN_SUBJECT = new RegExp(`\\p{L}[${HIDDEN}]+\\p{L}`, 'u');
 /**
- * A hidden snippet between two letters, as in Ba<span style="display:none">x7</span>nk, so that a filter reads other
- * words than you do. Added on 2026-11-29: 1 private spam email and 3 public ones, none of 1872 legitimate emails.
+ * Hidden snippets between two letters, as in Ba<span style="display:none">x7</span>nk, so that a filter reads other words
+ * than you do. Newsletter layouts hide one here and there. Added on 2026-11-29: 1 private spam email and 3 public ones,
+ * none of 1872 legitimate emails.
  */
-const HIDDEN_SPLIT = /(?:\p{L}|&#\d+;)<(span|font|div|b|i)\b[^>]*style\s*=\s*["'][^"']*(?:display\s*:\s*none|font-size\s*:\s*0(?![.\d]))[^"']*["'][^>]*>[^<]{1,20}<\/\1>(?=\p{L}|&#)/giu;
-/** Newsletter layouts hide a snippet here and there. */
 const HIDDEN_SPLIT_MINIMUM = 5;
 const TEXT_DIRECTION_OVERRIDE = /[‭‮]/;
 const HIDDEN_BODY_MINIMUM = 3;
@@ -237,7 +237,8 @@ const PLAIN_PASSWORD_PATTERN = /(ihr|dein|your)\s+(passwort|password|kennwort)\s
 // The text asks you to answer at a free mail address that is not the sender's, which keeps the conversation away
 // from the hijacked or signed account it came from. Measured on 2026-11-10: 7 of 257 private spam emails, 13 in the
 // public spam collections, none of 1872 legitimate emails. Mailing lists are left out, as 4 Apache list emails matched.
-const EMAIL_ADDRESS_PATTERN = /[\w.+-]+@([\w-]+(?:\.[\w-]+)+)/g;
+// Only the start of a run can match, so a long run without an @ is read once.
+const EMAIL_ADDRESS_PATTERN = /(?<![\w.+-])[\w.+-]+@([\w-]+(?:\.[\w-]+)+)/g;
 const REPLY_REQUEST_PATTERN = /antwort|antworten|kontakt|senden|schreiben|übermitteln|reply|respond|contact|write to|send (?:it|them|your)/i;
 
 /** A free mail address in the text, other than the sender's domain, with a request to write there shortly before it. */
@@ -357,17 +358,17 @@ function hostOf(url: string): string | null {
 }
 
 function stripTags(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+  return replaceTags(html).replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
 export function extractLinks(html: string | null, text: string | null): MailLink[] {
   const links: MailLink[] = [];
   if (html) {
     // Quoted values may hold ">", and only an attribute named exactly href counts, not data-href in front of it.
-    for (const match of html.matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/a\s*>/gi)) {
-      const href = attributeOf(match[1], 'href')?.trim().replace(/&amp;/gi, '&');
+    for (const { attributes, content } of anchors(html)) {
+      const href = attributeOf(attributes, 'href')?.trim().replace(/&amp;/gi, '&');
       if (!href || !/^(https?:)?\/\//i.test(href)) continue;
-      const link = linkOf(href, stripTags(match[2]));
+      const link = linkOf(href, stripTags(content));
       if (link) links.push(link);
     }
   }
@@ -392,8 +393,8 @@ const IMAGE_SEARCH_OWNERS = new Set(['google.com', 'youtube.com', 'microsoft.com
 
 function borrowedLogoHost(html: string | null, fromDomain: string | null): string | null {
   if (!html || (fromDomain && IMAGE_SEARCH_OWNERS.has(baseDomain(fromDomain)))) return null;
-  for (const [, quoted, single, bare] of html.matchAll(/<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
-    const url = (quoted ?? single ?? bare).trim();
+  for (const source of imageSources(html)) {
+    const url = source.trim();
     const host = hostOf(url);
     if (host && (IMAGE_SEARCH_HOST.test(host) || (WIKIMEDIA_IMAGE_HOST.test(host) && /logo/i.test(url)))) return host;
   }
@@ -436,7 +437,7 @@ function lookalikePattern(brand: string): string {
 /** Some senders put the markup into the text itself, where it arrives escaped. */
 function splitsWords(html: string, text: string): boolean {
   const unescaped = html.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-  return [unescaped, text].some((source) => (source.match(HIDDEN_SPLIT)?.length ?? 0) >= HIDDEN_SPLIT_MINIMUM);
+  return [unescaped, text].some((source) => countHiddenSplits(source) >= HIDDEN_SPLIT_MINIMUM);
 }
 
 /** Latin letters without their accents, so that "Ļedger" reads as Ledger. Japanese and Cyrillic marks stay. */

@@ -1,3 +1,5 @@
+import { removeElements } from './htmlScan';
+
 // Read button labels and destinations as text. Never render mail HTML or fetch a link.
 const ENTITIES = new Map([
   ['amp', '&'], ['apos', "'"], ['quot', '"'], ['nbsp', ' '], ['lt', '<'], ['gt', '>'],
@@ -46,7 +48,7 @@ function buttonText(text: string): string {
 
 export function* htmlActions(html: string): Iterable<{ label: string; href: string }> {
   let anchor: { href: string; text: string[]; alt: string[]; aria: string } | undefined;
-  const visibleHtml = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const visibleHtml = removeElements(html, ['script', 'style'], '', { comments: true, completeTag: true });
   for (const [token] of visibleHtml.matchAll(/<(?:"[^"]*"|'[^']*'|[^<>"'])*>|[^<]+/g)) {
     if (/^<a\s/i.test(token)) {
       const href = attributeOf(token, 'href');
