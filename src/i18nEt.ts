@@ -61,7 +61,10 @@ export const et: Messages = {
   textFailed: 'Teksti ei õnnestunud analüüsida.',
   emailFailed: 'E-kirja ei õnnestunud analüüsida.',
   noFileDropped: 'Sinu e-posti programm ei andnud faili üle. Salvesta e-kiri kõigepealt failina või kleebi selle päised allpool.',
-  selectOne: 'Ava ainult üks e-kiri ja proovi uuesti.',
+  selection: {
+    select: 'Vali üks või mitu e-kirja ja proovi uuesti.', stop: 'Peata',
+    stopped: 'Analüüs peatati.', limit: 'Arvesse võetakse ainult esimest 200 e-kirja.',
+  },
   scale: { label: 'Riskitase', high: 'Riskantne', medium: 'Kahtlane', low: 'Märkamatu' },
   assessment: {
     'many-signs': { title: 'Palju rämpsposti või pettuse märke', detail: 'See on tehnilistel tunnustel põhinev hinnang, mitte tõend.' },

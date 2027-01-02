@@ -61,7 +61,10 @@ export const it: Messages = {
   textFailed: 'Non è stato possibile analizzare il testo.',
   emailFailed: 'Non è stato possibile analizzare l’e-mail.',
   noFileDropped: 'Il tuo programma di posta non ha passato alcun file. Salva prima l’e-mail come file, oppure incolla le sue intestazioni qui sotto.',
-  selectOne: 'Apri una sola e-mail e riprova.',
+  selection: {
+    select: 'Seleziona una o più email e riprova.', stop: 'Interrompi',
+    stopped: 'Analisi interrotta.', limit: 'Vengono considerate solo le prime 200 email.',
+  },
   scale: { label: 'Livello di rischio', high: 'Rischiosa', medium: 'Sospetta', low: 'Nella norma' },
   assessment: {
     'many-signs': { title: 'Molti segnali di spam o frode', detail: 'È un’indicazione basata su segnali tecnici, non una prova.' },

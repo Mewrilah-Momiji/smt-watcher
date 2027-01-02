@@ -47,6 +47,7 @@ export interface Batch {
   entries: BatchEntry[];
   skipped: number;
   selected?: BatchEntry;
+  selection?: { stopped: boolean; limited: boolean };
 }
 
 /** Lists the checked emails, those with the most signs first. Nothing here leaves the browser. */
@@ -58,6 +59,8 @@ export function renderBatch(result: HTMLElement, batch: Batch, limit: number, op
   const title = el('h1', m.batch.title(entries.length));
   title.tabIndex = -1;
   view.append(title, el('p', m.batch.note));
+  if (batch.selection?.stopped) view.append(el('p', m.selection.stopped));
+  if (batch.selection?.limited) view.append(el('p', m.selection.limit));
   if (skipped > 0) view.append(el('p', m.batch.skipped(skipped, limit)));
 
   const list = el('ul');
@@ -141,7 +144,8 @@ export function renderBatch(result: HTMLElement, batch: Batch, limit: number, op
   csv.type = 'button';
   csv.className = 'btn btn-ghost';
   csv.addEventListener('click', () => saveCsv(visible));
-  actions.append(csv, another);
+  actions.append(csv);
+  if (!batch.selection) actions.append(another);
   view.append(list, actions, el('p', m.batch.saveCsvNote));
 
   window.onpopstate = null;

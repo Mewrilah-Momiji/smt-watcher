@@ -16,7 +16,7 @@ Use it at [smtwatcher.com](https://smtwatcher.com/), or in German at [smtwatcher
 - Gives one of three levels with reasons. There is no percentage and no all-clear: "no signs found" does not make an email safe.
 - Prepares reports to checked reporting bodies of the chosen country, such as the Bundesnetzagentur in Germany, and to the abuse contact of the sending network. Where no body is checked for a case, the page says so. The user reviews and sends every report.
 - Gives senders a few short, general tips for emails that are easier to trust.
-- Runs as a web page and as a Thunderbird extension that checks the open email. The extension is offered for download on the page, not in the Thunderbird catalog.
+- Runs as a web page and as a Thunderbird extension. Use the message button for the open email or the main toolbar button for up to 200 selected emails. The extension is offered for download on the page.
 
 The levels were tuned on one recipient's emails and checked on public spam, phishing and mailing list collections. They are not yet measured on other people's emails. See the [roadmap](docs/roadmap.md#measurements).
 

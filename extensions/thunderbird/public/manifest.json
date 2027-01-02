@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SMT Watcher",
   "version": "0.0.0",
-  "description": "Analyzes the open email locally and prepares a report for you to review and send.",
+  "description": "Checks selected emails locally and lets you review individual reports before sending.",
   "browser_specific_settings": {
     "gecko": {
       "id": "smt-watcher@example.org",
@@ -14,6 +14,11 @@
   "background": {
     "scripts": ["background.js"],
     "type": "module"
+  },
+  "action": {
+    "default_title": "Check selected emails",
+    "default_label": "SMT Watcher",
+    "default_icon": "icon.svg"
   },
   "message_display_action": {
     "default_title": "Check this email",

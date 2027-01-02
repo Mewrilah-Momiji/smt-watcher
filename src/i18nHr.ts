@@ -61,7 +61,10 @@ export const hr: Messages = {
   textFailed: 'Tekst nije bilo moguće analizirati.',
   emailFailed: 'E-poruku nije bilo moguće analizirati.',
   noFileDropped: 'Tvoj program za e-poštu nije predao datoteku. Najprije spremi e-poruku kao datoteku ili zalijepi njezina zaglavlja u nastavku.',
-  selectOne: 'Otvori samo jednu e-poruku i pokušaj ponovno.',
+  selection: {
+    select: 'Odaberi jednu ili više e-poruka i pokušaj ponovno.', stop: 'Zaustavi',
+    stopped: 'Analiza je zaustavljena.', limit: 'Uključeno je samo prvih 200 e-poruka.',
+  },
   scale: { label: 'Razina rizika', high: 'Rizično', medium: 'Sumnjivo', low: 'Neupadljivo' },
   assessment: {
     'many-signs': { title: 'Mnogo znakova spama ili prijevare', detail: 'Ovo je procjena prema tehničkim obilježjima, a ne dokaz.' },

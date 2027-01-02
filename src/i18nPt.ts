@@ -61,7 +61,10 @@ export const pt: Messages = {
   textFailed: 'Não foi possível analisar o texto.',
   emailFailed: 'Não foi possível analisar o e-mail.',
   noFileDropped: 'O teu programa de e-mail não entregou nenhum ficheiro. Guarda primeiro o e-mail como ficheiro ou cola os cabeçalhos abaixo.',
-  selectOne: 'Abre um único e-mail e tenta de novo.',
+  selection: {
+    select: 'Seleciona um ou mais e-mails e tenta de novo.', stop: 'Parar',
+    stopped: 'Análise interrompida.', limit: 'Só são incluídos os primeiros 200 e-mails.',
+  },
   scale: { label: 'Nível de risco', high: 'Arriscado', medium: 'Suspeito', low: 'Discreto' },
   assessment: {
     'many-signs': { title: 'Muitos sinais de spam ou fraude', detail: 'É uma avaliação baseada em características técnicas, não uma prova.' },

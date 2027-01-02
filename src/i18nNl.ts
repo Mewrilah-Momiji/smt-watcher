@@ -61,7 +61,10 @@ export const nl: Messages = {
   textFailed: 'De tekst kon niet worden geanalyseerd.',
   emailFailed: 'De e-mail kon niet worden geanalyseerd.',
   noFileDropped: 'Je e-mailprogramma heeft geen bestand doorgegeven. Sla de e-mail eerst op als bestand, of plak hieronder de headers.',
-  selectOne: 'Open één e-mail en probeer het opnieuw.',
+  selection: {
+    select: 'Selecteer een of meer e-mails en probeer het opnieuw.', stop: 'Stoppen',
+    stopped: 'Analyse gestopt.', limit: 'Alleen de eerste 200 e-mails worden meegenomen.',
+  },
   scale: { label: 'Risiconiveau', high: 'Riskant', medium: 'Verdacht', low: 'Onopvallend' },
   assessment: {
     'many-signs': { title: 'Veel tekenen van spam of fraude', detail: 'Dit is een inschatting op basis van technische kenmerken, geen bewijs.' },

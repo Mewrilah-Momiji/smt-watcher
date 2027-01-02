@@ -96,7 +96,10 @@ const en = {
   textFailed: 'The text could not be analyzed.',
   emailFailed: 'The email could not be analyzed.',
   noFileDropped: 'Your mail program did not hand over a file. Save the email as a file first, or paste its headers below.',
-  selectOne: 'Please open a single email and try again.',
+  selection: {
+    select: 'Select one or more emails and try again.', stop: 'Stop',
+    stopped: 'Analysis stopped.', limit: 'Only the first 200 emails are included.',
+  },
   scale: { label: 'Risk level', high: 'Risky', medium: 'Suspicious', low: 'Unremarkable' },
   assessment: {
     'many-signs': { title: 'Many signs of spam or fraud', detail: 'This is an indication based on technical signs, not a proof.' },
@@ -560,7 +563,10 @@ const de: typeof en = {
   textFailed: 'Der Text konnte nicht ausgewertet werden.',
   emailFailed: 'Die E-Mail konnte nicht ausgewertet werden.',
   noFileDropped: 'Dein Mailprogramm hat keine Datei übergeben. Speichere die E-Mail zuerst als Datei oder füge unten ihre Header ein.',
-  selectOne: 'Bitte öffne eine einzelne E-Mail und versuche es noch einmal.',
+  selection: {
+    select: 'Wähle eine oder mehrere E-Mails aus und versuche es erneut.', stop: 'Abbrechen',
+    stopped: 'Analyse abgebrochen.', limit: 'Nur die ersten 200 E-Mails werden berücksichtigt.',
+  },
   scale: { label: 'Risikostufe', high: 'Riskant', medium: 'Verdächtig', low: 'Unauffällig' },
   assessment: {
     'many-signs': { title: 'Viele Anzeichen für Spam oder Betrug', detail: 'Das ist eine Einschätzung anhand technischer Merkmale, kein Beweis.' },

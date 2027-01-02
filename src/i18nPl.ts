@@ -61,7 +61,10 @@ export const pl: Messages = {
   textFailed: 'Nie udało się przeanalizować tekstu.',
   emailFailed: 'Nie udało się przeanalizować wiadomości.',
   noFileDropped: 'Twój program pocztowy nie przekazał pliku. Najpierw zapisz wiadomość jako plik albo wklej poniżej jej nagłówki.',
-  selectOne: 'Otwórz jedną wiadomość i spróbuj ponownie.',
+  selection: {
+    select: 'Wybierz co najmniej jedną wiadomość i spróbuj ponownie.', stop: 'Zatrzymaj',
+    stopped: 'Analiza zatrzymana.', limit: 'Uwzględniono tylko pierwsze 200 wiadomości.',
+  },
   scale: { label: 'Poziom ryzyka', high: 'Ryzykowna', medium: 'Podejrzana', low: 'Niepozorna' },
   assessment: {
     'many-signs': { title: 'Wiele oznak spamu lub oszustwa', detail: 'To ocena oparta na cechach technicznych, a nie dowód.' },

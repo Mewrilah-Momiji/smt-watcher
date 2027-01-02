@@ -1,6 +1,7 @@
 import './style.css';
 import './site.css';
 import { renderBatch, type Batch, type BatchEntry } from './batchView';
+import { MAX_BATCH } from './core/batch';
 import { setupControls } from './chrome';
 import type { HeaderReport } from './core/headers';
 import { MailReadError, readMail, readPastedText, textAsEml } from './core/readMail';
@@ -16,9 +17,6 @@ const error = document.querySelector<HTMLParagraphElement>('#error')!;
 const result = document.querySelector<HTMLElement>('#result')!;
 const pasted = document.querySelector<HTMLTextAreaElement>('#pasted')!;
 const pastedButton = document.querySelector<HTMLButtonElement>('#pasted-check')!;
-
-// The emails are only kept in memory, so this limit keeps one check from filling it.
-const MAX_BATCH = 200;
 
 let shown: { report: HeaderReport; source: MailSource; backToList?: () => void } | null = null;
 let batch: Batch | null = null;

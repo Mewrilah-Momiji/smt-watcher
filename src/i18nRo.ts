@@ -61,7 +61,10 @@ export const ro: Messages = {
   textFailed: 'Textul nu a putut fi analizat.',
   emailFailed: 'E-mailul nu a putut fi analizat.',
   noFileDropped: 'Programul tău de e-mail nu a predat niciun fișier. Salvează mai întâi e-mailul ca fișier sau lipește antetele mai jos.',
-  selectOne: 'Deschide un singur e-mail și încearcă din nou.',
+  selection: {
+    select: 'Selectează unul sau mai multe e-mailuri și încearcă din nou.', stop: 'Oprește',
+    stopped: 'Analiză oprită.', limit: 'Sunt incluse doar primele 200 de e-mailuri.',
+  },
   scale: { label: 'Nivel de risc', high: 'Riscant', medium: 'Suspect', low: 'Discret' },
   assessment: {
     'many-signs': { title: 'Multe semne de spam sau fraudă', detail: 'Este o evaluare pe baza unor caracteristici tehnice, nu o dovadă.' },

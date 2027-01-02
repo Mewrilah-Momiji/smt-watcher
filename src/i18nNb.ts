@@ -61,7 +61,10 @@ export const nb: Messages = {
   textFailed: 'Teksten kunne ikke analyseres.',
   emailFailed: 'E-posten kunne ikke analyseres.',
   noFileDropped: 'E-postprogrammet ditt leverte ingen fil. Lagre først e-posten som en fil, eller lim inn hodene nedenfor.',
-  selectOne: 'Åpne én e-post og prøv igjen.',
+  selection: {
+    select: 'Velg én eller flere e-poster og prøv igjen.', stop: 'Stopp',
+    stopped: 'Analysen er stoppet.', limit: 'Bare de første 200 e-postene tas med.',
+  },
   scale: { label: 'Risikonivå', high: 'Risikabel', medium: 'Mistenkelig', low: 'Upåfallende' },
   assessment: {
     'many-signs': { title: 'Mange tegn på søppelpost eller svindel', detail: 'Dette er en vurdering ut fra tekniske kjennetegn, ikke et bevis.' },

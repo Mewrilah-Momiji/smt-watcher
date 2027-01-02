@@ -100,3 +100,20 @@ The initial run grouped four files using a numeric domain suffix. Registrable-do
 | Blocks of up to 200 | 33,929 | 66 | 239 | 0 |
 
 Across all files together, 24 groups shared a reply mailbox, 15 a destination domain, four a Bitcoin address and two a phone number. No group mixed legitimate and abuse samples. Both runs against `1a68d3c` had zero read errors and no changes to findings, assessment levels, phishing flags or pattern labels.
+
+## Thunderbird batches
+
+Add `--thunderbird --campaigns` to run contiguous selections of up to 200 files through the extension's sequential reader. Repeat with `--qr` for the optional image checks. A local stand-in for Thunderbird's `messages.getRaw` supplies EML files. The same iterator passes MSG and saved text to the shared parser in their original formats to avoid conversion differences. The comparison does not import private mail into a Thunderbird profile. Only the block counts represent selection-sized groups.
+
+Against `70f9bd8`, both runs covered 33,929 files from 16 collections including archives, in 170 selections. There were no read errors or changes to findings, levels, phishing flags or pattern labels. Both runs reproduced 66 possible groups containing 239 files. No group included any of the 21,938 files labelled legitimate. Counts include duplicates.
+
+The cumulative check with QR scanning against private `dev` at `7f150ca` also had no read errors and no changes on legitimate mail. Among 11,991 abuse files, 308 gained a pattern label and three had changed findings. No assessment level or phishing flag changed.
+
+Separately, a temporary build ran offline in Thunderbird 162 with the extension's usual permissions. A separate test helper populated a fresh local folder with 205 synthetic messages and invoked the analysis handler for these selections.
+
+- Three messages including two related requests produced one filter. Opening a result and returning preserved the two filtered rows.
+- Selecting 205 messages showed 200 rows and signalled truncation.
+- Stopping a 20-message selection after progress began kept the completed rows.
+- Selecting one message opened its assessment directly. No report was sent.
+
+For a release, also check the packaged extension through the Add-ons Manager and both toolbar buttons as described in the [release notes](roadmap.md).

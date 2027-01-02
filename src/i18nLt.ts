@@ -61,7 +61,10 @@ export const lt: Messages = {
   textFailed: 'Teksto nepavyko išanalizuoti.',
   emailFailed: 'El. laiško nepavyko išanalizuoti.',
   noFileDropped: 'Tavo el. pašto programa neperdavė failo. Pirmiausia įrašyk laišką kaip failą arba įklijuok jo antraštes žemiau.',
-  selectOne: 'Atidaryk tik vieną laišką ir bandyk dar kartą.',
+  selection: {
+    select: 'Pasirink vieną ar daugiau laiškų ir bandyk dar kartą.', stop: 'Stabdyti',
+    stopped: 'Analizė sustabdyta.', limit: 'Įtraukiami tik pirmieji 200 laiškų.',
+  },
   scale: { label: 'Rizikos lygis', high: 'Rizikingas', medium: 'Įtartinas', low: 'Neišsiskiriantis' },
   assessment: {
     'many-signs': { title: 'Daug šlamšto ar sukčiavimo požymių', detail: 'Tai įvertinimas pagal techninius požymius, o ne įrodymas.' },

@@ -61,7 +61,10 @@ export const fr: Messages = {
   textFailed: 'Le texte n’a pas pu être analysé.',
   emailFailed: 'Le courriel n’a pas pu être analysé.',
   noFileDropped: 'Ta messagerie n’a pas transmis de fichier. Enregistre d’abord le courriel en fichier, ou colle ses en-têtes ci-dessous.',
-  selectOne: 'Ouvre un seul courriel et réessaie.',
+  selection: {
+    select: 'Sélectionne un ou plusieurs courriels et réessaie.', stop: 'Arrêter',
+    stopped: 'Analyse arrêtée.', limit: 'Seuls les 200 premiers courriels sont pris en compte.',
+  },
   scale: { label: 'Niveau de risque', high: 'Risqué', medium: 'Suspect', low: 'Discret' },
   assessment: {
     'many-signs': { title: 'Nombreux signes de spam ou de fraude', detail: 'C’est une indication fondée sur des signes techniques, pas une preuve.' },

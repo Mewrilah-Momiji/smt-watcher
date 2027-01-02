@@ -61,7 +61,10 @@ export const hu: Messages = {
   textFailed: 'A szöveget nem sikerült kiértékelni.',
   emailFailed: 'Az e-mailt nem sikerült kiértékelni.',
   noFileDropped: 'A levelezőprogramod nem adott át fájlt. Először mentsd el az e-mailt fájlként, vagy másold be lent a fejléceit.',
-  selectOne: 'Nyiss meg egyetlen e-mailt, és próbáld újra.',
+  selection: {
+    select: 'Jelölj ki egy vagy több e-mailt, és próbáld újra.', stop: 'Leállítás',
+    stopped: 'Az elemzés leállt.', limit: 'Csak az első 200 e-mailt vesszük figyelembe.',
+  },
   scale: { label: 'Kockázati szint', high: 'Kockázatos', medium: 'Gyanús', low: 'Feltűnésmentes' },
   assessment: {
     'many-signs': { title: 'Sok jel utal kéretlen levélre vagy csalásra', detail: 'Ez műszaki jellemzőkön alapuló értékelés, nem bizonyíték.' },

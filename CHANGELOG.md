@@ -6,6 +6,7 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 
 ## Unreleased
 
+- Checks up to 200 selected emails from the Thunderbird toolbar and groups possible campaigns locally. Stop a check to keep the results so far. Reports still open as individual drafts.
 - Groups possible campaigns within a local batch using similar message text and a shared destination, reply address, phone number or Bitcoin address. Inspect a group or save the filtered list as CSV. Grouping never changes the assessment of an email.
 - Shows a possible fraud or spam pattern alongside the findings that support it. The batch list includes the same label. The explanation does not change the assessment level or the phishing flag.
 - Adds an optional local QR scan to the website and Thunderbird. It reads embedded PNG and JPEG images, displays detected web hosts as plain text and runs the existing link checks without opening the targets. A QR code alone leaves the assessment unchanged.

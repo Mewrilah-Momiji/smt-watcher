@@ -13,6 +13,7 @@ const { values } = parseArgs({ options: {
   collections: { type: 'string' },
   qr: { type: 'boolean' },
   campaigns: { type: 'boolean' },
+  thunderbird: { type: 'boolean' },
   'extra-legitimate': { type: 'string', multiple: true },
   'extra-abuse': { type: 'string', multiple: true },
 } });
@@ -38,7 +39,7 @@ for (const kind of ['extra-legitimate', 'extra-abuse']) {
   }
 }
 
-// Bundle only the two local analysis cores. Both use the same installed dependencies.
+// Both local analysis cores use the same installed dependencies.
 async function bundle(dir, revision) {
   execFileSync('git', ['archive', '--output=' + join(dir, 'base.tar'), '--format=tar', revision, 'src/core', 'src/data'], { cwd: root });
   execFileSync('tar', ['-xf', 'base.tar'], { cwd: dir });
@@ -49,6 +50,8 @@ async function bundle(dir, revision) {
     export { readMail as readCandidate } from '../src/core/readMail';
     export { assess as assessCandidate } from '../src/core/assessment';
     export { campaignSignal, findCampaigns } from '../src/core/campaigns';
+    export { MAX_BATCH } from '../src/core/batch';
+    export { readSelection, loadMessage } from '../extensions/thunderbird/selection';
   `);
   const { build } = await import('vite');
   await build({
@@ -61,7 +64,7 @@ async function bundle(dir, revision) {
 function runWorker(core, files) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./mail-worker.mjs', import.meta.url), {
-      workerData: { core, files, qr: values.qr, campaigns: values.campaigns }, stdout: true, stderr: true,
+      workerData: { core, files, qr: values.qr, campaigns: values.campaigns, thunderbird: values.thunderbird }, stdout: true, stderr: true,
     });
     // A parser may log details of a damaged message. Never forward worker output.
     worker.stdout.resume();
@@ -86,12 +89,14 @@ async function main() {
   const dir = mkdtempSync(join(root, '.mail-comparison-'));
   try {
     const core = await bundle(dir, revision);
-    console.log(JSON.stringify({ revision, candidate: 'working tree', files: files.length, sets: sets.length }));
+    const { MAX_BATCH, findCampaigns } = await import(pathToFileURL(core));
+    console.log(JSON.stringify({ revision, candidate: 'working tree', files: files.length, sets: sets.length,
+      ...(values.thunderbird && { thunderbirdBatches: Math.ceil(files.length / MAX_BATCH) }) }));
     const count = Math.min(8, availableParallelism(), files.length);
-    const batches = Array.from({ length: count }, (_, i) => files.filter((_, n) => n % count === i));
+    const span = values.thunderbird ? MAX_BATCH : 1;
+    const batches = Array.from({ length: count }, (_, i) => files.filter((_, n) => Math.floor(n / span) % count === i));
     const rows = (await Promise.all(batches.map(batch => runWorker(core, batch)))).flat();
     if (values.campaigns) {
-      const { findCampaigns } = await import(pathToFileURL(core));
       const legitimate = new Set(sets.filter(([, legit]) => legit).map(([name]) => name));
       const isLegit = row => legitimate.has(row.name);
       rows.sort((a, b) => a.index - b.index);
@@ -113,7 +118,7 @@ async function main() {
       }
       const standard = rows.filter(row => !row.name.startsWith('extra-'));
       console.log(JSON.stringify({ campaigns: {
-        standard: check(standard), all: check(rows), legitimateOnly: check(rows.filter(isLegit)), batches: check(rows, 200),
+        standard: check(standard), all: check(rows), legitimateOnly: check(rows.filter(isLegit)), batches: check(rows, MAX_BATCH),
       } }));
     }
     const read = readGroups(rows);

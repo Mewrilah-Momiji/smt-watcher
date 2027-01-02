@@ -61,7 +61,10 @@ export const sk: Messages = {
   textFailed: 'Text sa nepodarilo vyhodnotiť.',
   emailFailed: 'E-mail sa nepodarilo vyhodnotiť.',
   noFileDropped: 'Tvoj poštový program neodovzdal žiadny súbor. Najprv ulož e-mail ako súbor alebo nižšie vlož jeho hlavičky.',
-  selectOne: 'Otvor jeden e-mail a skús to znova.',
+  selection: {
+    select: 'Vyber jeden alebo viac e-mailov a skús to znova.', stop: 'Zastaviť',
+    stopped: 'Analýza bola zastavená.', limit: 'Zahrnutých je iba prvých 200 e-mailov.',
+  },
   scale: { label: 'Úroveň rizika', high: 'Riziková', medium: 'Podozrivá', low: 'Nenápadná' },
   assessment: {
     'many-signs': { title: 'Veľa znakov spamu alebo podvodu', detail: 'Ide o posúdenie podľa technických znakov, nie o dôkaz.' },

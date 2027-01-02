@@ -61,7 +61,10 @@ export const fi: Messages = {
   textFailed: 'Tekstiä ei voitu analysoida.',
   emailFailed: 'Sähköpostia ei voitu analysoida.',
   noFileDropped: 'Sähköpostiohjelmasi ei luovuttanut tiedostoa. Tallenna sähköposti ensin tiedostoksi tai liitä sen otsakkeet alle.',
-  selectOne: 'Avaa yksi sähköposti ja yritä uudelleen.',
+  selection: {
+    select: 'Valitse yksi tai useampi sähköposti ja yritä uudelleen.', stop: 'Pysäytä',
+    stopped: 'Analyysi pysäytettiin.', limit: 'Vain 200 ensimmäistä sähköpostia otetaan mukaan.',
+  },
   scale: { label: 'Riskitaso', high: 'Riskialtis', medium: 'Epäilyttävä', low: 'Huomaamaton' },
   assessment: {
     'many-signs': { title: 'Monia merkkejä roskapostista tai huijauksesta', detail: 'Tämä on tekniikkaan perustuva arvio, ei todiste.' },

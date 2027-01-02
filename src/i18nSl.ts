@@ -61,7 +61,10 @@ export const sl: Messages = {
   textFailed: 'Besedila ni bilo mogoče analizirati.',
   emailFailed: 'E-pošte ni bilo mogoče analizirati.',
   noFileDropped: 'Tvoj poštni program ni predal nobene datoteke. Najprej shrani e-pošto kot datoteko ali spodaj prilepi njene glave.',
-  selectOne: 'Odpri eno samo e-pošto in poskusi znova.',
+  selection: {
+    select: 'Izberi eno ali več e-poštnih sporočil in poskusi znova.', stop: 'Ustavi',
+    stopped: 'Analiza je ustavljena.', limit: 'Upoštevanih je le prvih 200 sporočil.',
+  },
   scale: { label: 'Stopnja tveganja', high: 'Tvegano', medium: 'Sumljivo', low: 'Neopazno' },
   assessment: {
     'many-signs': { title: 'Veliko znakov neželene pošte ali goljufije', detail: 'To je ocena na podlagi tehničnih značilnosti, ne dokaz.' },

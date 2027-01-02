@@ -61,7 +61,10 @@ export const sv: Messages = {
   textFailed: 'Texten kunde inte analyseras.',
   emailFailed: 'Mejlet kunde inte analyseras.',
   noFileDropped: 'Ditt e-postprogram lämnade ingen fil. Spara först mejlet som en fil, eller klistra in rubrikerna nedan.',
-  selectOne: 'Öppna ett enda mejl och försök igen.',
+  selection: {
+    select: 'Markera ett eller flera mejl och försök igen.', stop: 'Stoppa',
+    stopped: 'Analysen stoppades.', limit: 'Endast de första 200 mejlen tas med.',
+  },
   scale: { label: 'Risknivå', high: 'Riskabelt', medium: 'Misstänkt', low: 'Oansenligt' },
   assessment: {
     'many-signs': { title: 'Många tecken på skräppost eller bedrägeri', detail: 'Det här är en bedömning utifrån tekniska kännetecken, inte ett bevis.' },

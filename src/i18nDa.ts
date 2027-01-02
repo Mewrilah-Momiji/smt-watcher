@@ -61,7 +61,10 @@ export const da: Messages = {
   textFailed: 'Teksten kunne ikke analyseres.',
   emailFailed: 'E-mailen kunne ikke analyseres.',
   noFileDropped: 'Dit mailprogram afleverede ingen fil. Gem først e-mailen som en fil, eller indsæt dens headere nedenfor.',
-  selectOne: 'Åbn én e-mail, og prøv igen.',
+  selection: {
+    select: 'Vælg en eller flere mails, og prøv igen.', stop: 'Stop',
+    stopped: 'Analysen er stoppet.', limit: 'Kun de første 200 mails medtages.',
+  },
   scale: { label: 'Risikoniveau', high: 'Risikabel', medium: 'Mistænkelig', low: 'Upåfaldende' },
   assessment: {
     'many-signs': { title: 'Mange tegn på spam eller svindel', detail: 'Dette er en vurdering ud fra tekniske kendetegn, ikke et bevis.' },

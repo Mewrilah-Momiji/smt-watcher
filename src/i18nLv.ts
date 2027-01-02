@@ -61,7 +61,10 @@ export const lv: Messages = {
   textFailed: 'Tekstu neizdevās analizēt.',
   emailFailed: 'E-pastu neizdevās analizēt.',
   noFileDropped: 'Tava e-pasta programma nenodeva failu. Vispirms saglabā e-pastu kā failu vai ielīmē tā galvenes zemāk.',
-  selectOne: 'Atver tikai vienu e-pastu un mēģini vēlreiz.',
+  selection: {
+    select: 'Atlasi vienu vai vairākus e-pastus un mēģini vēlreiz.', stop: 'Apturēt',
+    stopped: 'Analīze apturēta.', limit: 'Iekļauti tikai pirmie 200 e-pasti.',
+  },
   scale: { label: 'Riska līmenis', high: 'Riskants', medium: 'Aizdomīgs', low: 'Neuzkrītošs' },
   assessment: {
     'many-signs': { title: 'Daudz surogātpasta vai krāpšanas pazīmju', detail: 'Tas ir novērtējums pēc tehniskām pazīmēm, nevis pierādījums.' },

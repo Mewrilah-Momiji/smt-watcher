@@ -1,15 +1,29 @@
 import type { DraftOpener, EmailDraft } from '../../src/reportView';
+import { MAX_BATCH } from '../../src/core/batch';
+
+interface MessageList {
+  id?: string | null;
+  messages: { id: number }[];
+}
+
+interface Button {
+  onClicked: { addListener(listener: (tab: { id: number }) => void): void };
+}
 
 /** The parts of the Thunderbird API this extension uses. It has no permission to send. */
 export interface ThunderbirdApi {
   messages: {
     getRaw(messageId: number, options: { data_format: 'File' }): Promise<File>;
+    continueList(id: string): Promise<MessageList>;
+    abortList(id: string): Promise<void>;
   };
   messageDisplay: {
-    getDisplayedMessages(tabId?: number): Promise<{ messages: { id: number }[] }>;
+    getDisplayedMessages(tabId?: number): Promise<MessageList>;
   };
-  messageDisplayAction: {
-    onClicked: { addListener(listener: (tab: { id: number }) => void): void };
+  action: Button;
+  messageDisplayAction: Button;
+  mailTabs: {
+    getSelectedMessages(tabId: number): Promise<MessageList>;
   };
   compose: {
     beginNew(details: ComposeDetails): Promise<unknown>;
@@ -42,10 +56,38 @@ export function createDraftOpener(api: Pick<ThunderbirdApi, 'compose'>, original
   };
 }
 
-/** Opens the analysis page for the displayed email. Only a single email can be reported at a time. */
-export async function openAnalysis(api: Pick<ThunderbirdApi, 'messageDisplay' | 'tabs'>, tabId: number): Promise<void> {
-  const { messages } = await api.messageDisplay.getDisplayedMessages(tabId);
-  const suffix = messages.length === 1 ? `id=${messages[0].id}` : 'error=selection';
+/** Snapshot only the IDs. Never fall back to reading the entire folder. */
+export async function openAnalysis(
+  api: Pick<ThunderbirdApi, 'messageDisplay' | 'mailTabs' | 'tabs'> & {
+    messages: Pick<ThunderbirdApi['messages'], 'continueList' | 'abortList'>;
+  },
+  tabId: number, selected = false,
+): Promise<void> {
+  const ids = new Set<number>();
+  let cursor: string | null | undefined;
+  let suffix = 'error=selection';
+  try {
+    let page = selected ? await api.mailTabs.getSelectedMessages(tabId) : await api.messageDisplay.getDisplayedMessages(tabId);
+    for (;;) {
+      cursor = page.id;
+      for (const { id } of page.messages) {
+        if (Number.isSafeInteger(id) && id > 0) ids.add(id);
+        if (ids.size > MAX_BATCH) break;
+      }
+      if (!cursor || ids.size > MAX_BATCH) break;
+      page = await api.messages.continueList(cursor);
+    }
+    if (ids.size) {
+      const params = new URLSearchParams();
+      for (const id of [...ids].slice(0, MAX_BATCH)) params.append('id', String(id));
+      if (ids.size > MAX_BATCH) params.set('limited', '1');
+      suffix = params.toString();
+    }
+  } catch {
+    // The original tab or selection may have disappeared while paging.
+  } finally {
+    if (cursor) await api.messages.abortList(cursor).catch(() => undefined);
+  }
   await api.tabs.create({ url: `page.html?${suffix}` });
 }
 
