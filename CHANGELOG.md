@@ -6,6 +6,7 @@ Each uploaded version raises the last number by one, whatever it changes. The Th
 
 ## Unreleased
 
+- Shows a possible fraud or spam pattern alongside the findings that support it. The batch list includes the same label. The explanation does not change the assessment level or the phishing flag.
 - Adds an optional local QR scan to the website and Thunderbird. It reads embedded PNG and JPEG images, displays detected web hosts as plain text and runs the existing link checks without opening the targets. A QR code alone leaves the assessment unchanged.
 - Checks DHL, BahnBonus, N26 and Easybank action links for lookalike domains and destinations embedded in redirect parameters. The result shows both the button domain and the possible destination when they differ.
 - Checks nested links to hosted HTML pages and personalized account confirmation links. These checks work offline without opening the links.

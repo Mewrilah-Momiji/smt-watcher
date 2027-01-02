@@ -1,4 +1,5 @@
 import type { Finding, FindingCode } from './findings';
+import { identifyPattern, type FraudPattern } from './fraudPattern';
 import type { ASSESSMENT_LEVELS } from './sharedLists';
 
 export type AssessmentLevel = (typeof ASSESSMENT_LEVELS)[number];
@@ -9,6 +10,7 @@ export interface Assessment {
   reasons: Finding[];
   /** Signs that typically belong to fraud rather than plain advertising. */
   phishingSigns: boolean;
+  pattern?: FraudPattern;
 }
 
 /**
@@ -140,9 +142,11 @@ function weightOf(finding: Finding): number {
 export function assess(findings: Finding[]): Assessment {
   const reasons = findings.filter((finding) => WEIGHTS[finding.code] > 0);
   const score = reasons.reduce((sum, finding) => sum + weightOf(finding), 0);
+  const phishingSigns = !isSignedOwnAccountNotice(reasons) && reasons.some((finding) => PHISHING_CODES.has(finding.code));
   return {
     level: score >= MANY_SIGNS_SCORE ? 'many-signs' : score > 0 ? 'some-signs' : 'no-signs',
     reasons,
-    phishingSigns: !isSignedOwnAccountNotice(reasons) && reasons.some((finding) => PHISHING_CODES.has(finding.code)),
+    phishingSigns,
+    pattern: identifyPattern(reasons, phishingSigns),
   };
 }

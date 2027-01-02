@@ -6,6 +6,20 @@ const warning = { level: 'some-signs' as const, phishingSigns: false, findings: 
 const pair = { digest: '00aa', id: 'private-id', before: clear, after: clear };
 
 describe('local mail comparison', () => {
+  it('counts new or changed labels on legitimate mail even if the warning level stays the same', () => {
+    const tagged = { ...warning, pattern: 'advance' as const };
+    const rows = [
+      { ...pair, before: warning, after: tagged },
+      { ...pair, before: tagged, after: { ...warning, pattern: 'account' as const } },
+      { ...pair, before: tagged, after: warning },
+    ];
+    expect(summarize(rows, true)).toMatchObject({
+      patternAdded: 1, patternChanged: 1, patternRemoved: 1, patterns: { advance: 1, account: 1 },
+      regressions: 2, stronger: 0, weaker: 0, findingsChanged: 0, newWarnings: 0,
+    });
+    expect(summarize(rows, false).regressions).toBe(0);
+  });
+
   it('catches offsetting changes in either direction', () => {
     const rows = [{ ...pair, before: warning }, { ...pair, digest: 'ffbb', after: warning }];
     for (const legitimate of [true, false]) {

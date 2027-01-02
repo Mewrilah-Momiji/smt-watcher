@@ -1,6 +1,7 @@
 import type { Assessment } from '../src/core/assessment';
+import type { PatternKind } from '../src/core/fraudPattern';
 
-type Result = Pick<Assessment, 'level' | 'phishingSigns'> & { findings: readonly string[] };
+type Result = Pick<Assessment, 'level' | 'phishingSigns'> & { findings: readonly string[]; pattern?: PatternKind };
 type Pair = { digest: string; id: string | null; before: Result; after: Result };
 type Row = { error: true } | Pair;
 const rank = { 'no-signs': 0, 'some-signs': 1, 'many-signs': 2 };
@@ -34,6 +35,7 @@ export function readGroups(rows: Row[]) {
 export function summarize(rows: Row[], legitimate: boolean, read = readGroups(rows)) {
   const report = {
     files: rows.length, errors: 0, regressions: 0, before: counts(), after: counts(),
+    patterns: {} as Partial<Record<PatternKind, number>>, patternAdded: 0, patternRemoved: 0, patternChanged: 0,
     stronger: 0, weaker: 0, phishingAdded: 0, phishingRemoved: 0, findingsChanged: 0, newWarnings: 0,
     exactDuplicates: 0, missingIds: 0, repeatedIds: 0, groups: 0,
     historicalHeld: 0, overlap: 0, heldFiles: 0, heldGroups: 0,
@@ -56,6 +58,13 @@ export function summarize(rows: Row[], legitimate: boolean, read = readGroups(ro
     groups.set(key, previous + 1);
     if (historicallyHeld(digest)) report.historicalHeld++;
     const { before, after } = row;
+    if (after.pattern) report.patterns[after.pattern] = (report.patterns[after.pattern] ?? 0) + 1;
+    const changed = before.pattern !== after.pattern;
+    if (changed) {
+      if (!before.pattern) report.patternAdded++;
+      else if (!after.pattern) report.patternRemoved++;
+      else report.patternChanged++;
+    }
     add(report.before, before);
     add(report.after, after);
     if (!read.has(key)) {
@@ -73,7 +82,8 @@ export function summarize(rows: Row[], legitimate: boolean, read = readGroups(ro
     if (before.findings.join(',') !== after.findings.join(',')) report.findingsChanged++;
     const newWarning = after.findings.some(code => code.startsWith('warning/') && !before.findings.includes(code));
     if (newWarning) report.newWarnings++;
-    if (legitimate ? delta > 0 || flag > 0 || newWarning : delta < 0 || flag < 0) report.regressions++;
+    const newLabel = changed && Boolean(after.pattern);
+    if (legitimate ? delta > 0 || flag > 0 || newWarning || newLabel : delta < 0 || flag < 0) report.regressions++;
   }
   report.groups = groups.size;
   report.overlap = report.historicalHeld - report.heldFiles;

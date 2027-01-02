@@ -392,6 +392,30 @@ input[type='radio'] {
   line-height: 1.2;
 }
 
+.fraud-pattern {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.fraud-pattern h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.fraud-pattern h2 small {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.fraud-pattern ul.issues {
+  margin: 0.25rem 0 0;
+}
+
 .assessment p:last-child {
   margin-bottom: 0;
 }

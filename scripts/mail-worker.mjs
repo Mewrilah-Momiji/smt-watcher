@@ -8,9 +8,9 @@ import { decodeMailImage } from '../test/decodeMailImage.ts';
 const { readBase, assessBase, readCandidate, assessCandidate } = await import(pathToFileURL(workerData.core));
 const hash = data => createHash('sha256').update(data).digest('hex');
 function result(report, assess) {
-  const { level, phishingSigns } = assess(report.findings);
+  const { level, phishingSigns, pattern } = assess(report.findings);
   const findings = report.findings.map(f => f.severity + '/' + f.code).sort();
-  return { level, phishingSigns, findings };
+  return { level, phishingSigns, findings, pattern: pattern?.kind };
 }
 
 const rows = [];

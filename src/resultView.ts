@@ -335,11 +335,24 @@ export function renderResult(result: HTMLElement, report: HeaderReport, source: 
 
   // The lookup adds to the report itself, so only the views below see the findings as this reader would.
   const readerReport = { ...report, findings: forReader(report.findings, getLang()) };
-  const ranked = rankFindings(readerReport.findings);
   const assessment = assess(readerReport.findings);
+  const { pattern } = assessment;
+  const evidence = pattern?.evidence ?? [];
+  const ranked = rankFindings(readerReport.findings.filter(f => !evidence.includes(f)));
+  const visible = Math.max(0, VISIBLE_FINDINGS - evidence.length);
   const verdict = el('div');
   verdict.className = `assessment ${assessment.level}`;
   verdict.append(el('h1', m.assessment[assessment.level].title), el('p', m.assessment[assessment.level].detail));
+  if (pattern) {
+    const section = el('section');
+    section.className = 'fraud-pattern';
+    const heading = el('h2');
+    heading.id = 'pattern-title';
+    heading.append(el('small', m.patternTitle), ' ', m.patterns[pattern.kind]);
+    section.setAttribute('aria-labelledby', heading.id);
+    section.append(heading, findingList(evidence));
+    verdict.append(section);
+  }
   if (assessment.phishingSigns) {
     verdict.append(el('p', m.fraudWarning));
   }
@@ -385,12 +398,12 @@ export function renderResult(result: HTMLElement, report: HeaderReport, source: 
     renderResult(result, report, source, { ...options, keepView: true });
     result.querySelector<HTMLElement>('.view:not([hidden]) .qr-result p')?.focus({ preventScroll: true });
   }));
-  if (ranked.length > 0) assessmentView.append(findingList(ranked.slice(0, VISIBLE_FINDINGS)));
+  if (ranked.length && visible) assessmentView.append(findingList(ranked.slice(0, visible)));
   assessmentView.append(actions);
-  if (ranked.length > VISIBLE_FINDINGS) {
+  if (ranked.length > visible) {
     const more = el('details');
     more.className = 'fold';
-    more.append(el('summary', m.allFindings(ranked.length)), findingList(ranked.slice(VISIBLE_FINDINGS)));
+    more.append(el('summary', m.allFindings(readerReport.findings.length)), findingList(ranked.slice(visible)));
     assessmentView.append(more);
   }
   const lookup = senderLookup(report, () => {

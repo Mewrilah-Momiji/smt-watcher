@@ -73,6 +73,38 @@ test('QR scan keeps a ticket neutral in an Outlook attachment', async ({ page })
 const cleanEmail = (subject: string, extraHeader = ''): Buffer =>
   Buffer.from(`From: Shop <news@shop.example>\r\nTo: me@example.org\r\nSubject: ${subject}\r\nDate: Mon, 02 Nov 2026 10:00:00 +0100\r\nMessage-ID: <1@shop.example>\r\nAuthentication-Results: mx.example.org; spf=pass smtp.mailfrom=shop.example; dkim=pass header.d=shop.example; dmarc=pass header.from=shop.example\r\n${extraHeader}\r\nHello.\r\n`);
 
+test.describe('possible fraud patterns', () => {
+  const vehicles = Buffer.from(cleanEmail('Aktualisierter Fahrzeugbestand').toString()
+    .replace('Hello.', 'Bei Interesse wenden Sie sich bitte an uns. Rechtsanwalt'));
+
+  test('shows the evidence once and keeps the explanation when switching languages', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await upload(page, 'vehicles.eml', MIME, vehicles);
+    const region = page.getByRole('region', { name: /Possible pattern.*Fake vehicle sale/ });
+    await expect(region).toBeVisible();
+    await expect(region).toContainText('contact the seller');
+    await expect(page.getByText('Suspicious vehicle catalogue', { exact: true })).toHaveCount(1);
+    await choose(page.getByRole('combobox', { name: 'Language' }), 'de');
+    await expect(page.getByRole('heading', { name: /Mögliches Muster.*Fingiertes Fahrzeugangebot/ })).toBeVisible();
+    await expect(page.locator('.fraud-pattern')).toContainText('Kontaktaufnahme');
+    expect(await page.locator('.fraud-pattern').evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  });
+
+  test('labels only the matching message in a batch', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#file').setInputFiles([
+      { name: 'vehicles.eml', mimeType: MIME, buffer: vehicles },
+      { name: 'newsletter.eml', mimeType: MIME, buffer: Buffer.from(cleanEmail('Lottery news').toString()
+        .replace('Hello.', 'Lottery jackpot reaches 3 million dollars.')) },
+    ]);
+    await expect(page.locator('.batch-mail').filter({ hasText: 'Fahrzeugbestand' })).toContainText('Fake vehicle sale');
+    await expect(page.locator('.batch-mail').filter({ hasText: 'Lottery news' })).not.toContainText('Possible pattern');
+    await page.getByRole('button', { name: 'View Lottery news' }).click();
+    await expect(page.locator('.assessment')).toBeVisible();
+    await expect(page.locator('.fraud-pattern')).toHaveCount(0);
+  });
+});
+
 test.describe('several emails and newsletters', () => {
   test('notes that unsubscribing may be enough only for a newsletter without signs', async ({ page }) => {
     await upload(page, 'news.eml', MIME, cleanEmail('News', 'List-Unsubscribe: <https://shop.example/u>\r\n'));

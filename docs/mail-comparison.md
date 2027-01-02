@@ -14,6 +14,7 @@ Each selected folder must contain at least one .eml, .msg or .txt file. Each mes
 
 - `before` and `after` count files by assessment level. The phishing flag is counted independently. `stronger`, `weaker`, `phishingAdded` and `phishingRemoved` compare individual files. A gain on another file cannot cancel a regression.
 - `findingsChanged` counts messages with a changed set or multiplicity of finding codes and severities. Parameters and wording are excluded. `newWarnings` counts files with a newly present warning code.
+- `patterns` counts each possible fraud or spam pattern in the candidate. `patternAdded`, `patternRemoved` and `patternChanged` track new, removed and replaced labels per message. A new or replaced label on legitimate mail fails the comparison even if the warning level and findings are identical.
 - `exactDuplicates` counts extra copies with identical bytes. `repeatedIds` counts distinct Message-IDs occurring more than once in the collection. IDs are trimmed and case-sensitive. Missing IDs fall back to the file digest. Every file remains in the overall comparison.
 - `historicalHeld` reproduces the original file split. `overlap` counts files excluded because the same group occurs on the development side in **any selected collection**. `heldFiles`, `heldGroups`, `heldBefore` and `heldAfter` describe the remaining subset. Group counts are per collection and may overlap across collections. Assessments are file counts. Only the private spam split records historical development practice. These partitions cannot establish independent validation or rule out similar campaigns.
 
@@ -22,7 +23,7 @@ Each selected folder must contain at least one .eml, .msg or .txt file. Each mes
 | Code | Meaning |
 | --- | --- |
 | 0 | All selected files were analyzed with no regression under the checks below. Existing misclassifications can remain. |
-| 1 | At least one read or analysis failed, a legitimate message gained a warning code, higher level or phishing flag, or an abuse sample lost a level or phishing flag. A file counts at most once towards regressions. |
+| 1 | At least one read or analysis failed, a legitimate message gained a warning code, higher level, phishing flag or new pattern label, or an abuse sample lost a level or phishing flag. A file counts at most once towards regressions. |
 | 2 | Setup failed, a selected collection was missing or empty, or a worker failed. Discard incomplete results. |
 
 Use `npm test -- test/mailComparison.test.ts` for the synthetic checks without private data. For a control run compare an unchanged core against its own revision. All change counters should be zero. Review coverage and counts before relying on any comparison.
@@ -50,3 +51,24 @@ With synthetic PNGs and a warm decoder, the median of five local Node scans was 
 The comparison against `b1be536` took 195 seconds with eight workers. The 28,418 standard files included 309 eligible messages, 344 checked images and nine detected codes. Including the same 5,511 archive files as above raised coverage to 33,929 files, 537 eligible messages, 609 checked images and 12 detected codes. The 362 skipped image candidates were too small (170), over budget (46) or invalid or undecodable (146). Archive counts include duplicates.
 
 All messages parsed successfully. Findings were unchanged across 21,938 files labeled legitimate, including archive copies. Three abuse samples gained additional findings. No message changed assessment level or phishing flag. This tests the supported images in these collections and does not establish a general QR detection rate.
+
+## Possible fraud and spam patterns · milestone 0.5.94
+
+The assessment now pairs one possible explanation with its supporting findings. No new score or finding is added. Conflicting explanations remain unclassified. Dating promotions retain their existing spam assessment without an automatic phishing flag.
+
+The first comparison with `39bdb24` identified seven legitimate Princeton newsletters that would have received an advance-fee label from a large monetary promise alone. The revised explanation also requires a request to reply to a different free mailbox in the message or its reply address. The original findings and weights are unchanged.
+
+Both with and without the optional QR scan, all 33,929 files parsed. None of the 21,938 legitimate files gained a pattern label. No finding codes, severities, assessment levels or phishing flags changed relative to the baseline in either run. Of 28,418 standard files, 191 abuse samples received a label. The 5,511 archive files contributed another 117 labeled samples and include duplicates.
+
+| Possible pattern | Standard collections | Additional archives |
+| --- | ---: | ---: |
+| Account phishing | 108 | 53 |
+| Extortion | 55 | 47 |
+| Advance-fee scam | 16 | 7 |
+| Liquidation sale | 4 | 2 |
+| Gift with shipping fee | 3 | 3 |
+| Payment request | 2 | 2 |
+| Callback scam | 2 | 2 |
+| Crypto recovery | 1 | 1 |
+
+These are labels on existing findings. The collections do not provide verified ground truth for each subtype. Vehicle offers, dating spam, delivery charges, loyalty points and app installation were covered by synthetic cases only. The comparison uses counts and pattern identifiers and exports no evidence text.

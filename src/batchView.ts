@@ -60,11 +60,12 @@ export function renderBatch(result: HTMLElement, entries: BatchEntry[], skipped:
     const mail = el('div');
     mail.className = 'batch-mail';
     if ('report' in entry) {
-      const level = assess(forReader(entry.report.findings, getLang())).level;
+      const { level, pattern } = assess(forReader(entry.report.findings, getLang()));
       const badge = el('span', m.assessment[level].title);
       badge.className = `badge ${TONES[level]}`;
       const name = entry.report.subject || m.batch.noSubject;
       mail.append(el('strong', name), el('small', entry.report.from ?? entry.fileName));
+      if (pattern) mail.append(el('small', `${m.patternTitle} · ${m.patterns[pattern.kind]}`));
       const button = el('button', m.batch.open) as HTMLButtonElement;
       button.type = 'button';
       button.className = 'btn btn-ghost';
